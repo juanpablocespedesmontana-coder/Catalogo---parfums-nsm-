@@ -6,10 +6,10 @@
 <title>parfums-nsm | Catálogo de perfumes</title>
 <!-- Lo que muestra WhatsApp al compartir el enlace. Para que salga una imagen, subi una de
      1200 x 630 y agrega: <meta property="og:image" content="https://tu-sitio.com/portada.jpg"> -->
-<meta name="description" content="Perfumes de invierno, verano y versátiles. Mirá precios y consultá por WhatsApp.">
+<meta name="description" content="Decants de 3, 5 y 10 ml y difusores para auto de perfumes árabes y de diseñador. Elegí, armá tu pedido y mandalo por WhatsApp.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Catálogo de perfumes">
-<meta property="og:description" content="Perfumes de invierno, verano y versátiles. Mirá precios y consultá por WhatsApp.">
+<meta property="og:title" content="parfums-nsm · Perfumes, decants y difusores">
+<meta property="og:description" content="Decants de 3, 5 y 10 ml y difusores para auto de perfumes árabes y de diseñador. Elegí, armá tu pedido y mandalo por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap" media="print" onload="this.media='all'">
@@ -563,6 +563,16 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
   #asistente .caja > header, #asistente .caja > header > div, #asistente .caja .charla, #asistente .caja > header button, #asistente .calificar span { transition-duration: .01s; transition-delay: 0s; }
 }
 #asistente .caja .charla.recogida { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 1.5rem); mask-image: linear-gradient(to bottom, transparent 0, #000 1.5rem); }
+@media (max-width: 47.99rem) {
+  .arriba.visible:not(.sube):not(:focus-visible) { opacity: 0; visibility: hidden; transform: translateY(.75rem); }
+}
+#elegir label span small { display: block; font-size: .6875rem; font-weight: 500; opacity: .85; }
+
+/* Perfume sin stock: se sigue viendo, con su etiqueta, pero no se puede agregar */
+.etiqueta.sin-stock { background: #2A2620; color: #F6F1E4; border: 1px solid var(--oro, #D4AF5F); border-left: 0; letter-spacing: .02em; }
+.aviso-sin-stock { margin-top: .75rem; padding: .75rem 1rem; border: 1px dashed var(--oro, #D4AF5F); border-radius: .625rem; color: var(--oro-claro, #EBCB82); font-weight: 600; text-align: center; }
+.tilde-sola { display: flex; align-items: center; gap: .5rem; }
+.sin-stock-chat { color: #F6F1E4; font-weight: 700; }
 </style>
 
 </head>
@@ -596,9 +606,9 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
     <div class="aroma-arriba"><h2 id="titulo-aroma">¿QUÉ TIPO DE AROMA ESTÁS BUSCANDO?</h2><button class="enlace" type="button" data-categorias="">Cambiar categoría</button></div>
     <div class="grupos-aroma"></div>
   </section>
-  <div class="resumen"><span class="cuenta" role="status"></span><button class="enlace" type="button" data-limpiar="" hidden="">Quitar filtros</button><button class="enlace" type="button" data-todos="" hidden="">Ver todos</button></div>
+  <div class="resumen"><span class="cuenta" role="status"></span><button class="enlace" type="button" data-limpiar="" hidden="">Quitar filtros</button><button class="enlace" type="button" data-todos="" hidden="">Ver todos</button><button class="enlace" type="button" data-todo-catalogo="" hidden=""></button></div>
   <div class="catalogo"></div>
-  <p class="vacio" hidden=""></p>
+  <p class="vacio" role="status" hidden=""></p>
 
   <section class="adicional" id="decants" aria-labelledby="titulo-decants">
     <header><h2 id="titulo-decants">DECANTS – TU PERFUME FAVORITO EN TAMAÑO DE VIAJE</h2>
@@ -1866,6 +1876,7 @@ const PRODUCTOS = [
     "marca": "Armaf",
     "seccion": "verano",
     "ml": 100,
+    "sinStock": true,
     "precio": 84000,
     "decants": [
       5700,
@@ -2570,6 +2581,8 @@ function enlaceWhatsApp(p, o, cant = 1) {
     : `¡Hola! Quiero consultar por *${p.nombre}* de ${p.marca}: ${o.nombre}${o.precio != null ? `, ${precioTexto(o.precio)}` : ""}. ¿Está disponible?`;
   return `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent(mensaje)}`;
 }
+// Perfume sin stock por ahora: la consulta pregunta cuando vuelve
+const enlaceSinStock = p => `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent(`¡Hola! Vi que el *${nombreCompleto(p)}* está sin stock. ¿Sabés cuándo vuelve a haber?`)}`;
 function mensajeEncargue(p, cant = 1) {
   return `¡Hola! Quiero consultar cuánto sale *por encargue* ${cant > 1 ? `${cant} frascos` : "el frasco"} de *${nombreCompleto(p)}*${p.ml ? ` (${p.ml} ml)` : ""}${p.precio != null ? `, que en el catálogo figura ${precioTexto(p.precio)}` : ""}. Sé que no está en stock inmediato y que demora ${NEGOCIO.demoraEncargue || "aprox. 1 semana"}. ¡Gracias!`;
 }
@@ -2577,13 +2590,13 @@ const inicialDe = opciones => Math.max(0, opciones.findIndex(o => o.precio != nu
 // Frasco por encargue: se muestra el precio de lista, aclarando que no hay stock inmediato
 const precioCorto = o => o.estado === "encargue" ? (o.lista != null ? precioTexto(o.lista) : "Por encargue") : precioTexto(o.precio);
 const etiquetaPrecio = o => o.estado === "encargue" ? `${o.nombre.replace(/ por encargue$/, "")} · sin stock inmediato` : o.nombre;
-const NOTA_ENCARGUE = "Por encargue sale un poco menos y llega en aprox. 1 semana. Si te interesa, consultalo por WhatsApp.";
+const NOTA_ENCARGUE = "Por encargue sale un poco menos. Consultalo por WhatsApp.";
 function formatosHTML(p, n, opciones) {
   const grupos = Object.keys(FORMATOS).filter(id => opciones.some(o => o.grupo === id));
   if (!grupos.length) return "";
   const minimo = id => precioTexto(Math.min(...opciones.filter(o => o.grupo === id).map(o => o.precio)));
-  const ini = 0;
-  const boton = (o, i) => `<label><input type="radio" name="f${n}" value="${i}"${i === ini ? " checked" : ""}><span>${esc(o.corto || o.nombre.replace(/ por encargue$/, ""))} <b>${precioCorto(o)}</b>${o.estado === "encargue" ? "<small>por encargue</small>" : ""}</span></label>`;
+  // Ninguna marcada de entrada: el precio grande muestra el frasco, y "Agregar" abre en lo que hay en stock
+  const boton = (o, i) => `<label><input type="radio" name="f${n}" value="${i}"><span>${esc(o.corto || o.nombre.replace(/ por encargue$/, ""))} <b>${precioCorto(o)}</b>${o.estado === "encargue" ? "<small>por encargue</small>" : ""}</span></label>`;
   return `<details class="formatos"><summary>${grupos.map(id => `<span>${FORMATOS[id].titulo} desde <b>${minimo(id)}</b></span>`).join("")}</summary>
     <div class="opciones entera">${boton(opciones[0], 0)}</div>
     ${grupos.map(id => `<fieldset><legend>${FORMATOS[id].titulo}</legend><div class="opciones">${opciones.map((o, i) => o.grupo === id ? boton(o, i) : "").join("")}</div></fieldset>`).join("")}
@@ -2592,7 +2605,7 @@ function formatosHTML(p, n, opciones) {
 function tarjetaHTML(p, n) {
   const opciones = opcionesDe(p), ini = opciones[0];
   return `<li data-n="${n}"><article class="tarjeta">
-    <div class="vitrina"><div class="frasco"><span>${frascoHTML(p)}</span></div>${p.etiqueta ? `<span class="etiqueta">${esc(p.etiqueta)}</span>` : ""}</div>
+    <div class="vitrina"><div class="frasco"><span>${frascoHTML(p)}</span></div>${p.sinStock ? `<span class="etiqueta sin-stock">Sin stock</span>` : p.etiqueta ? `<span class="etiqueta">${esc(p.etiqueta)}</span>` : ""}</div>
     <div class="titulo"><h3>${esc(p.nombre)}</h3><p class="marca-ml">${esc(p.marca)}</p></div>
     <p class="precio" aria-live="polite"><small>${esc(etiquetaPrecio(ini))}</small><span>${precioCorto(ini)}</span><em class="nota-encargue"${ini.estado === "encargue" ? "" : " hidden"}>${NOTA_ENCARGUE}</em></p>
     <div class="cuerpo-tarjeta">
@@ -2604,8 +2617,9 @@ function tarjetaHTML(p, n) {
       </dl>
       ${formatosHTML(p, n, opciones)}
       <div class="empuje"></div>
-      <button class="consultar agregar" type="button" data-agregar="${n}" aria-label="Agregar al carrito: ${esc(p.nombre)}">🛒 AGREGAR AL CARRITO</button>
-      <a class="consultar secundaria" href="${esc(enlaceWhatsApp(p, ini))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: ${esc(p.nombre)}">${WSP}Consultar por WhatsApp</a>
+      ${p.sinStock ? `<p class="aviso-sin-stock">Por ahora está sin stock. Consultá por WhatsApp cuándo vuelve.</p>`
+        : `<button class="consultar agregar" type="button" data-agregar="${n}" aria-label="Agregar al carrito: ${esc(p.nombre)}">🛒 AGREGAR AL CARRITO</button>`}
+      <a class="consultar secundaria" href="${esc(p.sinStock ? enlaceSinStock(p) : enlaceWhatsApp(p, ini))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: ${esc(p.nombre)}">${WSP}Consultar por WhatsApp</a>
     </div>
     <span class="brillo"></span>
   </article></li>`;
@@ -2618,7 +2632,7 @@ document.addEventListener("change", e => {
   $(".precio small", li).textContent = etiquetaPrecio(o);
   $(".precio span", li).textContent = precioCorto(o);
   $(".precio .nota-encargue", li).hidden = o.estado !== "encargue";
-  $("a.consultar", li).href = enlaceWhatsApp(p, o);
+  if (!p.sinStock) $("a.consultar", li).href = enlaceWhatsApp(p, o);
 });
 // Si una foto no carga, queda el frasco dibujado
 document.addEventListener("error", e => {
@@ -2702,8 +2716,16 @@ function filtrar() {
   $(".cuenta").textContent = `${quedan.size} ${quedan.size === 1 ? "producto encontrado" : "productos encontrados"}${titulo}`;
   $("[data-limpiar]").hidden = !GRUPOS.some(g => filtro[g.id].size) && !filtro.texto;
   $("[data-todos]").hidden = !hay;
+  // Si busca algo y en esta categoria (o con estos filtros) hay menos de lo que existe en todo el catalogo, se le ofrece verlo
+  const enTodo = filtro.palabras.length ? indice.filter(x => filtro.palabras.every(t => x.texto.includes(t))).length : 0;
+  const otroLado = enTodo > quedan.size;
+  $("[data-todo-catalogo]").hidden = !otroLado;
+  $("[data-todo-catalogo]").textContent = `Buscar en todo el catálogo (${enTodo})`;
   $(".vacio").hidden = quedan.size > 0;
-  $(".vacio").textContent = indice.length ? "Ningún perfume coincide. Probá con otra palabra o quitá algún filtro." : "Todavía no hay perfumes cargados.";
+  $(".vacio").innerHTML = !indice.length ? "Todavía no hay perfumes cargados."
+    : otroLado ? `No hay coincidencias acá, pero hay ${enTodo} en otras categorías. <button class="enlace" type="button" data-todo-catalogo-vacio>Ver ${enTodo === 1 ? "el resultado" : "los resultados"}</button>`
+    : filtro.texto ? `No encontré “${esc(filtro.texto.trim())}” en el catálogo. <button class="enlace" type="button" data-preguntar-demian>Preguntale a Demian</button>: te dice qué se parece o te lo consigue por encargue.`
+    : "Ningún perfume coincide. Probá quitando algún filtro.";
 }
 
 function irA(el) {
@@ -2770,6 +2792,11 @@ document.addEventListener("click", e => {
     GRUPOS.forEach(x => filtro[x.id].clear());
     filtro.texto = $("#buscar").value = "";
     filtrar();
+  } else if ("todoCatalogo" in d || "todoCatalogoVacio" in d) {
+    filtro.genero = "todos";
+    GRUPOS.forEach(x => filtro[x.id].clear());
+    filtrar();
+    irA($(".resumen"));
   } else if ("categorias" in d) irA($(".inicio"));
   else if ("todos" in d) {
     filtro.genero = "todos";
@@ -2784,6 +2811,16 @@ document.addEventListener("click", e => {
 $("#buscar").addEventListener("input", e => { filtro.texto = e.target.value; filtrar(); irAResultados(); });
 $("#buscar").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); }); // cierra el teclado del celular
 new IntersectionObserver(([x]) => $(".arriba").classList.toggle("visible", !x.isIntersecting)).observe($(".inicio"));
+// En el celular el boton de subir aparece solo mientras se va para arriba, asi no tapa botones de las tarjetas
+let ultimoY = scrollY, reposo;
+addEventListener("scroll", () => {
+  const y = scrollY, boton = $(".arriba");
+  if (Math.abs(y - ultimoY) < 8) return;
+  boton.classList.toggle("sube", y < ultimoY);
+  ultimoY = y;
+  clearTimeout(reposo);
+  reposo = setTimeout(() => boton.classList.remove("sube"), 2500);
+}, { passive: true });
 /* ---------- Movimiento: inclinacion del celular ----------
    Android la entrega sola. iPhone la pide con un boton. En los dos casos hace falta
    que la pagina este publicada con https. "inclina" va de -1 a 1 en cada eje. */
@@ -3042,11 +3079,13 @@ function leerCarrito() {
   } catch { return []; }
 }
 const productoDe = id => PRODUCTOS.find(p => claveDe(p) === id);
+// Lo que quedo guardado de un perfume que ya no esta en el catalogo se limpia del carrito
+carrito = carrito.filter(l => { const p = productoDe(l.id); return p && !p.sinStock; });
 // Cada linea con su producto y su precio actual. Lo que ya no esta en venta se descarta.
 const lineas = () => carrito.map(l => {
   const p = productoDe(l.id), o = p && opcionesDe(p).find(x => x.clave === l.op);
   if (o) l.env = envaseValido(o, l.env); // un decant siempre lleva un envase que exista en su tamaño
-  return o && { l, p, o, subtotal: (o.precio ?? 0) * l.cant };
+  return o && !p.sinStock && { l, p, o, subtotal: (o.precio ?? 0) * l.cant };
 }).filter(Boolean);
 // Envases que se consiguen para un decant, y el elegido si sigue valiendo
 const envasesDe = o => o?.tipo === "decants" ? ENVASES.filter(e => e.tamaños.includes(Number(o.clave.split(":")[1]))) : [];
@@ -3077,6 +3116,7 @@ function abrirVentana(v) {
 let compra = null; // { p, op, cant, editar } mientras la ventana esta abierta
 
 function abrirEleccion(p, op = null, cant = 1, editar = null, env) {
+  if (p.sinStock) return avisar(`El ${p.nombre} está sin stock por ahora.`);
   const ops = opcionesDe(p);
   op = op || ops[inicialDe(ops)].clave; // sin eleccion, abre en lo que se puede comprar ya
   compra = { p, op, cant, editar, env, envElegido: !!env };
@@ -3090,11 +3130,11 @@ function dibujarEleccion() {
   const { p, op } = compra, opciones = opcionesDe(p), tipo = op.split(":")[0];
   const tipos = Object.keys(TIPOS).filter(t => opciones.some(o => o.tipo === t));
   const deTipo = opciones.filter(o => o.tipo === tipo);
-  const radio = (grupo, valor, puesta, texto, precio) => `<label><input type="radio" name="${grupo}" value="${valor}"${puesta ? " checked" : ""}><span>${esc(texto)} <b>${precio}</b></span></label>`;
+  const radio = (grupo, valor, puesta, texto, precio) => `<label><input type="radio" name="${grupo}" value="${valor}"${puesta ? " checked" : ""}><span>${esc(texto)} <b>${precio}</b></span></label>`; // precio puede traer una aclaracion en <small>
   $(".presentaciones", elegir).innerHTML =
     (tipos.length > 1 ? `<fieldset class="grupo"><legend>Presentación</legend><div class="eleccion">${tipos.map(t => {
       const suyas = opciones.filter(o => o.tipo === t);
-      return radio("tipo", t, t === tipo, t === "frasco" ? `${TIPOS[t]}${p.ml ? ` ${p.ml} ml` : ""}` : TIPOS[t], suyas.length > 1 ? "desde " + precioTexto(Math.min(...suyas.map(o => o.precio))) : precioCorto(suyas[0]));
+      return radio("tipo", t, t === tipo, t === "frasco" ? `${TIPOS[t]}${p.ml ? ` ${p.ml} ml` : ""}` : TIPOS[t], suyas.length > 1 ? "desde " + precioTexto(Math.min(...suyas.map(o => o.precio))) : precioCorto(suyas[0]) + (suyas[0].estado === "encargue" ? "</b><small>por encargue</small><b>" : ""));
     }).join("")}</div></fieldset>` : `<p class="grupo">${esc(opciones[0].nombre)}</p>`) +
     (tipo === "frasco" && opciones[0].estado === "pronto" ? `<p class="grupo pronto">⏳ Este frasco llega en unos días. Si lo agregás, queda reservado y te avisan cuando esté.</p>` : "") +
     (tipo === "decants" ? `<fieldset class="grupo"><legend>Tamaño del decant</legend><div class="eleccion">${deTipo.map(o => radio("op", o.clave, o.clave === op, o.corto, precioTexto(o.precio))).join("")}</div></fieldset>` : "") +
@@ -3216,6 +3256,7 @@ function pintarCarrito() {
   fin.classList.toggle("incompleto", !!(lista.length && falta.length));
   if (listo) fin.href = enlacePedido(lista); else fin.removeAttribute("href");
   $("[data-copiar]", ventanaCarrito).disabled = !listo;
+  $("[data-copiar]", ventanaCarrito).hidden = !listo; // mientras faltan datos no suma: se muestra cuando se puede usar
   $(".falta", ventanaCarrito).hidden = !(lista.length && falta.length);
   $(".falta", ventanaCarrito).textContent = `Falta completar: ${falta.map(f => f.texto).join(", ")}.`;
   $(".plan-b", ventanaCarrito).hidden = !listo;
@@ -3364,8 +3405,9 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-agregar]");
   if (!b) return;
   // Si en la tarjeta ya habia elegido un formato, la ventana abre con ese
+  // Si en la tarjeta eligio una presentacion, abre con esa; si no, con la primera que hay en stock
   const p = PRODUCTOS[b.dataset.agregar], marcado = $("input[type=radio]:checked", b.closest("li"));
-  abrirEleccion(p, opcionesDe(p)[marcado?.value || 0].clave);
+  abrirEleccion(p, marcado ? opcionesDe(p)[marcado.value].clave : null);
 });
 /* ---------- Elegir perfume desde Decants o Difusores ---------- */
 const ventanaPerfumes = $("#perfumes");
@@ -3381,7 +3423,7 @@ function abrirPerfumes(op) {
 }
 function pintarPerfumes() {
   const [tipo, i] = pedidoExtra.split(":"), palabras = llano($("#filtro-perfumes").value).split(/\s+/).filter(Boolean);
-  const lista = indice.filter(x => x.p[tipo]?.[i] != null && palabras.every(t => x.texto.includes(t)));
+  const lista = indice.filter(x => !x.p.sinStock && x.p[tipo]?.[i] != null && palabras.every(t => x.texto.includes(t)));
   $(".perfumes-lista").innerHTML = lista.map(({ p }) => `<li><button type="button" data-para="${PRODUCTOS.indexOf(p)}">${mini(p)}
       <span><b>${esc(p.nombre)}</b><small>${esc(p.marca)}, ${esc(GENEROS[p.genero]?.aclara || GENEROS[p.genero]?.nombre || "")}</small></span><strong>${precioTexto(p[tipo][i])}</strong></button></li>`).join("")
     || `<li class="carro-vacio">Ningún perfume coincide.</li>`;
@@ -3614,6 +3656,13 @@ function abrirAsistente() {
   if (matchMedia("(pointer: fine)").matches) $("#pregunta").focus();
 }
 $(".abrir-asistente").addEventListener("click", abrirAsistente);
+// Desde el buscador sin resultados: abre el chat y le pregunta a Demian por lo que se busco
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-preguntar-demian]")) return;
+  const buscado = $("#buscar").value.trim();
+  abrirAsistente();
+  if (buscado) setTimeout(() => preguntar(`¿Tenés ${buscado}?`), 450);
+});
 
 /* Invitacion al entrar: una burbuja amable junto al boton del chat, una vez por visita */
 const INVITACIONES = [
@@ -3648,7 +3697,7 @@ function burbuja(quien, { texto = "", perfumes = [], botones = [], enlace = null
   const html = esc(texto).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
   const conFormato = x => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
   li.innerHTML = `<div class="globo">${progreso ? `<div class="progreso-chat" role="img" aria-label="Pregunta ${progreso[0]} de ${progreso[1]}"><span style="width:${progreso[0] / progreso[1] * 100}%"></span></div><small class="paso-chat">Pregunta ${progreso[0]} de ${progreso[1]}</small>` : ""}${html}
-    ${perfumes.map(p => `<div class="ficha-chat">${mini(p)}<div><b>${esc(p.nombre)}</b><small>${esc(p.marca)}, ${esc(GENEROS[p.genero]?.aclara || GENEROS[p.genero]?.nombre || "")}</small>
+    ${perfumes.map(p => `<div class="ficha-chat">${mini(p)}<div><b>${esc(p.nombre)}</b><small>${esc(p.marca)}, ${esc(GENEROS[p.genero]?.aclara || GENEROS[p.genero]?.nombre || "")}${p.sinStock ? " · <span class=\"sin-stock-chat\">Sin stock</span>" : ""}</small>
       <p>${esc(p.descripcion)}</p>${motivos[PRODUCTOS.indexOf(p)] ? `<p class="motivo">${esc(motivos[PRODUCTOS.indexOf(p)])}</p>` : ""}
       <p class="precios-chat">${opcionesDe(p).filter(o => (o.precio != null || o.estado === "encargue") && (o.tipo === "frasco" || o.clave.endsWith(":0"))).sort((a, b) => (a.tipo === "frasco") - (b.tipo === "frasco")).map(o => `${esc(o.tipo === "frasco" ? o.nombre.replace(/ por encargue$/, "") : o.tipo === "decants" ? "Decant desde" : "Difusor desde")} <b>${o.estado === "encargue" ? `${precioTexto(o.lista)}</b> <small>(sin stock inmediato)</small><b>` : precioTexto(o.precio)}</b>`).join("<br>")}</p>
       <div class="acciones-chat"><button type="button" data-chat-sobre="${PRODUCTOS.indexOf(p)}">Contame más</button><button type="button" data-chat-ver="${PRODUCTOS.indexOf(p)}">Ver en el catálogo</button></div></div></div>`).join("")}
@@ -3776,7 +3825,8 @@ function actualizarPerfil(t) {
   const generos = Object.keys(PALABRAS.genero).filter(g => g !== "body" && PALABRAS.genero[g].test(t));
   if (generos.length) {
     // Si ahora busca para otra persona, se olvidan los gustos anteriores
-    if (perfil.generos.length && generos.join() !== perfil.generos.join()) {
+    const otraPersona = /\b(regal\w*|otra persona|para (mi|un|una|el|la) (novi[ao]|mama|papa|vieja|viejo|herman[ao]|amig[ao]|pareja|espos[ao]|hij[ao]|ti[ao]|abuel[ao]|prim[ao]|jefe|jefa|compañer[ao]))\b/.test(t);
+    if (perfil.generos.length && generos.join() !== perfil.generos.join() && otraPersona) {
       perfil.familias.clear(); perfil.evitar.clear(); perfil.temporadas.clear(); perfil.intensidades.clear(); perfil.notas.clear();
       Object.assign(perfil, { maximo: null, barato: false, marca: null, estilo: null, base: null, formato: null, sinFuerte: false, sinTope: false });
       mostrados.clear(); preguntado.clear(); plan = [];
@@ -3787,8 +3837,13 @@ function actualizarPerfil(t) {
   if (PALABRAS.genero.body.test(t)) { perfil.body = true; algo = true; }
   // Un aroma nuevo es una busqueda nueva: "¿y alguno con coco?" despues de "sandía" reemplaza, no suma.
   // Solo suma si lo dice: "también", "además", "y que tenga"...
-  const nuevosAromas = Object.values(PALABRAS.familias).filter(r => r.test(t) && !negado(t, r)).length + Object.values(NOTAS).filter(n => n.r.test(t) && !negado(t, n.r)).length;
-  if (nuevosAromas && !/\b(tambien|ademas|y que (sea|tenga)|que tambien|combinad\w*|mezcla\w*|con algo de)\b/.test(t)) { perfil.familias.clear(); perfil.notas.clear(); }
+  // Estilo dicho con palabras ("algo elegante", "algo juvenil"): cuenta como gusto, aun fuera de las preguntas
+  const estilo = Object.entries(ESTILOS).find(([, e]) => e.r.test(t));
+  // "Dulce pero que no empalague": dulce, pero no de los mas dulces ni de los mas fuertes
+  if (/\bno (empalag\w*|sea empalagos\w*|tan dulce|muy dulce|demasiado dulce)\b|\bdulce suave\b/.test(t)) { perfil.dulceSuave = true; algo = true; }
+  const nuevosAromas = Object.values(PALABRAS.familias).filter(r => r.test(t) && !negado(t, r)).length + Object.values(NOTAS).filter(n => n.r.test(t) && !negado(t, n.r)).length + (estilo ? 1 : 0);
+  if (nuevosAromas && !/\b(tambien|ademas|y que (sea|tenga)|que tambien|combinad\w*|mezcla\w*|con algo de)\b/.test(t)) { perfil.familias.clear(); perfil.notas.clear(); perfil.estilo = null; if (!/\bempalag|dulce/.test(t)) perfil.dulceSuave = false; }
+  if (estilo) { perfil.estilo = estilo[0]; algo = true; }
   for (const [f, r] of Object.entries(PALABRAS.familias)) {
     if (!r.test(t)) continue;
     algo = true;
@@ -3834,8 +3889,14 @@ function usoDe(p) {
 }
 
 /* ---------- Carrito desde el chat ---------- */
+// "el primero", "la segunda", "el último": uno de los perfumes que se acaban de mostrar
+function deLaLista(t) {
+  const ordinal = t.match(/\b(el |la )?(primer\w*|segund\w*|tercer\w*|ultim\w*)\b/);
+  return ordinal && ultimaLista.length ? ultimaLista[{ p: 0, s: 1, t: 2, u: ultimaLista.length - 1 }[ordinal[2][0]]] || null : null;
+}
 function presentacionDe(p, t) {
-  const sin = t.replace(new RegExp(llano(p.nombre).replace(/[^a-z0-9]+/g, "|").replace(/^\||\|$/g, "") || "^$", "g"), " ");
+  const palabras = llano(p.nombre).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !/^(3|5|8|10|12)$/.test(w));
+  const sin = palabras.length ? t.replace(new RegExp(`\\b(${palabras.join("|")})\\b`, "g"), " ") : t;
   const ops = opcionesDe(p);
   if (ops.length === 1) return "frasco";
   if (/\b(frasco\w*|botella|encarg\w*|body splash)\b/.test(sin)) return "frasco";
@@ -3878,6 +3939,7 @@ function frascoPorEncargue(p, cant) {
   };
 }
 function agregarDesdeChat(p, op, cant, t, confirmado = false) {
+  if (p.sinStock) return sinStockChat(p);
   const o = opcionesDe(p).find(x => x.clave === op);
   if (o.estado === "encargue" && !confirmado) return frascoPorEncargue(p, cant);
   let env = envaseValido(o, Object.keys(COLORES).find(c => COLORES[c].test(t)));
@@ -3894,7 +3956,19 @@ function agregarDesdeChat(p, op, cant, t, confirmado = false) {
     botones: ["Finalizar pedido", "Recomendame algo más", `Cómo usar el ${p.nombre}`]
   };
 }
+// Perfume que hoy no hay: se avisa, se ofrece preguntar cuando vuelve y se muestran parecidos que si hay
+function sinStockChat(p, intro = "") {
+  ultimo = p;
+  const r = recomendar(null, false, { ...perfil, generos: p.genero === "unisex" ? perfil.generos : [p.genero], familias: new Set(p.familias || []), notas: new Set(), evitar: new Set(), temporadas: new Set([p.seccion].filter(x => x !== "versatil")), intensidades: new Set() }, p);
+  return {
+    texto: `${intro}${azar([`El **${p.nombre}** está **sin stock** por ahora 😕`, `Del **${p.nombre}** justo no me queda stock 😕`])} Si querés, preguntale a mi creador cuándo vuelve.${r.perfumes?.length ? "\nMientras tanto, estos van por el mismo lado y sí los tengo:" : ""}`,
+    perfumes: r.perfumes || [],
+    enlace: { href: enlaceSinStock(p), texto: "💬 Preguntar cuándo vuelve" },
+    botones: ["Mostrame otros", "Recomendame un perfume"]
+  };
+}
 function pedirAgregar(p, t) {
+  if (p.sinStock) return sinStockChat(p);
   ultimo = p;
   const op = presentacionDe(p, t);
   if (!op.startsWith("preguntar")) return agregarDesdeChat(p, op, cantidadDe(t), t);
@@ -3943,6 +4017,8 @@ function respuestaPendiente(original, t) {
     return seguirEncuesta(`¡${nota[0].toUpperCase() + nota.slice(1)}, anotado! `);
   }
   if (p.tipo === "presentacion") {
+    const otro = perfumesNombrados(t)[0] || deLaLista(t);
+    if (otro && otro !== p.p) return null; // habla de otro perfume: se atiende como mensaje nuevo
     const op = presentacionDe(p.p, t);
     if (op.startsWith("preguntar")) return null;
     pendiente = null;
@@ -4019,14 +4095,16 @@ function armarPlan() {
 }
 const encuestaHecha = () => plan.length && plan.every(id => PASOS[id].listo() || preguntado.has(id));
 // Notas pedidas que no tiene ningun perfume del catalogo (para quien es)
-const notasFaltantes = () => [...perfil.notas].filter(k => !PRODUCTOS.some(p => paraQuien(p, perfil) && tieneNota(p, k)));
+const notasFaltantes = () => [...perfil.notas].filter(k => !PRODUCTOS.some(p => !p.sinStock && paraQuien(p, perfil) && tieneNota(p, k)));
 const tieneNota = (p, k) => NOTAS[k].r.test(llano(`${p.notas} ${p.descripcion} ${p.ideal}`));
 const paraQuien = (p, d) => d.body ? p.genero === "body" : p.genero !== "body" && (!d.generos.length || d.generos.includes(p.genero) || p.genero === "unisex");
 
 function seguirEncuesta(intro = "") {
   if (!plan.length) armarPlan();
-  const id = plan.find(x => !PASOS[x].listo() && !preguntado.has(x));
-  if (!id) { pendiente = null; return resultadoEncuesta(intro); }
+  const BASICAS = ["quien", "aroma", "momento", "intensidad"];
+  const yaSabe = BASICAS.every(x => PASOS[x].listo()) && !BASICAS.some(x => preguntado.has(x));
+  const id = yaSabe ? null : plan.find(x => !PASOS[x].listo() && !preguntado.has(x));
+  if (!id) { pendiente = null; plan.forEach(x => preguntado.add(x)); return resultadoEncuesta(intro); }
   preguntado.add(id);
   pendiente = { tipo: "encuesta", paso: id };
   const hechas = plan.filter(x => preguntado.has(x)).length, quedan = plan.filter(x => !preguntado.has(x) && !PASOS[x].listo()).length;
@@ -4053,7 +4131,7 @@ function respuestaEncuesta(original, t) {
   if (paso === "quien" && /\b(es un regalo|es para regalar|regalar)\b/.test(t) && !Object.values(PALABRAS.genero).some(r => r.test(t))) { perfil.regalo = true; armarPlan(); preguntado.delete("quien"); return seguirEncuesta("¡Qué lindo! 🎁 "); }
   if (/\b(mostrame ya|directo|ya fue|salte\w* (las )?preguntas|sin preguntas)\b/.test(t) || (/\b(contame del|el primero|el segundo|mostrame)\b/.test(t) && !ultimaLista.length)) {
     for (const id of plan) preguntado.add(id);
-    return resultadoEncuesta(azar(["¡Dale, te muestro ya con lo que me contaste! ", "Va, sin más preguntas: "]));
+    return resultadoEncuesta(azar(["¡Dale, te muestro ya! ", "Va, sin más preguntas: "]));
   }
   if (/\buna nota\b/.test(t)) { pendiente = { tipo: "nota" }; return { texto: azar(["¡Dale! Escribime el olor que te gusta: vainilla, café, coco, sandía, lavanda, cuero...", "¿Qué olor tenés en mente? Puede ser algo como café, coco, sandía o vainilla."]) }; }
   let anoto = false;
@@ -4182,6 +4260,7 @@ function chipsSobre(p, ya) {
   return todos.filter(([a]) => !ya.has(a)).slice(0, 2).map(([, b]) => b).concat([azar([`Agregar ${p.nombre}`, "Lo quiero"]), "Otro parecido"]);
 }
 function respuestaAspecto(p, aspecto, t) {
+  if (p.sinStock && /^(stock|precio|decant|difusor|regalo)/.test(aspecto)) return sinStockChat(p);
   ultimo = p;
   const ya = vistos.get(p) || new Set(); vistos.set(p, ya); ya.add(aspecto.split(":")[0]);
   const ops = opcionesDe(p), frasco = ops[0], d5 = ops.find(o => o.clave === "decants:1"), d3 = ops.find(o => o.clave === "decants:0");
@@ -4210,9 +4289,9 @@ function respuestaAspecto(p, aspecto, t) {
     } else {
       const a = afinidad(p, rasgo), principal = llano(p.descripcion).split(/[ ,.]+/)[0];
       const nombreRasgo = singular(FAMILIAS[rasgo].nombre);
-      texto = a >= 7 ? azar([`¡Sí! El **${p.nombre}** es bien ${nombreRasgo}.`, `Totalmente, es de los más ${nombreRasgo}s.`.replace("ls.", "les.")])
-        : a >= 4 ? `Sí, es ${nombreRasgo}, aunque no de los más fuertes en eso.`
-        : a > 0 ? `Un poco: tiene un toque ${nombreRasgo}, pero lo principal es lo ${principal}.`
+      texto = a >= 7 ? azar([`¡Sí! El **${p.nombre}** es bien ${nombreRasgo}.`, `Totalmente: el **${p.nombre}** es de los más ${nombreRasgo}s del catálogo.`.replace("ls del", "les del")])
+        : a >= 4 ? `Sí, el **${p.nombre}** es ${nombreRasgo}, aunque no de los más fuertes en eso.`
+        : a > 0 ? `Un poco: el **${p.nombre}** tiene un toque ${nombreRasgo}, pero lo principal es lo ${principal}.`
         : `No, el **${p.nombre}** no es ${nombreRasgo}: es más bien ${juntar(fam)}.`;
       const notas = llano(p.notas).split(/,| y /).map(x => x.replace(/\./g, "").trim()).filter(n => SEÑALES[rasgo]?.test(n));
       if (a > 0 && notas.length) texto += ` Eso viene de ${juntar(notas)}.`;
@@ -4238,7 +4317,29 @@ function respuestaAspecto(p, aspecto, t) {
     const dec = ops.filter(o => o.tipo === "decants");
     texto = dec.length ? `Decants del **${p.nombre}**:\n${dec.map(o => `• ${o.corto}: ${precioTexto(o.precio)}`).join("\n")}\nEl de 5 ml son unas 50 a 70 atomizaciones.` : `El **${p.nombre}** no viene en decant.`;
   }
+  if (p.sinStock) return { texto: `${texto}\n\n⚠️ Ojo: el **${p.nombre}** está **sin stock** por ahora.`, enlace: { href: enlaceSinStock(p), texto: "💬 Preguntar cuándo vuelve" }, botones: ["Otro parecido", "Recomendame un perfume"] };
   return { texto, botones: chipsSobre(p, ya) };
+}
+// "¿cuál dura más?" sobre los 2 o 3 que se acaban de mostrar
+function compararVarios(lista, t) {
+  if (lista.length === 2) return comparar(lista[0], lista[1], t);
+  const orden = { intenso: 3, moderado: 2, suave: 1 }, rasgo = Object.keys(RASGOS).find(r => new RegExp(`\\b${r}\\b`).test(t));
+  const p5 = p => opcionesDe(p).find(o => o.clave === "decants:1")?.precio ?? 1e9;
+  let valor, frase;
+  if (/\b(dura|duracion|fija|rinde)\w*\b/.test(t) || RASGOS[rasgo] === "intenso") { valor = p => orden[p.intensidad]; frase = p => `es el que más dura (aprox. ${duracionDe(p)})`; }
+  else if (RASGOS[rasgo] === "suave") { valor = p => -orden[p.intensidad]; frase = p => `es el más suave (dura aprox. ${duracionDe(p)})`; }
+  else if (rasgo && FAMILIAS[RASGOS[rasgo]]) { const f = RASGOS[rasgo]; valor = p => afinidad(p, f); frase = () => `es el más ${singular(FAMILIAS[f].nombre)}`; }
+  else if (/\b(noche|invierno|frio|salir|salida)\b/.test(t)) { valor = p => (p.seccion === "invierno" ? 2 : 0) + orden[p.intensidad] / 3; frase = () => "es el que mejor va de noche o con frío"; }
+  else if (/\b(verano|calor|dia|oficina|trabajo|diario)\b/.test(t)) { valor = p => (p.seccion === "verano" ? 2 : p.seccion === "versatil" ? 1 : 0) - orden[p.intensidad] / 3; frase = () => "es el que mejor va de día y con calor"; }
+  else if (/\b(barat\w*|economic\w*|sale menos|precio)\b/.test(t)) { valor = p => -p5(p); frase = p => `es el que sale menos (decant de 5 ml a ${precioTexto(p5(p))})`; }
+  else return { texto: azar(["¿Mejor en qué sentido? Decime y te lo digo al toque:", "Depende de lo que busques. ¿Qué te importa más?"]), botones: ["¿Cuál dura más?", "¿Cuál es más dulce?", "¿Cuál va mejor para la noche?", "¿Cuál es más fresco?"] };
+  const orden2 = [...lista].sort((a, b) => valor(b) - valor(a)), mejor = orden2[0], empate = orden2.filter(p => valor(p) === valor(mejor));
+  const filas = lista.map(p => `• **${p.nombre}**: ${singular(INTENSIDADES[p.intensidad]).toLowerCase()}, dura aprox. ${duracionDe(p)}; ${p.descripcion.toLowerCase().replace(/\.$/, "")}.`).join("\n");
+  return {
+    texto: `${empate.length > 1 ? `${valor === undefined ? "" : ""}Ahí empatan ${juntar(empate.map(p => `**${p.nombre}**`))}${/dura/.test(frase(mejor)) ? ` (aprox. ${duracionDe(mejor)})` : ""}.` : `De los que te mostré, el **${mejor.nombre}** ${frase(mejor)}.`}\n${filas}`,
+    perfumes: empate.length > 1 ? empate : [mejor],
+    botones: [`Agregar ${mejor.nombre}`, ...["¿Cuál dura más?", "¿Cuál es más dulce?", "¿Cuál va mejor para la noche?"].filter(b => llano(b).replace(/[¿?]/g, "").trim() !== t.trim()).slice(0, 2)]
+  };
 }
 // "¿cuál dura más, el 9PM o el Asad?"
 function comparar(a, b, t) {
@@ -4347,7 +4448,8 @@ function respuestaFinal(original, t) {
 /* ---------- Entender ---------- */
 function entender(original) {
   // Los precios entre parentesis de los botones no cuentan como tamaños ni cantidades
-  const t = " " + llano(original.replace(/\([^)]*\)/g, " ")).replace(/[¿?¡!.,;:()$]/g, " ").replace(/\s+/g, " ") + " ";
+  // Siempre " palabra palabra ", con un solo espacio en cada punta (aunque el mensaje empiece con ¿ o ¡)
+  const t = " " + llano(original.replace(/\([^)]*\)/g, " ")).replace(/[¿?¡!.,;:()$]/g, " ").replace(/\s+/g, " ").trim() + " ";
 
   // 1. Si el asistente estaba esperando una respuesta concreta
   if (pendiente) { const r = respuestaPendiente(original, t); if (r) return r; pendiente = null; }
@@ -4399,7 +4501,7 @@ ${r.texto.split("\n").slice(1).join("\n")}` };
   }
   if (/\bprefiero otro aroma\b/.test(t)) { perfil.familias.clear(); perfil.notas.clear(); preguntado.delete("aroma"); return seguirEncuesta("¡Dale, cambiemos! "); }
   if (/\bempezar de nuevo\b/.test(t) || /\b(recomend\w*|suger\w*|aconsej\w*)\b/.test(t) && /\b(otro|otra|de nuevo|desde cero)\b/.test(t) && !/\b(otros|parecido|mas)\b/.test(t)) {
-    Object.assign(perfil, { generos: [], maximo: null, barato: false, marca: null, body: false, regalo: false, estilo: null, base: null, formato: null, sinFuerte: false, sinTope: false });
+    Object.assign(perfil, { generos: [], maximo: null, barato: false, marca: null, body: false, regalo: false, estilo: null, base: null, formato: null, sinFuerte: false, sinTope: false, dulceSuave: false });
     plan = [];
     ["familias", "evitar", "temporadas", "intensidades", "notas"].forEach(k => perfil[k].clear());
     preguntado.clear(); mostrados.clear(); rechazados.clear(); encargueVistos.clear();
@@ -4407,8 +4509,7 @@ ${r.texto.split("\n").slice(1).join("\n")}` };
   }
 
   const nombrados = perfumesNombrados(t);
-  const ordinal = t.match(/\b(el |la )?(primer\w*|segund\w*|tercer\w*|ultim\w*)\b/);
-  const deLista = ordinal && ultimaLista.length ? ultimaLista[{ p: 0, s: 1, t: 2, u: ultimaLista.length - 1 }[ordinal[2][0]]] : null;
+  const deLista = deLaLista(t);
   const referido = nombrados.length === 1 ? nombrados[0] : deLista || (/\b(lo|la|ese|esa|este|esta|eso|el mismo)\b|\w+(lo|la)\b/.test(t) ? ultimo : null);
 
   // 5. Agregar al carrito: "agregalo", "sumame un decant de 5 del maleka", "lo quiero"
@@ -4447,12 +4548,13 @@ ${r.texto.split("\n").slice(1).join("\n")}` };
   // 6. Comparar dos perfumes, o una pregunta puntual sobre uno
   const varios = variosNombrados(t);
   if (varios.length === 2 && /\b(cual|diferencia\w*|mejor|vs|versus|o el|o la|o|compar\w*|entre)\b/.test(t)) return comparar(varios[0], varios[1], t);
-  if (/^ cual (dura mas|es mas \w+|va mejor) /.test(t) && ultimaLista.length >= 2) return comparar(ultimaLista[0], ultimaLista[1], t);
+  if (/^ (y )?cual (dura mas|es (el )?mas \w+|va mejor|me recomendas|elegirias|conviene|es mejor|sale menos) /.test(t) && ultimaLista.length >= 2) return compararVarios(ultimaLista, t);
   const aspecto = aspectoDe(t);
   const pideAlgo = /\b(algo|alguno|alguna|uno que|una que|recomend\w*|busco|buscando|sugeri\w*|otro|otra|cual me)\b/.test(t);
   const corto = t.trim().split(" ").length <= 7;
   const sujeto = nombrados.length === 1 ? nombrados[0] : deLista || (ultimo && (referido || corto) && !pideAlgo ? ultimo : null);
-  if (aspecto && sujeto && !pideAlgo && !(aspecto === "stock" && !nombrados.length && !referido && !/\bfrasco/.test(t))) { ultimoAspecto = aspecto; return respuestaAspecto(sujeto, aspecto, t); }
+  const consultaGeneral = !nombrados.length && !deLista && /\b(los|las|tienen|hay|venden) ?(decants|difusores|frascos|perfumes|fragancias)\b|\bfrascos\b/.test(t);
+  if (aspecto && sujeto && !pideAlgo && !consultaGeneral && !(aspecto === "stock" && !nombrados.length && !referido && !/\bfrasco/.test(t))) { ultimoAspecto = aspecto; return respuestaAspecto(sujeto, aspecto, t); }
   // "¿y el Asad?" justo despues de preguntar algo puntual: la misma pregunta, sobre el otro perfume
   if (!aspecto && ultimoAspecto && (nombrados.length === 1 || deLista) && /^ (y|y el|y la|y del|y de la|que tal el|que tal la|el|la) /.test(t) && corto) return respuestaAspecto(nombrados[0] || deLista, ultimoAspecto, t);
   ultimoAspecto = null;
@@ -4509,7 +4611,9 @@ ${r.texto.split("\n").slice(1).join("\n")}` };
   if (cambio || pide) {
     const dicho = cambio ? acuse(fotoAntes) : "";
     if (!plan.length) armarPlan();
-    const primera = !preguntado.size && !encuestaHecha();
+    const BASICAS = ["quien", "aroma", "momento", "intensidad"];
+    const vaAPreguntar = !(BASICAS.every(x => PASOS[x].listo()) && !BASICAS.some(x => preguntado.has(x))) && plan.some(x => !PASOS[x].listo() && !preguntado.has(x));
+    const primera = !preguntado.size && vaAPreguntar;
     return seguirEncuesta(`${dicho}${primera ? azar(["Para recomendarte bien y no mandarte cualquiera, te hago unas preguntas rápidas 😊\n\n", "Así te recomiendo algo que de verdad te guste, te hago un par de preguntas cortitas 😊\n\n", "Antes de mostrarte opciones, unas preguntitas rápidas para acertar 🎯\n\n"]) : ""}`);
   }
   return noSe(original);
@@ -4541,6 +4645,7 @@ function consejosGenerales(principiante = false) {
 }
 
 function fichaPerfume(p, t) {
+  if (p.sinStock) return { ...sinStockChat(p, `**${p.nombre}** de ${p.marca}: ${p.descripcion.toLowerCase()} Notas: ${p.notas}\n\n`), perfumes: [p, ...sinStockChat(p).perfumes].slice(0, 3) };
   // Si recien se mostro su ficha, no se repite: se ofrece lo puntual
   if (ultimo === p && vistos.get(p)?.has("ficha")) return { texto: azar([`Del **${p.nombre}** ya te conté lo principal 😊 ¿Qué querés saber puntualmente?`, `¿Qué te gustaría saber del **${p.nombre}**? Te puedo decir cuánto dura, cómo huele, para qué ocasión va o cuánto sale.`]), botones: chipsSobre(p, vistos.get(p)) };
   ultimo = p;
@@ -4612,14 +4717,15 @@ function puntajeDe(p, datos) {
   if (datos.temporadas.size) s += datos.temporadas.has(p.seccion) ? 4 : p.seccion === "versatil" ? 1 : -2;
   if (datos.intensidades.size) s += datos.intensidades.has(p.intensidad) ? 4 : -2;
   if (datos.sinFuerte && p.intensidad === "intenso") s -= 5;
+  if (datos.dulceSuave) s -= Math.max(0, afinidad(p, "dulce") - 8) * 2 + (p.intensidad === "intenso" ? 3 : 0);
   if (datos.estilo) s += ESTILOS[datos.estilo].familias.reduce((n, f) => n + Math.min(4, afinidad(p, f)) / 2, 0) + (datos.estilo === "seductor" && p.intensidad === "intenso" ? 2 : 0);
   if (datos.base && datos.base !== p) s += (datos.base.familias || []).filter(f => p.familias?.includes(f)).length * 2;
   if (datos.generos.includes(p.genero)) s += 1;
   return s;
 }
-function recomendar(original, otros = false, datos = perfil, menos = null) {
+function recomendar(original, otros = false, datos = perfil, menos = null, ampliado = false) {
   const g = datos.generos, quiereBody = datos.body || g.includes("body");
-  let lista = PRODUCTOS.filter(p => !p.prueba && p !== menos && p !== datos.base && !rechazados.has(p));
+  let lista = PRODUCTOS.filter(p => !p.prueba && !p.sinStock && p !== menos && p !== datos.base && !rechazados.has(p));
   lista = quiereBody && !g.length ? lista.filter(p => p.genero === "body") : lista.filter(p => p.genero !== "body" || quiereBody);
   if (g.length) lista = lista.filter(p => g.includes(p.genero) || p.genero === "unisex" || (quiereBody && p.genero === "body"));
   if (datos.marca) lista = lista.filter(p => p.marca === datos.marca);
@@ -4636,7 +4742,7 @@ function recomendar(original, otros = false, datos = perfil, menos = null) {
   if (datos.familias.size) {
     const fuertes = lista.filter(p => [...datos.familias].every(f => afinidad(p, f) >= 5));
     const algo = lista.filter(p => [...datos.familias].some(f => afinidad(p, f) >= 5));
-    if (fuertes.length >= 3) lista = fuertes; else if (algo.length >= 3) lista = algo;
+    if (fuertes.length >= 3 && !ampliado) lista = fuertes; else if (algo.length >= 3) lista = algo;
     else if (!fuertes.length && !algo.length) nota.push("No encontré uno con todo lo que pediste; estos son los más cercanos.");
   }
   let elegidos = lista.map(p => ({ p, s: puntajeDe(p, datos) + Math.random() * 1.5 })); // un poco de azar: no siempre los mismos
@@ -4647,12 +4753,18 @@ function recomendar(original, otros = false, datos = perfil, menos = null) {
   // Lo que tiene justo la nota pedida nunca queda relegado por haberse mostrado antes
   const yaVisto = x => mostrados.has(x.p) && !(datos.notas.size && !otros && [...datos.notas].some(k => NOTAS[k] && tieneNota(x.p, k)));
   const nuevos = buenos.filter(x => !yaVisto(x)), vistos = elegidos.filter(yaVisto);
-  elegidos = (nuevos.length ? nuevos : buenos).concat(elegidos.filter(x => !buenos.includes(x) && !yaVisto(x)), vistos);
+  elegidos = otros
+    ? nuevos.concat(elegidos.filter(x => !buenos.includes(x) && !yaVisto(x)), vistos)   // pidio otros: nada repetido mientras haya
+    : (nuevos.length ? nuevos : buenos).concat(elegidos.filter(x => !buenos.includes(x) && !yaVisto(x)), vistos);
   const top = [], marcas = new Set();
   // Se varian las marcas, salvo que dos de la misma marca sean claramente lo mejor (por ejemplo, los dos con coco)
   for (const x of elegidos) if (top.length < 3 && (!marcas.has(x.p.marca) || x.s >= tope - 2.5)) { top.push(x.p); marcas.add(x.p.marca); }
   for (const x of elegidos) if (top.length < 3 && !top.includes(x.p)) top.push(x.p);
   if (!top.length) return noSe(original || "Busco un perfume");
+  if (otros && !ampliado && datos.familias.size && top.every(p => mostrados.has(p))) {
+    const mas = recomendar(original, true, datos, menos, true); // ya vio todo lo exacto: se abre un poco el criterio
+    if (!mas.perfumes?.every(p => top.includes(p))) return { ...mas, texto: azar(["De lo más exacto ya te mostré todo, así que abro un poco la búsqueda:", "Ya viste los que más encajan. Estos se acercan bastante:"]) + "\n" + mas.texto.split("\n").slice(1).join("\n") };
+  }
   if (otros && top.every(p => mostrados.has(p))) nota.push("Ya te mostré los que mejor van con lo que buscás. Si querés, cambiemos algo: otro aroma, más suave o más intenso.");
   top.forEach(p => mostrados.add(p));
   ultimaLista = top;
@@ -4668,6 +4780,7 @@ function recomendar(original, otros = false, datos = perfil, menos = null) {
   if (datos.temporadas.size) dicho.push([...datos.temporadas].map(s => ({ versatil: "para **todos los días**", verano: "para **el calor**", invierno: "para **la noche o el frío**" })[s]).join(""));
   if (datos.intensidades.size) dicho.push(`**${[...datos.intensidades].map(i => singular(INTENSIDADES[i])).join("")}**`);
   if (datos.sinFuerte) dicho.push("que **no sea muy fuerte**");
+  if (datos.dulceSuave) dicho.push("que **no empalague**");
   if (datos.estilo) dicho.push(`de estilo **${ESTILOS[datos.estilo].nombre}**`);
   if (datos.base) dicho.push(`en la línea del **${datos.base.nombre}**`);
   if (datos.marca) dicho.push(`de **${datos.marca}**`);
@@ -4703,6 +4816,12 @@ function dudaFrecuente(t) {
     return { texto: `**Cómo funciona el encargue** 📦\n• Es para los **frascos enteros** (hoy no los tengo en stock) y para perfumes que no están en el catálogo.\n• Me consultás por WhatsApp, mi creador averigua y te pasa el precio. Por encargue sale **un poco menos** que el precio de lista.\n• Demora **${demora()}**.\n• Lo que sí está en stock ya: **decants** y **difusores** de todos los perfumes.`, botones: ["Recomendame un perfume", "Busco un olor en especial", "¿Qué es un decant?"] };
   if (/\b(envase\w*|frasquito\w*|transparent|black|brown|gold|blue)\b/.test(t))
     return { texto: "Envases para decants (no cambian el precio):\n" + ENVASES.map(e => `• **${e.nombre}** (${e.tapa.toLowerCase()}): ${e.tamaños.map(i => FORMATOS.decants.opciones[i]).join(", ")}`).join("\n") + "\nLo elegís al agregar el decant, o me decís el color y te lo pongo.", botones: ["¿Qué es un decant?", "Recomendame un perfume"] };
+  const preguntaPrecio = /\b(cuanto\w*|precio\w*|valor\w*|sale\w*|cuesta\w*)\b/.test(t);
+  if (preguntaPrecio && /\b(decant\w*|difusor\w*)\b/.test(t)) {
+    const tipo = /\bdecant/.test(t) ? "decants" : "difusores";
+    const rango = i => { const v = PRODUCTOS.map(p => p[tipo]?.[i]).filter(x => x != null); return `${precioTexto(Math.min(...v))} a ${precioTexto(Math.max(...v))}`; };
+    return { texto: `${tipo === "decants" ? "Los **decants**" : "Los **difusores**"} cambian de precio según el perfume:\n${FORMATOS[tipo].opciones.map((o, i) => `• ${o}: de ${rango(i)}`).join("\n")}\nDecime qué perfume te interesa y te paso el precio exacto.`, botones: ["Recomendame un perfume", tipo === "decants" ? "¿Qué es un decant?" : "¿Cómo es el difusor?"] };
+  }
   if (/\b(decant\w*|muestra\w*|tamano de viaje|chiquito\w*)\b/.test(t))
     return { texto: `Un **decant** es el mismo perfume pasado a un frasquito con atomizador. Sirve para probar un aroma sin comprar el frasco entero, o para llevarlo en la cartera o la mochila. Hay de **3, 5 y 10 ml**, desde ${desde("decants")}. Como referencia, 5 ml son unas 50 a 70 atomizaciones.`, botones: ["Envases disponibles", "Recomendame un perfume"], ir: "decants" };
   if (/\b(difusor\w*|auto|coche|carro|aromatizante\w*)\b/.test(t))
