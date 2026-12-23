@@ -638,7 +638,7 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
 
 <dialog class="tienda" id="asistente" aria-labelledby="titulo-asistente"><div class="caja">
   <header><div><h2 id="titulo-asistente" tabindex="-1">Demian</h2><p>Tu asesor de perfumes</p></div><button class="calificar" type="button" data-calificar="" aria-label="Calificar la atención de Demian">⭐<span>Calificar</span></button><button class="cerrar-caja" type="button" data-cerrar="" aria-label="Cerrar el chat"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 14 14M16 2 2 16"></path></svg></button></header>
-  <ul class="charla rollo" aria-live="polite"></ul>
+  <ul class="charla rollo ph-no-capture" aria-live="polite"></ul>
   <footer><form class="enviar-pregunta"><input id="pregunta" type="text" autocomplete="off" maxlength="300" placeholder="Escribí tu consulta…" aria-label="Tu consulta" enterkeyhint="send"><button type="submit" aria-label="Enviar">➤</button></form></footer>
 </div></dialog>
 <div class="nota" role="status"></div>
@@ -674,7 +674,7 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
     <div class="renglon grande"><span>TOTAL</span><b data-total="" aria-live="polite"></b></div>
     <p class="consulta-extra" hidden="">Falta sumar los productos a consultar.</p>
     <p class="falta" role="status" hidden=""></p>
-    <a class="finalizar" target="_blank" rel="noopener" role="link">🟢 FINALIZAR PEDIDO POR WHATSAPP</a>
+    <a class="finalizar ph-no-capture" target="_blank" rel="noopener" role="link">🟢 FINALIZAR PEDIDO POR WHATSAPP</a>
     <p class="plan-b">¿No se abre WhatsApp? Copiá el pedido y pegalo en el chat<span data-numero=""></span>.</p>
     <button class="copiar-pedido" type="button" data-copiar="">📋 COPIAR PEDIDO</button>
     <div class="enlaces"><button type="button" data-cerrar="">Seguir comprando</button><button class="quitar" type="button" data-vaciar="">Vaciar carrito</button></div>
@@ -4869,4 +4869,153 @@ function dudaFrecuente(t) {
     return { texto: `Los **decants** arrancan en ${desde("decants")} y los **difusores** en ${desde("difusores")}, en stock. Los **frascos enteros** van de ${precioTexto(Math.min(...PRODUCTOS.map(p => p.precio).filter(x => x != null)))} a ${precioTexto(Math.max(...PRODUCTOS.map(p => p.precio).filter(x => x != null)))} de lista, sin stock inmediato: por encargue salen un poco menos. Decime qué perfume y te paso todos sus precios.`, botones: ["Algo económico", "¿Qué es un decant?", "¿Cómo funciona el encargue?"] };
   return null;
 }
-</script></body></html>
+</script>
+
+<style>
+/* Aviso de estadisticas: va arriba de todo y no tapa nada */
+.aviso-datos { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem .875rem; padding: .625rem 1rem; background: #121113; border-bottom: 1px solid #3A3428; color: #E9E2D0; font-size: .875rem; line-height: 1.4; text-align: center; }
+.aviso-datos[hidden] { display: none; }
+.aviso-datos p { margin: 0; }
+.aviso-datos button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid #D4AF5F; border-radius: 1.5rem; background: none; color: #EBCB82; font: inherit; font-weight: 600; cursor: pointer; }
+.aviso-datos button[data-datos="si"] { background: #D4AF5F; color: #0B0B0C; }
+</style>
+<script id="estadisticas">
+/* ---------- Estadisticas (PostHog) ----------
+   Cuenta que perfumes se miran y en que paso se va cada visita. No guarda lo que el cliente escribe:
+   los campos van tapados y el chat y el mensaje del pedido no se graban.
+   Para no contar tus propias visitas, abri una vez tu catalogo con ?yo=1 al final del link (?yo=0 lo deshace). */
+(() => {
+  const CLAVE = "phc_C8kpqP7c4VXA4PHpLyPcvw6oCDY9ujmWHEsFAgRqudq8";
+  const REGION = "us"; // "us" o "eu", segun la direccion de tu panel de PostHog
+  const leer = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const guardar = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } };
+
+  const yo = new URLSearchParams(location.search).get("yo");
+  if (yo === "1") { guardar("sin-estadisticas", "1"); avisar("✓ Listo: las visitas desde este navegador no se cuentan."); }
+  if (yo === "0") { guardar("sin-estadisticas", null); avisar("Las visitas desde este navegador vuelven a contarse."); }
+  if (leer("sin-estadisticas") || location.protocol !== "https:") return;
+
+  let activo = true, listo = false;
+  const espera = [];
+  const contar = (evento, datos = {}, opciones) => {
+    if (!activo) return;
+    try { listo ? window.posthog.capture(evento, datos, opciones) : espera.push([evento, datos]); } catch { /* nunca frena la compra */ }
+  };
+
+  const s = document.createElement("script");
+  s.async = true;
+  s.crossOrigin = "anonymous";
+  s.src = `https://${REGION}-assets.i.posthog.com/static/array.js`;
+  s.onload = () => {
+    if (!activo || !window.posthog?.init) return;
+    try {
+      window.posthog.init(CLAVE, {
+        api_host: `https://${REGION}.i.posthog.com`,
+        ui_host: `https://${REGION}.posthog.com`,
+        person_profiles: "identified_only",
+        autocapture: false, // los enlaces de WhatsApp llevan el pedido adentro: se cuenta el toque, no el contenido
+        capture_dead_clicks: false,
+        capture_pageview: true,
+        capture_pageleave: true,
+        session_recording: { maskAllInputs: true, blockSelector: ".ph-no-capture, .charla, .finalizar", maskTextSelector: ".vacio, .pedido-texto, #perfumes .rollo p" }
+      });
+      listo = true;
+      espera.splice(0).forEach(x => contar(...x));
+    } catch { /* sin estadisticas, el catalogo funciona igual */ }
+  };
+  document.head.append(s);
+
+  /* Aviso al cliente */
+  if (!leer("aviso-datos")) {
+    const a = document.createElement("div");
+    a.className = "aviso-datos";
+    a.setAttribute("role", "region");
+    a.setAttribute("aria-label", "Aviso de estadísticas");
+    a.innerHTML = `<p>Usamos estadísticas y grabamos la navegación para mejorar el catálogo. No guardamos lo que escribís.</p><button type="button" data-datos="si">Entendido</button><button type="button" data-datos="no">No, gracias</button>`;
+    a.addEventListener("click", e => {
+      const d = e.target.closest("[data-datos]")?.dataset.datos;
+      if (!d) return;
+      guardar("aviso-datos", "1");
+      a.hidden = true;
+      if (d === "no") {
+        activo = false;
+        guardar("sin-estadisticas", "1");
+        try { if (listo) { window.posthog.stopSessionRecording(); window.posthog.opt_out_capturing(); } } catch { /* nada que apagar */ }
+      }
+    });
+    document.body.prepend(a);
+  }
+
+  /* ---------- Pasos de la compra ---------- */
+  const datosDe = (p, o) => ({ perfume: p.nombre, marca: p.marca, ...(o ? { presentacion: o.nombre, precio: o.precio ?? null } : {}) });
+  const resumen = () => { const l = lineas(); return { productos: l.reduce((n, x) => n + x.l.cant, 0), total: totalDe(l), perfumes: l.map(x => x.p.nombre) }; };
+
+  // Miro un perfume: la tarjeta estuvo a la vista 2 segundos. Una vez por visita.
+  if ("IntersectionObserver" in window) {
+    const relojes = new Map();
+    const ojo = new IntersectionObserver(lista => lista.forEach(e => {
+      clearTimeout(relojes.get(e.target));
+      if (e.isIntersecting) relojes.set(e.target, setTimeout(() => {
+        if (document.hidden || $("dialog[open]")) return;
+        const x = indice.find(i => i.li === e.target);
+        if (x) contar("vio_perfume", { ...datosDe(x.p), precio_frasco: x.p.precio });
+        ojo.unobserve(e.target);
+      }, 2000));
+    }), { threshold: .6 });
+    indice.forEach(x => ojo.observe(x.li));
+  }
+
+  // Abrio una ventana
+  const alAbrir = (id, hacer) => {
+    const v = $(id);
+    new MutationObserver(() => { if (v.open) hacer(); }).observe(v, { attributes: true, attributeFilter: ["open"] });
+  };
+  alAbrir("#elegir", () => { if (compra && !compra.editar) contar("abrio_perfume", datosDe(compra.p)); });
+  alAbrir("#carrito", () => contar("abrio_carrito", resumen()));
+  alAbrir("#asistente", () => contar("abrio_demian"));
+
+  // Agrego al carrito, desde la ventana o desde el chat
+  let antes = new Map();
+  const foto = () => { const m = new Map(); carrito.forEach(l => { const k = l.id + "|" + l.op; m.set(k, (m.get(k) || 0) + l.cant); }); return m; };
+  antes = foto();
+  let pedido = false, editando = false;
+  const original = window.guardarCarrito;
+  window.guardarCarrito = function () {
+    original();
+    try {
+      const ahora = foto();
+      editando = !!(compra?.editar && $("#elegir").open);
+      if (!editando) for (const [k, n] of ahora) if (n > (antes.get(k) || 0)) {
+        const [op, ...id] = k.split("|").reverse(), p = productoDe(id.reverse().join("|"));
+        if (p) contar("agrego_al_carrito", { ...datosDe(p, opcionesDe(p).find(o => o.clave === op)), cantidad: n - (antes.get(k) || 0), desde_demian: $("#asistente").open });
+        pedido = false;
+      }
+      antes = ahora;
+    } catch { /* nunca frena la compra */ }
+  };
+
+  // Toques finales. Se cuenta que se toco, no lo que dice el mensaje.
+  document.addEventListener("click", e => {
+    const a = e.target.closest?.("a, button");
+    if (!a) return;
+    if (a.matches(".finalizar")) {
+      if (a.getAttribute("aria-disabled") === "true") return contar("finalizar_con_datos_faltantes", { faltan: faltantes().map(f => f.texto), ...resumen() });
+      pedido = true;
+      return contar("abrio_whatsapp_con_pedido", { ...resumen(), entrega: cliente.entrega, pago: cliente.pago }, { send_instantly: true });
+    }
+    if (a.matches("[data-copiar]")) { pedido = true; return contar("copio_pedido", resumen()); }
+    if (a.matches('a[href*="wa.me/"]')) {
+      const li = a.closest("li"), x = li && indice.find(i => i.li === li);
+      const enVentana = a.closest("#elegir") && compra;
+      contar("consulto_por_whatsapp", { desde: enVentana ? "ventana" : a.closest("#asistente") ? "demian" : x ? "tarjeta" : "otro",
+        ...(enVentana ? datosDe(compra.p) : x ? datosDe(x.p) : {}) }, { send_instantly: true });
+    }
+  }, true);
+
+  // Se fue con cosas en el carrito y sin pasar a WhatsApp
+  addEventListener("pagehide", () => {
+    if (listo && !pedido && lineas().length) contar("se_fue_con_carrito", { ...resumen(), abierto: $("dialog[open]")?.id || "catalogo" }, { transport: "sendBeacon", send_instantly: true });
+  });
+})();
+</script>
+</body></html>
