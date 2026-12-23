@@ -579,6 +579,58 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
 .aviso-llega { margin-top: .875rem; padding: .625rem .875rem; border-left: 3px solid var(--oro, #D4AF5F); border-radius: 0 .5rem .5rem 0; background: rgba(212, 175, 95, .08); color: #E9E2D0; font-size: .9375rem; line-height: 1.45; }
 .aviso-llega b { display: block; margin-bottom: .125rem; color: var(--oro-claro, #EBCB82); font-size: .9375rem; }
 .etiqueta.llega, .etiqueta.sin-stock { white-space: nowrap; }
+
+/* ---------- Ofertas ---------- */
+.temporadas button[data-ancla=ofertas] { color: var(--luz-clara); font-weight: 700; }
+.cinta-ofertas { display: flex; align-items: center; gap: .875rem; width: 100%; margin-bottom: 1.75rem; padding: .875rem 1.125rem; border-radius: .75rem; background: linear-gradient(100deg, #EBCB82, #C99A3C); color: #14100A; text-align: left; line-height: 1.3; box-shadow: 0 10px 34px rgba(212, 175, 95, .28); }
+.cinta-ofertas span { flex: 1; font-size: 1rem; }
+.cinta-ofertas b { display: block; font-size: 1.1875rem; }
+.cinta-ofertas i { font-style: normal; font-weight: 700; white-space: nowrap; }
+.ofertas-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.oferta { display: flex; flex-direction: column; padding: 1.5rem 1.25rem 1.25rem; background: radial-gradient(80% 60% at 50% 45%, rgba(212, 175, 95, .2), transparent 75%), #12100C; border: 1px solid var(--luz); border-radius: 1rem; }
+.oferta h3 { margin: 0; font-size: clamp(1.75rem, 6vw, 2.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: var(--luz-clara); }
+.oferta > p { margin-top: .625rem; color: #E6DCC4; }
+.oferta .letra { font-size: .9375rem; color: var(--texto-suave); }
+.oferta .agregar { margin-top: auto; }
+.oferta-fotos { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin: 1.25rem 0 1rem; }
+.oferta-fotos span { position: relative; overflow: hidden; border-radius: 3rem 3rem .375rem .375rem; border: 1px solid #6B5A30; background: #EFE2CD; aspect-ratio: 5 / 9; }
+.oferta-fotos img { width: 100%; height: 100%; object-fit: cover; }
+.oferta-fotos .va-gratis { border: 2px solid var(--luz-clara); }
+.oferta-fotos em { position: absolute; inset: auto 0 0; padding: .125rem 0; background: #D4AF5F; color: #14100A; font-style: normal; font-size: .75rem; font-weight: 700; text-align: center; }
+.oferta-frasco { display: flex; align-items: center; gap: 1rem; margin: 1.25rem 0 1rem; }
+.oferta-frasco img { flex: none; height: 11rem; width: 6rem; object-fit: contain; filter: drop-shadow(0 10px 12px #000); }
+.oferta-frasco div { min-width: 0; line-height: 1.45; }
+.oferta-frasco b { display: block; font-size: 1.25rem; line-height: 1.25; }
+.oferta-frasco strong { display: block; margin-top: .25rem; font-size: 1.5rem; color: var(--luz-clara); }
+.oferta-frasco small { display: inline-block; margin-top: .375rem; padding: .125rem .625rem; border: 1px solid var(--luz); border-radius: 1rem; font-size: .875rem; color: var(--luz-clara); }
+.oferta .consultar + .consultar { margin-top: .625rem; }
+
+#aviso-ofertas .caja { left: 50%; top: 50%; width: min(24rem, calc(100% - 2.5rem)); max-height: calc(100% - 2rem); overflow: auto; padding: 1.5rem 1.25rem 1.25rem; transform: translate(-50%, -50%); border-radius: 1.25rem; text-align: center; background: radial-gradient(75% 45% at 50% 38%, rgba(212, 175, 95, .34), transparent 75%), #0D0B08; box-shadow: 0 0 60px rgba(212, 175, 95, .3); animation: abre-caja .32s var(--curva); }
+#aviso-ofertas.cierra .caja { animation: cierra-caja .24s ease-in forwards; }
+#aviso-ofertas .cerrar-caja { position: absolute; right: .75rem; top: .75rem; background: #0D0B08; }
+#aviso-ofertas .fotos { display: flex; justify-content: center; align-items: flex-end; gap: .25rem; height: 9.5rem; margin-top: 1.5rem; border-bottom: 3px solid #C99A3C; }
+#aviso-ofertas .fotos img { width: auto; height: 100%; max-width: 32%; object-fit: contain; object-position: bottom; }
+#aviso-ofertas .fotos img:not(:nth-child(2)) { height: 82%; }
+#aviso-ofertas h2 { margin-top: 1.125rem; font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: var(--oro-claro); }
+#aviso-ofertas p { margin-top: .625rem; line-height: 1.45; color: #E6DCC4; }
+#aviso-ofertas .luego { min-height: 2.75rem; margin-top: .375rem; padding: 0 1rem; color: var(--suave); text-decoration: underline; text-underline-offset: .3em; }
+
+#armar5 .caja { inset: 0 0 0 auto; width: min(32rem, 100%); border-width: 0 0 0 1px; animation: entra-carro .34s var(--curva); }
+#armar5.cierra .caja { animation: sale-carro .24s ease-in forwards; }
+.lugares { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; padding: 1rem 1.25rem 0; }
+.lugares button, .lugares span { position: relative; display: grid; place-items: center; width: 100%; height: 5rem; border: 1px dashed #6B624F; border-radius: .625rem; color: var(--suave); font-size: 1.125rem; font-weight: 600; overflow: hidden; }
+.lugares button { border: 1px solid var(--oro); background: #171618; }
+.lugares .mini { width: 100%; height: 100%; background: none; }
+.lugares u { position: absolute; right: .125rem; top: .125rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #0B0B0C; color: var(--oro-claro); font-size: .875rem; line-height: 1.25rem; text-align: center; text-decoration: none; }
+.lugares em { position: absolute; inset: auto 0 0; background: var(--oro); color: #14100A; font-style: normal; font-size: .6875rem; font-weight: 700; line-height: 1.125rem; text-align: center; }
+#armar5 .perfumes-lista i { font-style: normal; flex: none; min-width: 1.75rem; height: 1.75rem; border-radius: 1rem; background: var(--oro); color: #14100A; font-weight: 700; line-height: 1.75rem; text-align: center; }
+#armar5 .dorado:disabled { background: #2A2A2C; color: #A09A8C; }
+#armar5 .ahorro { margin-top: .25rem; font-size: .9375rem; color: var(--suave); }
+.promo-carro { display: grid; gap: .5rem; margin-bottom: .75rem; }
+.promo-carro p { padding: .5rem .75rem; border: 1px solid var(--raya); border-radius: .5rem; font-size: .9375rem; line-height: 1.4; }
+.promo-carro .si { border-color: var(--oro); color: var(--oro-claro); font-weight: 600; }
+.promo-carro .enlace { color: var(--oro-claro); font: inherit; font-weight: 700; text-decoration: underline; }
+.perfumes-lista strong small { display: block; font-size: .8125rem; font-weight: 400; text-align: right; }
 </style>
 
 </head>
@@ -607,6 +659,10 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
     <div class="tipos"></div>
     <div class="atajos"></div>
     <button class="mover" type="button" data-movimiento="" hidden="">Activar movimiento</button>
+  </section>
+  <section class="adicional" id="ofertas" aria-labelledby="titulo-ofertas" hidden="">
+    <header><h2 id="titulo-ofertas">OFERTAS HASTA FIN DE AÑO</h2><p></p></header>
+    <div class="ofertas-lista"></div>
   </section>
   <section class="aroma" aria-labelledby="titulo-aroma" hidden="">
     <div class="aroma-arriba"><h2 id="titulo-aroma">¿QUÉ TIPO DE AROMA ESTÁS BUSCANDO?</h2><button class="enlace" type="button" data-categorias="">Cambiar categoría</button></div>
@@ -661,6 +717,23 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
   <div class="rollo"><ul class="perfumes-lista"></ul></div>
 </div></dialog>
 
+<dialog class="tienda" id="aviso-ofertas" aria-labelledby="titulo-aviso"><div class="caja">
+  <button class="cerrar-caja" type="button" data-cerrar="" aria-label="Cerrar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 14 14M16 2 2 16"></path></svg></button>
+  <div class="fotos" aria-hidden="true"></div>
+  <h2 id="titulo-aviso" tabindex="-1" autofocus="">Tenemos ofertas hasta fin de año</h2>
+  <p>Llevá 5 decants árabes y pagá 4, o llevate un regalo con tu frasco. ¡Entrá y velas!</p>
+  <button class="dorado" type="button" data-ver-ofertas="">VER OFERTAS</button>
+  <button class="luego" type="button" data-cerrar="">Ahora no</button>
+</div></dialog>
+
+<dialog class="tienda" id="armar5" aria-labelledby="titulo-armar5"><div class="caja">
+  <header><div><h2 id="titulo-armar5" tabindex="-1" autofocus="">Elegí tus 5 decants árabes</h2><p>De 5 ml. El más económico va gratis.</p></div><button class="cerrar-caja" type="button" data-cerrar="" aria-label="Cerrar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 14 14M16 2 2 16"></path></svg></button></header>
+  <div class="lugares" aria-label="Decants elegidos"></div>
+  <div class="buscar-caja"><input id="filtro-armar5" type="search" placeholder="Buscar por nombre, marca o nota" autocomplete="off" aria-label="Buscar perfume" enterkeyhint="search"></div>
+  <div class="rollo"><ul class="perfumes-lista"></ul></div>
+  <footer><div class="renglon grande"><span>Pagás</span><b data-paga="" aria-live="polite"></b></div><p class="ahorro"></p><button class="dorado" type="button" data-sumar5=""></button></footer>
+</div></dialog>
+
 <dialog class="tienda" id="carrito" aria-labelledby="titulo-carrito"><div class="caja">
   <header><div><h2 id="titulo-carrito" tabindex="-1" autofocus="">🛒 Mi carrito</h2></div><button class="cerrar-caja" type="button" data-cerrar="" aria-label="Cerrar carrito"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 14 14M16 2 2 16"></path></svg></button></header>
   <div class="rollo"><ul class="lineas"></ul><p class="carro-vacio">Todavía no agregaste productos.</p>
@@ -671,6 +744,7 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
       <p class="grupo-titulo">Medio de pago</p><div class="eleccion" data-cliente="pago"></div>
     </fieldset></div>
   <footer>
+    <div class="promo-carro" hidden=""></div>
     <div class="renglon grande"><span>TOTAL</span><b data-total="" aria-live="polite"></b></div>
     <p class="consulta-extra" hidden="">Falta sumar los productos a consultar.</p>
     <p class="falta" role="status" hidden=""></p>
@@ -1306,6 +1380,7 @@ const PRODUCTOS = [
   },
   {
     "nombre": "Asad Elixir",
+    "unidades": 1,
     "marca": "Lattafa",
     "seccion": "invierno",
     "ml": 100,
@@ -3107,6 +3182,7 @@ carrito = carrito.filter(l => { const p = productoDe(l.id); return p && !p.sinSt
 // Cada linea con su producto y su precio actual. Lo que ya no esta en venta se descarta.
 const lineas = () => carrito.map(l => {
   const p = productoDe(l.id), o = p && opcionesDe(p).find(x => x.clave === l.op);
+  if (o) l.cant = Math.min(l.cant, topeDe(p, l.op));
   if (o) l.env = envaseValido(o, l.env); // un decant siempre lleva un envase que exista en su tamaño
   return o && !p.sinStock && { l, p, o, subtotal: (o.precio ?? 0) * l.cant };
 }).filter(Boolean);
@@ -3117,7 +3193,30 @@ const presentacion = (p, o, env) => (o.clave === "frasco" && p.seccion !== "vict
   (env && o.tipo === "decants" ? ` – envase ${ENVASES.find(e => e.id === env)?.nombre}` : "");
 const nombreCompleto = p => llano(p.nombre).startsWith(llano(p.marca)) ? p.nombre : `${p.marca} ${p.nombre}`;
 const mini = p => `<div class="mini"><div class="frasco"><span>${frascoHTML(p)}</span></div></div>`;
-const totalDe = lista => lista.reduce((t, x) => t + x.subtotal, 0);
+/* ---------- Ofertas ----------
+   Se descuentan solas en el carrito, en el pedido de WhatsApp y en lo que dice Demian.
+   Pasada la fecha "hasta" desaparecen de toda la pagina, sin tocar nada. Con activa: false se apaga una sola. */
+const OFERTAS = {
+  hasta: "2026-12-31T23:59:59-03:00",
+  cinco: { activa: true, lleva: 5, op: "decants:1",
+    sinPromo: ["Paco Rabanne", "Hugo Boss", "Valentino", "Xerjoff"] }, // cada 5 decants arabes de 5 ml, el mas economico va gratis. Las marcas de sinPromo (diseñador y nicho) no entran
+  frasco: { activa: true, regalo: "decant recargable de 5 ml", destacado: "Asad Elixir" } // regalo por cada frasco entero
+};
+const hayOferta = id => OFERTAS[id].activa && Date.now() < Date.parse(OFERTAS.hasta);
+// Unidades que quedan de un frasco puntual ("unidades" en el producto). Sin ese dato, no hay limite.
+const topeDe = (p, op) => op === "frasco" && p?.unidades || TOPE;
+const esArabe = p => p.seccion !== "victoria" && !OFERTAS.cinco.sinPromo.includes(p.marca);
+const entraEnCinco = x => x.o.clave === OFERTAS.cinco.op && esArabe(x.p);
+const esFrasco = x => x.o.tipo === "frasco" && x.p.seccion !== "victoria";
+const cuentaCinco = lista => lista.reduce((n, x) => n + (entraEnCinco(x) ? x.l.cant : 0), 0);
+function descuentoDe(lista) {
+  if (!hayOferta("cinco")) return 0;
+  const precios = lista.flatMap(x => entraEnCinco(x) ? Array(x.l.cant).fill(x.o.precio) : []).sort((a, b) => a - b);
+  return precios.slice(0, Math.floor(precios.length / OFERTAS.cinco.lleva)).reduce((t, n) => t + n, 0);
+}
+const regalosDe = lista => hayOferta("frasco") ? lista.filter(esFrasco).reduce((n, x) => n + x.l.cant, 0) : 0;
+const regaloTexto = n => `${n} ${n === 1 ? OFERTAS.frasco.regalo : OFERTAS.frasco.regalo.replace("decant recargable", "decants recargables")}`;
+const totalDe = lista => lista.reduce((t, x) => t + x.subtotal, 0) - descuentoDe(lista);
 
 function cerrarVentana(v) {
   if (!v.open || v.classList.contains("cierra")) return;
@@ -3171,6 +3270,7 @@ function dibujarEleccion() {
   sumarEleccion();
 }
 function sumarEleccion() {
+  compra.cant = Math.min(compra.cant, topeDe(compra.p, compra.op)); // si queda una sola unidad, no deja pedir mas
   const { p, op, cant, editar } = compra, o = opcionesDe(p).find(x => x.clave === op);
   // Los envases dependen del tamaño: si el elegido no existe en este, pasa al primero que si
   compra.env = envaseValido(o, compra.envElegido ? compra.env : undefined); // sin eleccion del cliente, el primero del tamaño
@@ -3191,11 +3291,11 @@ function sumarEleccion() {
   }
   $("output", elegir).textContent = cant;
   $("[data-menos]", elegir).disabled = cant <= 1;
-  $("[data-mas]", elegir).disabled = cant >= TOPE;
+  $("[data-mas]", elegir).disabled = cant >= topeDe(p, op);
   // Si ya esta en el carrito se avisa antes, para no duplicar sin querer
   const otra = carrito.find(l => l !== editar && l.id === claveDe(p) && l.op === op && l.env === compra.env), aviso = $(".ya", elegir);
   aviso.hidden = !otra;
-  if (otra) aviso.textContent = `Ya tenés ${otra.cant} de esta presentación en el carrito. Si confirmás, van a ser ${Math.min(TOPE, otra.cant + cant)}.`;
+  if (otra) aviso.textContent = `Ya tenés ${otra.cant} de esta presentación en el carrito. Si confirmás, van a ser ${Math.min(topeDe(p, op), otra.cant + cant)}.${topeDe(p, op) === 1 ? " Queda una sola unidad." : ""}`;
   $("[data-confirmar]", elegir).textContent = editar ? "GUARDAR CAMBIO" : encargue ? "O sumarlo al pedido como encargue" : otra ? "SUMAR AL CARRITO" : "🛒 AGREGAR AL CARRITO";
 }
 elegir.addEventListener("change", e => {
@@ -3211,7 +3311,7 @@ elegir.addEventListener("click", e => {
   if (pasar) { compra.op = opcionesDe(compra.p).find(o => o.tipo === pasar.dataset.pasar).clave; dibujarEleccion(); return $("input[name=tipo]:checked", elegir)?.focus({ preventScroll: true }); }
   if (e.target.closest(".encargue-wsp")) return setTimeout(() => cerrarVentana(elegir), 300);
   if (e.target.closest("[data-menos]")) compra.cant = Math.max(1, compra.cant - 1);
-  else if (e.target.closest("[data-mas]")) compra.cant = Math.min(TOPE, compra.cant + 1);
+  else if (e.target.closest("[data-mas]")) compra.cant = Math.min(topeDe(compra.p, compra.op), compra.cant + 1);
   else if (e.target.closest("[data-confirmar]")) return confirmarEleccion();
   else return;
   sumarEleccion();
@@ -3221,7 +3321,7 @@ function confirmarEleccion() {
   const { p, op, cant, editar, env } = compra, id = claveDe(p), o = opcionesDe(p).find(x => x.clave === op);
   const otra = carrito.find(l => l !== editar && l.id === id && l.op === op && l.env === env);
   if (otra) {
-    otra.cant = Math.min(TOPE, otra.cant + cant); // misma presentacion: una sola linea
+    otra.cant = Math.min(topeDe(p, op), otra.cant + cant); // misma presentacion: una sola linea
     if (editar) carrito = carrito.filter(l => l !== editar);
   } else if (editar) Object.assign(editar, { op, cant, env });
   else carrito.push({ id, op, cant, env });
@@ -3262,7 +3362,7 @@ function pintarCarrito() {
       <h3>${n + 1}. ${esc(p.nombre)}</h3><p class="marca-linea">${esc(p.marca)}</p><p>${esc(presentacion(p, o, l.env))}</p></div></div>
     <div class="renglon"><div class="paso">
         <button type="button" data-linea="${carrito.indexOf(l)}" data-suma="-1" aria-label="Uno menos de ${esc(p.nombre)}"${l.cant <= 1 ? " disabled" : ""}>−</button><output>${l.cant}</output>
-        <button type="button" data-linea="${carrito.indexOf(l)}" data-suma="1" aria-label="Uno más de ${esc(p.nombre)}"${l.cant >= TOPE ? " disabled" : ""}>+</button></div>
+        <button type="button" data-linea="${carrito.indexOf(l)}" data-suma="1" aria-label="Uno más de ${esc(p.nombre)}"${l.cant >= topeDe(p, l.op) ? " disabled" : ""}>+</button></div>
       <div><small>${o.estado === "encargue" ? `Lista ${precioTexto(o.lista)}` : o.precio == null ? "" : `${precioTexto(o.precio)} c/u`}${p.llegaPronto || o.estado === "pronto" ? " · reserva, llega en unos días" : ""}</small><b>${o.precio == null ? "A consultar" : precioTexto(subtotal)}</b></div></div>
     <div class="enlaces">${opcionesDe(p).length > 1 ? `<button type="button" data-cambiar="${carrito.indexOf(l)}" aria-label="Cambiar presentación de ${esc(p.nombre)}">Cambiar presentación</button>` : "<span></span>"}
       <button class="quitar" type="button" data-quitar="${carrito.indexOf(l)}" aria-label="Eliminar ${esc(p.nombre)}, ${esc(presentacion(p, o, l.env))}">Eliminar</button></div></li>`).join("");
@@ -3270,6 +3370,12 @@ function pintarCarrito() {
   $(".datos-cliente", ventanaCarrito).hidden = !lista.length;
   $("[data-vaciar]", ventanaCarrito).hidden = !lista.length;
   $("[data-total]", ventanaCarrito).textContent = precioTexto(total);
+  // Ofertas: lo que ya gano y lo que le falta para ganar la de 5 decants
+  const rebaja = descuentoDe(lista), regalos = regalosDe(lista), deCinco = hayOferta("cinco") ? cuentaCinco(lista) % OFERTAS.cinco.lleva : 0;
+  $(".promo-carro", ventanaCarrito).innerHTML = (rebaja ? `<p class="si">Promo 5 decants árabes, pagás 4: -${precioTexto(rebaja)}</p>` : "") +
+    (regalos ? `<p class="si">De regalo con tu frasco: ${regaloTexto(regalos)}</p>` : "") +
+    (deCinco >= 2 ? `<p>Con ${OFERTAS.cinco.lleva - deCinco} decant${OFERTAS.cinco.lleva - deCinco === 1 ? "" : "s"} más de 5 ml de perfume árabe, el más económico te sale gratis. <button class="enlace" type="button" data-solo-arabes data-perfume-para="${OFERTAS.cinco.op}">Sumar otro</button></p>` : "");
+  $(".promo-carro", ventanaCarrito).hidden = !$(".promo-carro", ventanaCarrito).innerHTML;
   $(".consulta-extra", ventanaCarrito).hidden = !sinPrecio;
   $("[data-numero]", ventanaCarrito).textContent = WHATSAPP_NUMBER ? ` con el +${WHATSAPP_NUMBER.replace(/\D/g, "")}` : "";
   // Sin todos los datos del cliente no se puede finalizar ni copiar el pedido
@@ -3355,6 +3461,7 @@ function mensajePedido(lista, corto) {
       ...(o.estado === "encargue" ? [`   Precio: a consultar por encargue (lista ${precioTexto(o.lista)}, demora ${NEGOCIO.demoraEncargue || "aprox. 1 semana"})`] : o.precio == null ? ["   Precio: a consultar"] : l.cant === 1 ? [`   Precio: ${precio}`] : [`   Precio unitario: ${precio}`, `   Subtotal: ${precioTexto(subtotal)}`])].join("\n");
   });
   return ["¡Hola! Quiero realizar el siguiente pedido:", "", "🧴 MI PEDIDO", "", items.join(corto ? "\n" : "\n\n"), "", "━━━━━━━━━━━━━━",
+    ...(descuentoDe(lista) ? [`🎁 Promo 5 decants árabes, pago 4: -${precioTexto(descuentoDe(lista))}`] : []), ...(regalosDe(lista) ? [`🎁 De regalo: ${regaloTexto(regalosDe(lista))}`] : []),
     `💰 TOTAL DEL PEDIDO: ${!totalDe(lista) && lista.some(x => x.o.precio == null) ? "a consultar" : precioTexto(totalDe(lista)) + (lista.some(x => x.o.precio == null) ? " + productos a consultar" : "")}`, "",
     `• Nombre: ${cliente.nombre}`, `• Retiro o envío: ${textoEntrega()}`, `• Medio de pago: ${cliente.pago}`, "",
     ...(opinion.estrellas || opinion.comentario || opinion.busqueda ? [opinion.estrellas ? `⭐ Atención de Demian: ${opinion.estrellas}/5` : "", opinion.comentario ? `💬 Comentario: ${opinion.comentario}` : "", opinion.busqueda ? `🔎 Buscaba y no encontré: ${opinion.busqueda}` : "", ""].filter((x, i, a) => x || i === a.length - 1) : []),
@@ -3406,7 +3513,7 @@ ventanaCarrito.addEventListener("click", e => {
   if ("copiar" in d) return copiarPedido(b);
   if (d.suma) {
     const l = carrito[d.linea];
-    l.cant = Math.max(1, Math.min(TOPE, l.cant + Number(d.suma)));
+    l.cant = Math.max(1, Math.min(topeDe(productoDe(l.id), l.op), l.cant + Number(d.suma)));
     guardarCarrito();
     const mismo = $(`[data-linea="${d.linea}"][data-suma="${d.suma}"]`, ventanaCarrito);
     (mismo.disabled ? $(`[data-linea="${d.linea}"]:not(:disabled)`, ventanaCarrito) : mismo).focus();
@@ -3436,10 +3543,12 @@ document.addEventListener("click", e => {
 /* ---------- Elegir perfume desde Decants o Difusores ---------- */
 const ventanaPerfumes = $("#perfumes");
 let pedidoExtra = null; // presentacion que se esta buscando, por ejemplo "decants:1"
-function abrirPerfumes(op) {
+let soloArabes = false; // para completar la promo de 5
+function abrirPerfumes(op, arabes = false) {
+  soloArabes = arabes;
   pedidoExtra = op;
   const [tipo, i] = op.split(":"), f = FORMATOS[tipo];
-  $("#titulo-perfumes").textContent = `${f.uno} ${f.opciones[i].toLowerCase()}`;
+  $("#titulo-perfumes").textContent = f ? `${f.uno} ${f.opciones[i].toLowerCase()}` : "frasco por encargue";
   $("#filtro-perfumes").value = "";
   pintarPerfumes();
   abrirVentana(ventanaPerfumes);
@@ -3447,9 +3556,9 @@ function abrirPerfumes(op) {
 }
 function pintarPerfumes() {
   const [tipo, i] = pedidoExtra.split(":"), palabras = llano($("#filtro-perfumes").value).split(/\s+/).filter(Boolean);
-  const lista = indice.filter(x => !x.p.sinStock && x.p[tipo]?.[i] != null && palabras.every(t => x.texto.includes(t)));
+  const lista = indice.filter(x => !x.p.sinStock && (tipo === "frasco" ? x.p.seccion !== "victoria" && x.p.precio != null && estadoFrasco(x.p) === "encargue" : x.p[tipo]?.[i] != null) && (!soloArabes || esArabe(x.p)) && palabras.every(t => x.texto.includes(t)));
   $(".perfumes-lista").innerHTML = lista.map(({ p }) => `<li><button type="button" data-para="${PRODUCTOS.indexOf(p)}">${mini(p)}
-      <span><b>${esc(p.nombre)}</b><small>${esc(p.marca)}, ${esc(GENEROS[p.genero]?.aclara || GENEROS[p.genero]?.nombre || "")}</small></span><strong>${precioTexto(p[tipo][i])}</strong></button></li>`).join("")
+      <span><b>${esc(p.nombre)}</b><small>${esc(p.marca)}, ${esc(GENEROS[p.genero]?.aclara || GENEROS[p.genero]?.nombre || "")}</small></span><strong>${tipo === "frasco" ? `${precioTexto(p.precio)}<small>de lista</small>` : precioTexto(p[tipo][i])}</strong></button></li>`).join("")
     || `<li class="carro-vacio">Ningún perfume coincide.</li>`;
 }
 $("#filtro-perfumes").addEventListener("input", pintarPerfumes);
@@ -3459,19 +3568,120 @@ ventanaPerfumes.addEventListener("click", e => {
   ventanaPerfumes.close();
   abrirEleccion(PRODUCTOS[b.dataset.para], pedidoExtra);
 });
-document.addEventListener("click", e => { const b = e.target.closest("[data-perfume-para]"); if (b) abrirPerfumes(b.dataset.perfumePara); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-perfume-para]"); if (!b) return; const v = b.closest("dialog"); if (v) cerrarVentana(v); setTimeout(() => abrirPerfumes(b.dataset.perfumePara, "soloArabes" in b.dataset), v ? 260 : 0); });
 document.addEventListener("click", e => { if (e.target.closest("[data-abrir-carrito]")) flotante.click(); });
 
 flotante.addEventListener("click", () => { pintarCarrito(); abrirVentana(ventanaCarrito); $(".rollo", ventanaCarrito).scrollTop = 0; });
 // Si el catalogo esta abierto en dos pestañas, comparten el carrito
 addEventListener("storage", e => { if (e.key === GUARDADO) { carrito = leerCarrito(); pintarCarrito(); } });
 
+/* ---------- Seccion y ventanas de ofertas ---------- */
+const avisoOfertas = $("#aviso-ofertas"), armar5 = $("#armar5");
+[avisoOfertas, armar5].forEach(v => {
+  v.addEventListener("cancel", e => { e.preventDefault(); cerrarVentana(v); });
+  v.addEventListener("click", e => { if (e.target === v || e.target.closest("[data-cerrar]")) cerrarVentana(v); });
+});
+const destacado = () => PRODUCTOS.find(p => p.nombre === OFERTAS.frasco.destacado && !p.sinStock);
+function dibujarOfertas() {
+  const cinco = hayOferta("cinco"), frasco = hayOferta("frasco"), p = destacado();
+  $("#ofertas").hidden = !(cinco || frasco);
+  $(".cinta-ofertas")?.remove();
+  document.querySelectorAll('.temporadas [data-ancla="ofertas"]').forEach(b => { b.hidden = !(cinco || frasco); });
+  if (!cinco && !frasco) return;
+  const dia = new Date(OFERTAS.hasta).toLocaleDateString("es-AR", { day: "numeric", month: "long", timeZone: "America/Argentina/Buenos_Aires" });
+  $("#ofertas header p").textContent = `Válidas hasta el ${dia}. Se aplican solas en el carrito.`;
+  $(".inicio").insertAdjacentHTML("afterbegin", `<button class="cinta-ofertas" type="button" data-ancla="ofertas"><span><b>Ofertas hasta fin de año</b>${cinco ? "5 decants árabes de 5 ml pagando 4" : `Regalo con tu frasco`}</span><i>Ver →</i></button>`);
+  const envases = ENVASES.filter(e => e.tamaños.includes(1));
+  $(".ofertas-lista").innerHTML = (cinco ? `<article class="oferta"><h3>Elegís 4 y el quinto es gratis</h3>
+      <p>Cinco decants de 5 ml de perfumes árabes, con los aromas que quieras. Podés repetir.</p>
+      <div class="oferta-fotos" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<span${i === 4 ? ' class="va-gratis"' : ""}>${fotoSuelta(fotoEnvase(envases[i % envases.length], 1), "")}${i === 4 ? "<em>GRATIS</em>" : ""}</span>`).join("")}</div>
+      <p class="letra">El gratis es el más económico de los cinco. No incluye perfumes de diseñador.</p><br>
+      <button class="consultar agregar" type="button" data-armar5>ELEGIR MIS 5 DECANTS</button></article>` : "") +
+    (frasco ? `<article class="oferta"><h3>Con tu frasco, un regalo</h3>
+      <p>Comprando un perfume entero te llevás gratis un ${esc(OFERTAS.frasco.regalo)}.</p>
+      ${p ? `<div class="oferta-frasco">${fotoSuelta(p.imagen, `${p.marca} ${p.nombre}`)}<div><b>${esc(p.nombre)}</b>${esc(p.marca)}, ${p.ml} ml<strong>${precioTexto(p.precio)}</strong><small>${p.unidades === 1 ? "Queda 1" : "En stock"}${estadoFrasco(p) === "pronto" ? ", llega en unos días" : ""}</small></div></div>
+      <button class="consultar agregar" type="button" data-oferta-frasco>${estadoFrasco(p) === "pronto" ? "RESERVAR" : "LLEVAR"} EL ${esc(p.nombre.toUpperCase())}</button>` : "<br>"}
+      <button class="consultar secundaria" type="button" data-oferta-encargue>${p ? "Prefiero otro, por encargue" : "Elegir un frasco por encargue"}</button></article>` : "");
+}
+const irAOfertas = () => irA($("#ofertas"));
+
+/* Armar los 5 decants */
+let elegidos = [];
+const lleva = OFERTAS.cinco.lleva, iCinco = Number(OFERTAS.cinco.op.split(":")[1]);
+function abrirArmar5() {
+  elegidos = [];
+  $("#filtro-armar5").value = "";
+  pintarArmar5(); pintarLista5();
+  abrirVentana(armar5);
+  $(".rollo", armar5).scrollTop = 0;
+}
+function pintarArmar5() {
+  const precios = elegidos.map(p => p.decants[iCinco]), faltan = lleva - elegidos.length, total = precios.reduce((a, b) => a + b, 0);
+  const menor = faltan ? -1 : precios.lastIndexOf(Math.min(...precios)), libre = faltan ? 0 : precios[menor];
+  $(".lugares", armar5).innerHTML = Array.from({ length: lleva }, (_, i) => elegidos[i]
+    ? `<button type="button" data-sacar="${i}" aria-label="Sacar ${esc(elegidos[i].nombre)}">${mini(elegidos[i])}<u>×</u>${i === menor ? "<em>GRATIS</em>" : ""}</button>`
+    : `<span>${i + 1}</span>`).join("");
+  $("[data-paga]", armar5).textContent = precioTexto(total - libre);
+  $(".ahorro", armar5).textContent = faltan ? "El descuento aparece cuando elegís los 5." : `Te ahorrás ${precioTexto(libre)}. El color del envase lo cambiás en el carrito.`;
+  const b = $("[data-sumar5]", armar5);
+  b.disabled = !!faltan;
+  b.textContent = faltan ? `ELEGÍ ${faltan} MÁS` : "AGREGAR LOS 5 AL CARRITO";
+}
+function pintarLista5() {
+  const palabras = llano($("#filtro-armar5").value).split(/\s+/).filter(Boolean);
+  $(".perfumes-lista", armar5).innerHTML = indice.filter(x => !x.p.sinStock && esArabe(x.p) && x.p.decants?.[iCinco] != null && palabras.every(t => x.texto.includes(t))).map(({ p }) => {
+    const n = elegidos.filter(x => x === p).length;
+    return `<li><button type="button" data-elige5="${PRODUCTOS.indexOf(p)}">${mini(p)}<span><b>${esc(p.nombre)}</b><small>${esc(p.marca)}${p.llegaPronto ? ", llega en unos días" : ""}</small></span><strong>${precioTexto(p.decants[iCinco])}</strong>${n ? `<i aria-label="${n} elegidos">${n}</i>` : ""}</button></li>`;
+  }).join("") || `<li class="carro-vacio">Ningún perfume coincide.</li>`;
+}
+$("#filtro-armar5").addEventListener("input", pintarLista5);
+armar5.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b || armar5.classList.contains("cierra")) return;
+  if (b.dataset.sacar) elegidos.splice(b.dataset.sacar, 1);
+  else if (b.dataset.elige5) {
+    if (elegidos.length >= lleva) return avisarEn5();
+    elegidos.push(PRODUCTOS[b.dataset.elige5]);
+  } else if ("sumar5" in b.dataset && elegidos.length === lleva) {
+    elegidos.forEach(p => {
+      const id = claveDe(p), op = OFERTAS.cinco.op, env = envaseValido(opcionesDe(p).find(o => o.clave === op));
+      const otra = carrito.find(l => l.id === id && l.op === op && l.env === env);
+      if (otra) otra.cant = Math.min(TOPE, otra.cant + 1); else carrito.push({ id, op, cant: 1, env });
+    });
+    guardarCarrito();
+    cerrarVentana(armar5);
+    return setTimeout(() => flotante.click(), 260);
+  } else return;
+  pintarArmar5(); pintarLista5();
+});
+function avisarEn5() { $(".ahorro", armar5).textContent = "Ya elegiste los 5. Tocá uno de arriba para cambiarlo."; }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if ("verOfertas" in b.dataset) { cerrarVentana(avisoOfertas); setTimeout(irAOfertas, 260); }
+  else if ("armar5" in b.dataset) { const abierto = $("dialog[open]"); if (abierto) cerrarVentana(abierto); setTimeout(abrirArmar5, abierto ? 260 : 0); }
+  else if ("ofertaFrasco" in b.dataset) abrirEleccion(destacado(), "frasco");
+  else if ("ofertaEncargue" in b.dataset) abrirPerfumes("frasco");
+});
+// Aviso de entrada: una vez por visita, y no si ya hay una ventana abierta
+function avisarOfertas() {
+  if (!hayOferta("cinco") && !hayOferta("frasco")) return;
+  try { if (sessionStorage.getItem("ofertas-vistas")) return; } catch { /* sin almacenamiento */ }
+  $(".fotos", avisoOfertas).innerHTML = ["Hawas Ice", "Pride Nebras", "Eclaire"].map(n => PRODUCTOS.find(p => p.nombre === n && p.imagen)).filter(Boolean).map(p => fotoSuelta(p.imagen, "")).join("");
+  setTimeout(() => {
+    if ($("dialog[open]")) return;
+    try { sessionStorage.setItem("ofertas-vistas", "1"); } catch { /* sin almacenamiento */ }
+    abrirVentana(avisoOfertas);
+  }, 1100);
+}
+
 /* ---------- Inicio ---------- */
 document.title = `${NEGOCIO.marca} | Catálogo de perfumes`;
 $(".logo").textContent = NEGOCIO.marca;
 $(".pie").innerHTML = `<h2>Información general</h2><ul>${NEGOCIO.info.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
 // Menu, tipos de perfume y filtros de aroma
-$(".temporadas").innerHTML = `<button type="button" data-arriba>Inicio</button>` +
+$(".temporadas").innerHTML = `<button type="button" data-arriba>Inicio</button><button type="button" data-ancla="ofertas">Ofertas</button>` +
   Object.entries(GENEROS).map(([id, g]) => `<button type="button" data-genero="${id}">${esc(g.nombre)}</button>`).join("") +
   `<button type="button" data-ancla="decants">Decants</button><button type="button" data-ancla="difusores">Difusores</button><button type="button" data-abrir-carrito>🛒 Mi carrito</button>`;
 $(".tipos").innerHTML = Object.entries(GENEROS).map(([id, g]) => `<button class="tipo" type="button" data-genero="${id}">
@@ -3479,6 +3689,8 @@ $(".tipos").innerHTML = Object.entries(GENEROS).map(([id, g]) => `<button class=
 $(".grupos-aroma").innerHTML = GRUPOS.map(g => `<fieldset class="grupo-aroma"><legend>${g.titulo}</legend><div class="chips" data-grupo="${g.id}">${g.opciones().map(([v, t]) =>
   `<button type="button" data-valor="${esc(v)}">${esc(t)}<small></small></button>`).join("")}</div></fieldset>`).join("");
 dibujarCatalogo();
+dibujarOfertas();
+avisarOfertas();
 /* ---------- Notas que el cliente puede pedir ----------
    familias: a que se parece cada nota, para ofrecer algo del catalogo cuando no hay uno con esa nota */
 const NOTAS = {
@@ -3966,9 +4178,10 @@ function agregarDesdeChat(p, op, cant, t, confirmado = false) {
   if (p.sinStock) return sinStockChat(p);
   const o = opcionesDe(p).find(x => x.clave === op);
   if (o.estado === "encargue" && !confirmado) return frascoPorEncargue(p, cant);
+  cant = Math.min(cant, topeDe(p, op));
   let env = envaseValido(o, Object.keys(COLORES).find(c => COLORES[c].test(t)));
   const otra = carrito.find(l => l.id === claveDe(p) && l.op === op && l.env === env);
-  if (otra) { otra.cant = Math.min(TOPE, otra.cant + cant); ultimaLinea = otra; }
+  if (otra) { otra.cant = Math.min(topeDe(p, op), otra.cant + cant); ultimaLinea = otra; }
   else { ultimaLinea = { id: claveDe(p), op, cant, env }; carrito.push(ultimaLinea); }
   guardarCarrito();
   flotante.classList.remove("salta"); void flotante.offsetWidth; flotante.classList.add("salta");
@@ -4012,7 +4225,7 @@ function seguirPedido() {
   if (falta?.campo === "#cliente-zona") { pendiente = { tipo: "zona" }; return { texto: "¿A qué barrio o ciudad lo enviamos?" }; }
   if (falta?.texto === "medio de pago") { pendiente = { tipo: "pago" }; return { texto: "¿Cómo vas a pagar?", botones: NEGOCIO.pagos || [] }; }
   pendiente = null;
-  const resumen = lista.map(({ l, p, o, subtotal }) => `• ${l.cant} x ${p.nombre}, ${presentacion(p, o, l.env).toLowerCase()}: ${o.precio == null ? "a consultar" : precioTexto(subtotal)}`).join("\n");
+  const resumen = lista.map(({ l, p, o, subtotal }) => `• ${l.cant} x ${p.nombre}, ${presentacion(p, o, l.env).toLowerCase()}: ${o.precio == null ? "a consultar" : precioTexto(subtotal)}`).join("\n") + (descuentoDe(lista) ? `\n🎁 Promo 5 decants árabes, pagás 4: -${precioTexto(descuentoDe(lista))}` : "") + (regalosDe(lista) ? `\n🎁 De regalo: ${regaloTexto(regalosDe(lista))}` : "");
   return {
     texto: `¡Tu pedido está listo! 🙌\n${resumen}\n**Total: ${precioTexto(totalDe(lista))}**\n\nA nombre de **${cliente.nombre}**, ${textoEntrega().replace(/^./, c => c.toLowerCase())}, pago con **${cliente.pago.toLowerCase()}**.\nTocá el botón, se abre WhatsApp con todo escrito y solo tenés que apretar **Enviar**.`,
     enlace: { href: enlacePedido(lista), texto: "📲 Enviar pedido por WhatsApp" },
@@ -4501,6 +4714,13 @@ function entender(original) {
   if (/\b(gracias|genial|perfecto|joya|barbaro|buenisimo|excelente|me encanta)\b/.test(t) && t.trim().split(" ").length < 6)
     return { texto: azar(["¡De nada! Para eso estoy 😊", "¡Un gusto ayudarte!", "¡Me alegro! Cualquier cosa, acá estoy."]), botones: carrito.length ? ["Finalizar pedido", "Recomendame algo más"] : ["Recomendame un perfume", "Consejos para usar perfume"] };
 
+  // Ofertas vigentes
+  if (/\b(promo\w*|oferta\w*|descuento\w*|rebaja\w*|5 ?x ?4)\b/.test(t)) {
+    const partes = [hayOferta("cinco") && "• **5 decants de 5 ml pagando 4:** es con perfumes **árabes** (no entran los de diseñador). Elegís los aromas que quieras y el más económico va gratis.", hayOferta("frasco") && `• **Regalo con tu frasco:** por cada perfume entero te llevás un ${OFERTAS.frasco.regalo}.${destacado() ? ` El **${destacado().nombre}** ${estadoFrasco(destacado()) === "pronto" ? "llega en unos días" : "está en stock"}${destacado().unidades === 1 ? " y queda uno solo" : ""}; los demás, por encargue.` : ""}`].filter(Boolean);
+    return partes.length ? { texto: `¡Sí! Hasta fin de año tenemos:\n${partes.join("\n")}\nEl descuento se aplica solo en el carrito.`, ir: "ofertas", botones: ["Recomendame un perfume", "¿Qué es un decant?"] }
+      : { texto: "Por ahora no hay ofertas vigentes. Los **decants** son la forma más económica de probar un perfume 😊", botones: ["¿Qué es un decant?", "Recomendame un perfume"] };
+  }
+
   // Cambiar el color del envase del decant que acaba de agregar: "en dorado", "mejor el azul"
   const color = Object.keys(COLORES).find(c => COLORES[c].test(t));
   if (color && ultimaLinea && carrito.includes(ultimaLinea) && ultimaLinea.op.startsWith("decants") && t.trim().split(" ").length <= 6) {
@@ -4917,7 +5137,7 @@ function dudaFrecuente(t) {
         capture_dead_clicks: false,
         capture_pageview: true,
         capture_pageleave: true,
-        session_recording: { maskAllInputs: true, blockSelector: ".ph-no-capture, .charla, .finalizar", maskTextSelector: ".vacio, .pedido-texto, #perfumes .rollo p" }
+        session_recording: { maskAllInputs: true, blockSelector: ".ph-no-capture, .charla, .finalizar", maskTextSelector: ".vacio, .pedido-texto, #perfumes .rollo p, #armar5 .carro-vacio" }
       });
       listo = true;
       espera.splice(0).forEach(x => contar(...x));
@@ -4948,7 +5168,7 @@ function dudaFrecuente(t) {
 
   /* ---------- Pasos de la compra ---------- */
   const datosDe = (p, o) => ({ perfume: p.nombre, marca: p.marca, ...(o ? { presentacion: o.nombre, precio: o.precio ?? null } : {}) });
-  const resumen = () => { const l = lineas(); return { productos: l.reduce((n, x) => n + x.l.cant, 0), total: totalDe(l), perfumes: l.map(x => x.p.nombre) }; };
+  const resumen = () => { const l = lineas(); return { productos: l.reduce((n, x) => n + x.l.cant, 0), total: totalDe(l), descuento: descuentoDe(l), perfumes: l.map(x => x.p.nombre) }; };
 
   // Miro un perfume: la tarjeta estuvo a la vista 2 segundos. Una vez por visita.
   if ("IntersectionObserver" in window) {
@@ -4973,6 +5193,8 @@ function dudaFrecuente(t) {
   alAbrir("#elegir", () => { if (compra && !compra.editar) contar("abrio_perfume", datosDe(compra.p)); });
   alAbrir("#carrito", () => contar("abrio_carrito", resumen()));
   alAbrir("#asistente", () => contar("abrio_demian"));
+  alAbrir("#aviso-ofertas", () => contar("vio_aviso_ofertas"));
+  alAbrir("#armar5", () => contar("abrio_promo_5_decants"));
 
   // Agrego al carrito, desde la ventana o desde el chat
   let antes = new Map();
@@ -4998,6 +5220,9 @@ function dudaFrecuente(t) {
   document.addEventListener("click", e => {
     const a = e.target.closest?.("a, button");
     if (!a) return;
+    if (a.matches("[data-ver-ofertas], .cinta-ofertas")) return contar("entro_a_ofertas", { desde: a.matches(".cinta-ofertas") ? "cinta" : "aviso" });
+    if (a.matches("[data-sumar5]")) return contar("armo_promo_5_decants", { perfumes: elegidos.map(p => p.nombre) });
+    if (a.matches("[data-oferta-frasco], [data-oferta-encargue]")) return contar("toco_oferta_frasco", { cual: "ofertaFrasco" in a.dataset ? OFERTAS.frasco.destacado : "encargue" });
     if (a.matches(".finalizar")) {
       if (a.getAttribute("aria-disabled") === "true") return contar("finalizar_con_datos_faltantes", { faltan: faltantes().map(f => f.texto), ...resumen() });
       pedido = true;
