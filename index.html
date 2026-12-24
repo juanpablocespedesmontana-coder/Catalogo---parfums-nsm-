@@ -516,6 +516,10 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
 .abrir-asistente { position: fixed; }
 
 /* Frascos por encargue */
+.eleccion.frasco-modo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.eleccion.frasco-modo span { justify-content: flex-start; gap: .25rem; padding: .75rem .625rem; }
+.eleccion.frasco-modo small { font-size: .875rem; line-height: 1.35; font-weight: 400; }
+.eleccion.frasco-modo em { margin-top: auto; font-style: normal; font-weight: 600; }
 .encargue-info { margin-top: 1rem; padding: .875rem 1rem; border: 1px solid var(--oro); border-radius: .75rem; background: #1A160D; color: #E9E2D0; line-height: 1.5; }
 .encargue-info b:first-child { display: block; margin-bottom: .25rem; color: var(--oro-claro); font-size: 1.0625rem; }
 .encargue-info .enlace { padding: 0; border: 0; background: none; color: var(--oro-claro); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
@@ -971,7 +975,6 @@ const PRODUCTOS = [
     "marca": "Afnan",
     "seccion": "invierno",
     "ml": 100,
-    "llegaPronto": true,
     "precio": 86500,
     "decants": [
       5700,
@@ -1060,7 +1063,6 @@ const PRODUCTOS = [
     "marca": "Afnan",
     "seccion": "invierno",
     "ml": 100,
-    "llegaPronto": true,
     "precio": 87500,
     "decants": [
       5800,
@@ -1323,7 +1325,6 @@ const PRODUCTOS = [
     "marca": "Lattafa",
     "seccion": "invierno",
     "ml": 100,
-    "llegaPronto": true,
     "precio": 75000,
     "decants": [
       5300,
@@ -1384,7 +1385,7 @@ const PRODUCTOS = [
     "marca": "Lattafa",
     "seccion": "invierno",
     "ml": 100,
-    "estadoFrasco": "pronto",
+    "estadoFrasco": "stock",
     "precio": 87500,
     "decants": [
       5800,
@@ -1790,7 +1791,6 @@ const PRODUCTOS = [
     "marca": "Valentino",
     "seccion": "invierno",
     "ml": 100,
-    "llegaPronto": true,
     "precio": 286000,
     "decants": [
       12600,
@@ -1820,7 +1820,6 @@ const PRODUCTOS = [
     "marca": "Afnan",
     "seccion": "verano",
     "ml": 150,
-    "llegaPronto": true,
     "precio": 78500,
     "decants": [
       5400,
@@ -2170,7 +2169,6 @@ const PRODUCTOS = [
     "marca": "Maison Alhambra",
     "seccion": "verano",
     "ml": 100,
-    "llegaPronto": true,
     "precio": 62000,
     "decants": [
       4900,
@@ -2430,7 +2428,6 @@ const PRODUCTOS = [
     "marca": "Xerjoff",
     "seccion": "versatil",
     "ml": 100,
-    "llegaPronto": true,
     "precio": 295000,
     "decants": [
       12900,
@@ -2460,8 +2457,8 @@ const PRODUCTOS = [
     "marca": "Victoria's Secret",
     "seccion": "victoria",
     "ml": 250,
-    "llegaPronto": true,
-    "estadoFrasco": "pronto",
+    "unidades": 1,
+    "estadoFrasco": "stock",
     "precio": 33000,
     "genero": "body",
     "intensidad": "suave",
@@ -2480,8 +2477,8 @@ const PRODUCTOS = [
     "marca": "Victoria's Secret",
     "seccion": "victoria",
     "ml": 250,
-    "llegaPronto": true,
-    "estadoFrasco": "pronto",
+    "unidades": 1,
+    "estadoFrasco": "stock",
     "precio": 33000,
     "genero": "body",
     "intensidad": "suave",
@@ -2501,8 +2498,8 @@ const PRODUCTOS = [
     "marca": "Victoria's Secret",
     "seccion": "victoria",
     "ml": 250,
-    "llegaPronto": true,
-    "estadoFrasco": "pronto",
+    "unidades": 1,
+    "estadoFrasco": "stock",
     "precio": 33000,
     "genero": "body",
     "intensidad": "suave",
@@ -2520,8 +2517,8 @@ const PRODUCTOS = [
     "marca": "Victoria's Secret",
     "seccion": "victoria",
     "ml": 250,
-    "llegaPronto": true,
-    "estadoFrasco": "pronto",
+    "unidades": 1,
+    "estadoFrasco": "stock",
     "precio": 33000,
     "genero": "body",
     "intensidad": "suave",
@@ -2667,14 +2664,20 @@ const WSP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 // Estado del frasco entero: "stock", "pronto" (llega en unos dias) o "encargue" (precio a consultar)
 const estadoFrasco = p => p.estadoFrasco || NEGOCIO.frascos || "stock";
 const AVISO_FRASCO = { encargue: " por encargue", pronto: " (llega en unos días)", stock: "" };
+// Frasco abierto (menos de 10 atomizaciones): entrega inmediata, disponibilidad y precio a consultar.
+// Se ofrece en todo perfume que se vende en decant. Con "abierto": false en el producto, no aparece.
+const USO_ABIERTO = "menos de 10 atomizaciones";
+const hayAbierto = p => p.abierto !== false && !p.sinStock && !!p.decants;
 function opcionesDe(p) {
   const estado = estadoFrasco(p);
   const lista = [{ tipo: "frasco", clave: "frasco", estado, nombre: `${p.seccion === "victoria" ? "Body splash" : "Frasco"}${p.ml ? ` ${p.ml} ml` : ""}${p.llegaPronto ? "" : AVISO_FRASCO[estado] || ""}`, precio: estado === "encargue" ? null : p.precio, lista: p.precio }];
   for (const [id, f] of Object.entries(FORMATOS)) f.opciones.forEach((o, i) => { if (p[id]?.[i] != null) lista.push({ grupo: id, tipo: id, clave: `${id}:${i}`, corto: o, nombre: `${f.uno} ${o.toLowerCase()}`, precio: p[id][i] }); });
+  if (hayAbierto(p)) lista.push({ tipo: "frasco", clave: "abierto", estado: "abierto", nombre: `Frasco abierto${p.ml ? ` ${p.ml} ml` : ""} (${USO_ABIERTO})`, precio: null, lista: p.precio }); // al final: el primero siempre es el frasco nuevo
   return lista;
 }
 function enlaceWhatsApp(p, o, cant = 1) {
-  const mensaje = o.estado === "encargue" ? mensajeEncargue(p, cant)
+  const mensaje = o.estado === "abierto" ? `¡Hola! Me interesa el *frasco abierto* de *${nombreCompleto(p)}*${p.ml ? ` (${p.ml} ml, ${USO_ABIERTO})` : ""} para entrega inmediata. ¿Lo tenés disponible? ¿Cuánto sale?`
+    : o.estado === "encargue" ? mensajeEncargue(p, cant)
     : o.estado === "pronto" ? `¡Hola! Quiero reservar ${cant > 1 ? `${cant} frascos` : "el frasco"} de *${nombreCompleto(p)}*${p.ml ? ` (${p.ml} ml)` : ""}, ${precioTexto(o.precio)} c/u, que llega en unos días. ¿Me avisás cuando esté?`
     : p.llegaPronto ? `¡Hola! Quiero reservar *${p.nombre}* de ${p.marca} (${o.nombre}${o.precio != null ? `, ${precioTexto(o.precio)}` : ""}), que llega en estos días.`
     : `¡Hola! Quiero consultar por *${p.nombre}* de ${p.marca}: ${o.nombre}${o.precio != null ? `, ${precioTexto(o.precio)}` : ""}. ¿Está disponible?`;
@@ -2682,14 +2685,17 @@ function enlaceWhatsApp(p, o, cant = 1) {
 }
 // Perfume sin stock por ahora: la consulta pregunta cuando vuelve
 const enlaceSinStock = p => `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent(`¡Hola! Vi que el *${nombreCompleto(p)}* está sin stock. ¿Sabés cuándo vuelve a haber?`)}`;
+// Consulta general por el frasco: pregunta por las dos formas de comprarlo
+const enlaceFrasco = p => { const o = opcionesDe(p)[0]; return o.estado === "encargue" && hayAbierto(p) ? `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent(`¡Hola! Quiero el frasco de *${nombreCompleto(p)}*${p.ml ? ` (${p.ml} ml)` : ""}, que en el catálogo figura ${precioTexto(p.precio)}. ¿Tenés el abierto para entrega inmediata? ¿Cuánto sale ese y cuánto el nuevo por encargue?`)}` : enlaceWhatsApp(p, o); };
 function mensajeEncargue(p, cant = 1) {
-  return `¡Hola! Quiero consultar cuánto sale *por encargue* ${cant > 1 ? `${cant} frascos` : "el frasco"} de *${nombreCompleto(p)}*${p.ml ? ` (${p.ml} ml)` : ""}${p.precio != null ? `, que en el catálogo figura ${precioTexto(p.precio)}` : ""}. Sé que no está en stock inmediato y que demora ${NEGOCIO.demoraEncargue || "aprox. 1 semana"}. ¡Gracias!`;
+  return `¡Hola! Quiero consultar cuánto sale *por encargue* ${cant > 1 ? `${cant} frascos` : "el frasco"} de *${nombreCompleto(p)}*${p.ml ? ` (${p.ml} ml)` : ""}${p.precio != null ? `, que en el catálogo figura ${precioTexto(p.precio)}` : ""}. Sé que demora ${NEGOCIO.demoraEncargue || "aprox. 1 semana"}. ¡Gracias!`;
 }
 const inicialDe = opciones => Math.max(0, opciones.findIndex(o => o.precio != null)); // lo primero que se puede comprar ya
 // Frasco por encargue: se muestra el precio de lista, aclarando que no hay stock inmediato
 const precioCorto = o => o.estado === "encargue" ? (o.lista != null ? precioTexto(o.lista) : "Por encargue") : precioTexto(o.precio);
-const etiquetaPrecio = o => o.estado === "encargue" ? `${o.nombre.replace(/ por encargue$/, "")} · sin stock inmediato` : o.nombre;
+const etiquetaPrecio = o => o.estado === "encargue" ? `${o.nombre.replace(/ por encargue$/, "")} · por encargue` : o.nombre;
 const NOTA_ENCARGUE = "Por encargue sale un poco menos. Consultalo por WhatsApp.";
+const notaFrasco = p => hayAbierto(p) ? `¿Lo querés ya? Consultá por el frasco abierto, suele salir menos.` : NOTA_ENCARGUE;
 function formatosHTML(p, n, opciones) {
   const grupos = Object.keys(FORMATOS).filter(id => opciones.some(o => o.grupo === id));
   if (!grupos.length) return "";
@@ -2706,7 +2712,7 @@ function tarjetaHTML(p, n) {
   return `<li data-n="${n}"><article class="tarjeta">
     <div class="vitrina"><div class="frasco"><span>${frascoHTML(p)}</span></div>${p.sinStock ? `<span class="etiqueta sin-stock">Sin stock</span>` : p.llegaPronto ? `<span class="etiqueta llega">Llega pronto</span>` : p.etiqueta ? `<span class="etiqueta">${esc(p.etiqueta)}</span>` : ""}</div>
     <div class="titulo"><h3>${esc(p.nombre)}</h3><p class="marca-ml">${esc(p.marca)}</p></div>
-    <p class="precio" aria-live="polite"><small>${esc(etiquetaPrecio(ini))}</small><span>${precioCorto(ini)}</span><em class="nota-encargue"${ini.estado === "encargue" ? "" : " hidden"}>${NOTA_ENCARGUE}</em></p>
+    <p class="precio" aria-live="polite"><small>${esc(etiquetaPrecio(ini))}</small><span>${precioCorto(ini)}</span><em class="nota-encargue"${ini.estado === "encargue" ? "" : " hidden"}>${notaFrasco(p)}</em></p>
     <div class="cuerpo-tarjeta">
       ${p.descripcion ? `<p class="descripcion">${esc(p.descripcion)}</p>` : ""}
       <p class="rasgos">${[...(p.familias || []).map(f => FAMILIAS[f] && `${FAMILIAS[f].emoji} ${FAMILIAS[f].nombre}`), INTENSIDADES[p.intensidad]].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("")}</p>
@@ -2719,7 +2725,7 @@ function tarjetaHTML(p, n) {
       ${p.llegaPronto && !p.sinStock ? `<p class="aviso-llega"><b>⏳ Ingresa en estos días</b>Podés pedirlo ya: te lo reservamos y lo preparamos apenas llegue.</p>` : ""}
       ${p.sinStock ? `<p class="aviso-sin-stock">Por ahora está sin stock. Consultá por WhatsApp cuándo vuelve.</p>`
         : `<button class="consultar agregar" type="button" data-agregar="${n}" aria-label="Agregar al carrito: ${esc(p.nombre)}">🛒 AGREGAR AL CARRITO</button>`}
-      <a class="consultar secundaria" href="${esc(p.sinStock ? enlaceSinStock(p) : enlaceWhatsApp(p, ini))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: ${esc(p.nombre)}">${WSP}Consultar por WhatsApp</a>
+      <a class="consultar secundaria" href="${esc(p.sinStock ? enlaceSinStock(p) : enlaceFrasco(p))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: ${esc(p.nombre)}">${WSP}Consultar por WhatsApp</a>
     </div>
     <span class="brillo"></span>
   </article></li>`;
@@ -2732,7 +2738,7 @@ document.addEventListener("change", e => {
   $(".precio small", li).textContent = etiquetaPrecio(o);
   $(".precio span", li).textContent = precioCorto(o);
   $(".precio .nota-encargue", li).hidden = o.estado !== "encargue";
-  if (!p.sinStock) $("a.consultar", li).href = enlaceWhatsApp(p, o);
+  if (!p.sinStock) $("a.consultar", li).href = o.clave === "frasco" ? enlaceFrasco(p) : enlaceWhatsApp(p, o);
 });
 // Si una foto no carga, queda el frasco dibujado
 document.addEventListener("error", e => {
@@ -3206,10 +3212,10 @@ const OFERTAS = {
 };
 const hayOferta = id => OFERTAS[id].activa && Date.now() < Date.parse(OFERTAS.hasta);
 // Unidades que quedan de un frasco puntual ("unidades" en el producto). Sin ese dato, no hay limite.
-const topeDe = (p, op) => op === "frasco" && p?.unidades || TOPE;
+const topeDe = (p, op) => op === "abierto" ? 1 : op === "frasco" && p?.unidades || TOPE;
 const esArabe = p => p.seccion !== "victoria" && !OFERTAS.cinco.sinPromo.includes(p.marca);
 const entraEnCinco = x => x.o.clave === OFERTAS.cinco.op && esArabe(x.p);
-const esFrasco = x => x.o.tipo === "frasco" && x.p.seccion !== "victoria";
+const esFrasco = x => x.o.clave === "frasco" && x.p.seccion !== "victoria";
 const cuentaCinco = lista => lista.reduce((n, x) => n + (entraEnCinco(x) ? x.l.cant : 0), 0);
 function descuentoDe(lista) {
   if (!hayOferta("cinco")) return 0;
@@ -3250,18 +3256,21 @@ function abrirEleccion(p, op = null, cant = 1, editar = null, env) {
   abrirVentana(elegir);
   $(".rollo", elegir).scrollTop = 0;
 }
+// Al elegir frasco: el sellado si hay, si no el abierto (entrega inmediata) y si no por encargue
+const frascoInicial = p => opcionesDe(p)[0].estado === "encargue" && hayAbierto(p) ? "abierto" : "frasco";
 function dibujarEleccion() {
-  const { p, op } = compra, opciones = opcionesDe(p), tipo = op.split(":")[0];
+  const { p, op } = compra, opciones = opcionesDe(p), tipo = opciones.find(o => o.clave === op).tipo;
   const tipos = Object.keys(TIPOS).filter(t => opciones.some(o => o.tipo === t));
   const deTipo = opciones.filter(o => o.tipo === tipo);
   const radio = (grupo, valor, puesta, texto, precio) => `<label><input type="radio" name="${grupo}" value="${valor}"${puesta ? " checked" : ""}><span>${esc(texto)} <b>${precio}</b></span></label>`; // precio puede traer una aclaracion en <small>
   $(".presentaciones", elegir).innerHTML =
     (tipos.length > 1 ? `<fieldset class="grupo"><legend>Presentación</legend><div class="eleccion">${tipos.map(t => {
       const suyas = opciones.filter(o => o.tipo === t);
-      return radio("tipo", t, t === tipo, t === "frasco" ? `${TIPOS[t]}${p.ml ? ` ${p.ml} ml` : ""}` : TIPOS[t], suyas.length > 1 ? "desde " + precioTexto(Math.min(...suyas.map(o => o.precio))) : precioCorto(suyas[0]) + (suyas[0].estado === "encargue" ? "</b><small>por encargue</small><b>" : ""));
+      return radio("tipo", t, t === tipo, t === "frasco" ? `${TIPOS[t]}${p.ml ? ` ${p.ml} ml` : ""}` : TIPOS[t], t !== "frasco" && suyas.length > 1 ? "desde " + precioTexto(Math.min(...suyas.map(o => o.precio))) : precioCorto(suyas[0]) + (suyas[0].estado === "encargue" ? `</b><small>${hayAbierto(p) ? "de lista" : "por encargue"}</small><b>` : ""));
     }).join("")}</div></fieldset>` : `<p class="grupo">${esc(opciones[0].nombre)}</p>`) +
     (p.llegaPronto ? `<p class="grupo pronto">⏳ Llega en estos días. Si lo pedís ahora, te lo reservamos y lo preparamos apenas ingrese.</p>`
       : tipo === "frasco" && opciones[0].estado === "pronto" ? `<p class="grupo pronto">⏳ El frasco nuevo, en caja, llega en unos días. Si lo agregás, te lo reservamos.</p>` : "") +
+    (tipo === "frasco" && deTipo.length > 1 ? `<fieldset class="grupo"><legend>¿Cómo querés el frasco?</legend><div class="eleccion frasco-modo">${(deTipo[0].estado === "encargue" ? [...deTipo].reverse() : deTipo).map(o => { const nuevo = o.estado === "encargue", [t, d, pr] = o.estado === "abierto" ? ["Abierto, entrega inmediata", `${USO_ABIERTO[0].toUpperCase()}${USO_ABIERTO.slice(1)}. Suele salir un poco menos.`, "A consultar"] : nuevo ? ["Nuevo, por encargue", `Demora ${NEGOCIO.demoraEncargue || "aprox. 1 semana"}.`, "A consultar"] : ["Nuevo, sellado", `En stock${p.unidades === 1 ? ", queda 1" : ""}.`, precioTexto(o.precio)]; return `<label><input type="radio" name="op" value="${o.clave}"${o.clave === op ? " checked" : ""}><span><b>${t}</b><small>${d}</small><em>${pr}</em></span></label>`; }).join("")}</div></fieldset>` : "") +
     (tipo === "decants" ? `<fieldset class="grupo"><legend>Tamaño del decant</legend><div class="eleccion">${deTipo.map(o => radio("op", o.clave, o.clave === op, o.corto, precioTexto(o.precio))).join("")}</div></fieldset>` : "") +
     // Difusores: cada formato con su foto, como los envases de los decants
     (tipo === "difusores" ? `<fieldset class="grupo"><legend>Formato del difusor</legend><div class="eleccion difusor">${deTipo.map(o => {
@@ -3278,8 +3287,8 @@ function sumarEleccion() {
   compra.env = envaseValido(o, compra.envElegido ? compra.env : undefined); // sin eleccion del cliente, el primero del tamaño
   const caja = $(".envase", elegir);
   if (caja) caja.innerHTML = envasesDe(o).map(e => `<label><input type="radio" name="env" value="${e.id}"${e.id === compra.env ? " checked" : ""}><span>${fotoSuelta(fotoEnvase(e, Number(o.clave.split(":")[1])), "", "mini-envase")}${esc(e.nombre)}<small>${esc(e.tapa)}</small></span></label>`).join("");
-  const encargue = o.estado === "encargue";
-  $("[data-unitario]", elegir).textContent = encargue ? `${precioTexto(o.lista)} de lista` : precioTexto(o.precio);
+  const abierto = o.estado === "abierto", encargue = o.estado === "encargue" || abierto;
+  $("[data-unitario]", elegir).textContent = abierto ? "a consultar" : encargue ? `${precioTexto(o.lista)} de lista` : precioTexto(o.precio);
   $("[data-subtotal]", elegir).textContent = o.precio == null ? "A consultar" : precioTexto(o.precio * cant);
   // Frasco por encargue: la consulta va directo a WhatsApp; sumarlo al pedido queda como segunda opcion
   const info = $(".encargue-info", elegir), wsp = $(".encargue-wsp", elegir);
@@ -3288,6 +3297,8 @@ function sumarEleccion() {
   if (encargue) {
     info.innerHTML = `<b>📦 Sin stock inmediato</b>El precio de lista es <b>${precioTexto(o.lista)}</b>, pero por encargue sale un poco menos y llega en <b>${esc(NEGOCIO.demoraEncargue || "aprox. 1 semana")}</b>. Si te interesa, consultá el precio por WhatsApp, sin compromiso.<br>¿Lo querés ya? Llevá un <button class="enlace" type="button" data-pasar="decants">decant</button>${opcionesDe(p).some(x => x.tipo === "difusores") ? ` o un <button class="enlace" type="button" data-pasar="difusores">difusor</button>` : ""}, que están en stock.`.replace(/ o un $/, "");
     if (!opcionesDe(p).some(x => x.tipo === "decants")) info.innerHTML = info.innerHTML.replace(/<br>.*$/, "");
+    if (abierto) info.innerHTML = `<b>Entrega inmediata, si está disponible</b>Es el frasco que ya abrimos, con ${USO_ABIERTO}. Suele salir un poco menos que el nuevo (${precioTexto(o.lista)} de lista). Consultanos si todavía está y cuánto sale.`;
+    else if (hayAbierto(p)) info.innerHTML = info.innerHTML.replace("Sin stock inmediato", "Nuevo, por encargue");
     wsp.href = enlaceWhatsApp(p, o, cant);
     wsp.textContent = `📲 CONSULTAR PRECIO POR WHATSAPP`;
   }
@@ -3298,11 +3309,11 @@ function sumarEleccion() {
   const otra = carrito.find(l => l !== editar && l.id === claveDe(p) && l.op === op && l.env === compra.env), aviso = $(".ya", elegir);
   aviso.hidden = !otra;
   if (otra) aviso.textContent = `Ya tenés ${otra.cant} de esta presentación en el carrito. Si confirmás, van a ser ${Math.min(topeDe(p, op), otra.cant + cant)}.${topeDe(p, op) === 1 ? " Queda una sola unidad." : ""}`;
-  $("[data-confirmar]", elegir).textContent = editar ? "GUARDAR CAMBIO" : encargue ? "O sumarlo al pedido como encargue" : otra ? "SUMAR AL CARRITO" : "🛒 AGREGAR AL CARRITO";
+  $("[data-confirmar]", elegir).textContent = editar ? "GUARDAR CAMBIO" : abierto ? "O sumarlo al pedido, a consultar" : encargue ? "O sumarlo al pedido como encargue" : otra ? "SUMAR AL CARRITO" : "🛒 AGREGAR AL CARRITO";
 }
 elegir.addEventListener("change", e => {
   if (e.target.name === "tipo") {
-    compra.op = opcionesDe(compra.p).find(o => o.tipo === e.target.value).clave;
+    compra.op = e.target.value === "frasco" ? frascoInicial(compra.p) : opcionesDe(compra.p).find(o => o.tipo === e.target.value).clave;
     dibujarEleccion();
     $("input[name=tipo]:checked", elegir).focus({ preventScroll: true });
   } else if (e.target.name === "op") { compra.op = e.target.value; sumarEleccion(); $("input[name=op]:checked", elegir).focus({ preventScroll: true }); }
@@ -3365,7 +3376,7 @@ function pintarCarrito() {
     <div class="renglon"><div class="paso">
         <button type="button" data-linea="${carrito.indexOf(l)}" data-suma="-1" aria-label="Uno menos de ${esc(p.nombre)}"${l.cant <= 1 ? " disabled" : ""}>−</button><output>${l.cant}</output>
         <button type="button" data-linea="${carrito.indexOf(l)}" data-suma="1" aria-label="Uno más de ${esc(p.nombre)}"${l.cant >= topeDe(p, l.op) ? " disabled" : ""}>+</button></div>
-      <div><small>${o.estado === "encargue" ? `Lista ${precioTexto(o.lista)}` : o.precio == null ? "" : `${precioTexto(o.precio)} c/u`}${p.llegaPronto || o.estado === "pronto" ? " · reserva, llega en unos días" : ""}</small><b>${o.precio == null ? "A consultar" : precioTexto(subtotal)}</b></div></div>
+      <div><small>${o.estado === "abierto" ? "Entrega inmediata, si está disponible" : o.estado === "encargue" ? `Lista ${precioTexto(o.lista)}` : o.precio == null ? "" : `${precioTexto(o.precio)} c/u`}${p.llegaPronto || o.estado === "pronto" ? " · reserva, llega en unos días" : ""}</small><b>${o.precio == null ? "A consultar" : precioTexto(subtotal)}</b></div></div>
     <div class="enlaces">${opcionesDe(p).length > 1 ? `<button type="button" data-cambiar="${carrito.indexOf(l)}" aria-label="Cambiar presentación de ${esc(p.nombre)}">Cambiar presentación</button>` : "<span></span>"}
       <button class="quitar" type="button" data-quitar="${carrito.indexOf(l)}" aria-label="Eliminar ${esc(p.nombre)}, ${esc(presentacion(p, o, l.env))}">Eliminar</button></div></li>`).join("");
   $(".carro-vacio", ventanaCarrito).hidden = lista.length > 0;
@@ -3460,7 +3471,7 @@ function mensajePedido(lista, corto) {
     const nombre = `${n + 1}. ${nombreCompleto(p)}`, precio = precioTexto(o.precio);
     if (corto) return `${nombre}, ${presentacion(p, o, l.env)}: ${l.cant} x ${precio}${o.precio == null ? "" : ` = ${precioTexto(subtotal)}`}`;
     return [nombre, `   Presentación: ${presentacion(p, o, l.env)}`, ...(p.llegaPronto || o.estado === "pronto" ? ["   ⏳ Reserva: llega en unos días"] : []), `   Cantidad: ${l.cant}`,
-      ...(o.estado === "encargue" ? [`   Precio: a consultar por encargue (lista ${precioTexto(o.lista)}, demora ${NEGOCIO.demoraEncargue || "aprox. 1 semana"})`] : o.precio == null ? ["   Precio: a consultar"] : l.cant === 1 ? [`   Precio: ${precio}`] : [`   Precio unitario: ${precio}`, `   Subtotal: ${precioTexto(subtotal)}`])].join("\n");
+      ...(o.estado === "abierto" ? ["   Precio: a consultar (entrega inmediata, si está disponible)"] : o.estado === "encargue" ? [`   Precio: a consultar por encargue (lista ${precioTexto(o.lista)}, demora ${NEGOCIO.demoraEncargue || "aprox. 1 semana"})`] : o.precio == null ? ["   Precio: a consultar"] : l.cant === 1 ? [`   Precio: ${precio}`] : [`   Precio unitario: ${precio}`, `   Subtotal: ${precioTexto(subtotal)}`])].join("\n");
   });
   return ["¡Hola! Quiero realizar el siguiente pedido:", "", "🧴 MI PEDIDO", "", items.join(corto ? "\n" : "\n\n"), "", "━━━━━━━━━━━━━━",
     ...(descuentoDe(lista) ? [`🎁 Promo 5 decants árabes, pago 4: -${precioTexto(descuentoDe(lista))}`] : []), ...(regalosDe(lista) ? [`🎁 De regalo: ${regaloTexto(regalosDe(lista))}`] : []),
@@ -3550,7 +3561,7 @@ function abrirPerfumes(op, arabes = false) {
   soloArabes = arabes;
   pedidoExtra = op;
   const [tipo, i] = op.split(":"), f = FORMATOS[tipo];
-  $("#titulo-perfumes").textContent = f ? `${f.uno} ${f.opciones[i].toLowerCase()}` : "frasco por encargue";
+  $("#titulo-perfumes").textContent = f ? `${f.uno} ${f.opciones[i].toLowerCase()}` : "frasco entero";
   $("#filtro-perfumes").value = "";
   pintarPerfumes();
   abrirVentana(ventanaPerfumes);
@@ -3600,10 +3611,10 @@ function dibujarOfertas() {
       <p class="letra">El gratis es el más económico de los cinco. No incluye perfumes de diseñador.</p><br>
       <button class="consultar agregar" type="button" data-armar5>ELEGIR MIS 5 DECANTS</button></article>` : "") +
     (frasco ? `<article class="oferta"><h3>Con tu frasco, un regalo</h3>
-      <p>Comprando un perfume entero te llevás gratis un ${esc(OFERTAS.frasco.regalo)}.</p>
+      <p>Comprando un perfume entero nuevo te llevás gratis un ${esc(OFERTAS.frasco.regalo)}.</p>
       ${p ? `<div class="oferta-frasco">${fotoSuelta(p.imagen, `${p.marca} ${p.nombre}`)}<div><b>${esc(p.nombre)}</b>${esc(p.marca)}, ${p.ml} ml<strong>${precioTexto(p.precio)}</strong><small>${p.unidades === 1 ? "Queda 1" : "En stock"}${estadoFrasco(p) === "pronto" ? ", llega en unos días" : ""}</small></div></div>
       <button class="consultar agregar" type="button" data-oferta-frasco>${estadoFrasco(p) === "pronto" ? "RESERVAR" : "LLEVAR"} EL ${esc(p.nombre.toUpperCase())}</button>` : "<br>"}
-      <button class="consultar secundaria" type="button" data-oferta-encargue>${p ? "Prefiero otro, por encargue" : "Elegir un frasco por encargue"}</button></article>` : "");
+      <button class="consultar secundaria" type="button" data-oferta-encargue>${p ? "Prefiero otro frasco" : "Elegir un frasco"}</button></article>` : "");
 }
 const irAOfertas = () => irA($("#ofertas"));
 
@@ -4137,6 +4148,7 @@ function presentacionDe(p, t) {
   const sin = palabras.length ? t.replace(new RegExp(`\\b(${palabras.join("|")})\\b`, "g"), " ") : t;
   const ops = opcionesDe(p);
   if (ops.length === 1) return "frasco";
+  if (/\b(abiert\w*|usad\w*)\b/.test(sin) && hayAbierto(p)) return "abierto";
   if (/\b(frasco\w*|botella|encarg\w*|body splash)\b/.test(sin)) return "frasco";
   if (/\b(difusor\w*|auto|hexagonal\w*|redondo\w*|coche)\b/.test(sin)) {
     if (/hexagonal/.test(sin)) return "difusores:0";
@@ -4170,6 +4182,11 @@ const enlaceWsp = mensaje => `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")
 function frascoPorEncargue(p, cant) {
   pendiente = { tipo: "encargue", p, cant };
   const otros = opcionesDe(p).filter(o => o.tipo !== "frasco");
+  if (hayAbierto(p)) return {
+    texto: `El frasco de **${p.nombre}** figura ${precioTexto(p.precio)} de lista. Lo podés llevar de dos formas:\n• ⚡ **Abierto, entrega inmediata:** ${USO_ABIERTO}, si todavía está disponible. Suele salir un poco menos.\n• 📦 **Nuevo, por encargue:** llega en ${demora()} y también sale un poco menos que el precio de lista.\nLos dos precios te los confirma mi creador por WhatsApp.`,
+    enlace: { href: enlaceFrasco(p), texto: "📲 Consultar por el frasco" },
+    botones: ["Sumar el abierto al pedido", "Sumarlo como encargue", ...(otros.some(o => o.tipo === "decants") ? ["Mejor un decant"] : [])]
+  };
   return {
     texto: `${azar([`El frasco entero de **${p.nombre}** figura ${precioTexto(p.precio)}, pero **no hay stock inmediato** 📦.`, `Del **${p.nombre}** el frasco sale ${precioTexto(p.precio)} de lista, aunque **ahora mismo no está en stock** 📦.`])} Por encargue te sale **un poco menos** y llega en ${demora()}.\nSi te interesa, tocá el botón verde: le llega la consulta a mi creador y te pasa el precio final.${otros.length ? `\n\nSi lo querés ya, ${otros.some(o => o.tipo === "decants") ? "el **decant**" : ""}${otros.some(o => o.tipo === "decants") && otros.some(o => o.tipo === "difusores") ? " y el " : ""}${otros.some(o => o.tipo === "difusores") ? "**difusor**" : ""} están en stock.` : ""}`,
     enlace: { href: enlaceWhatsApp(p, opcionesDe(p)[0], cant), texto: "📲 Consultar precio por encargue" },
@@ -4190,7 +4207,7 @@ function agregarDesdeChat(p, op, cant, t, confirmado = false) {
   const lista = lineas(), total = totalDe(lista), unidades = lista.reduce((n, x) => n + x.l.cant, 0);
   const envase = env ? `\nVa en envase **${ENVASES.find(e => e.id === env).nombre}**${envasesDe(o).length > 1 ? " (si preferís otro color, decime cuál: " + envasesDe(o).map(e => e.nombre).join(", ") + ")" : ""}.` : "";
   return {
-    texto: `${azar(["¡Listo! ", "¡Hecho! ", "¡Agregado! "])}Sumé **${cant} x ${presentacion(p, o)}** de **${p.nombre}** (${o.precio == null ? "precio a consultar" : precioTexto(o.precio * cant)}).${envase}${o.estado === "encargue" ? `\nVa como encargue: cuando mandes el pedido, te confirman precio y fecha (${demora()}).` : p.llegaPronto || o.estado === "pronto" ? `\n⏳ ${azar(["Queda como reserva: llega en estos días y te lo preparan apenas ingrese.", "Te lo reservo: ingresa en estos días y sale apenas llegue."])}` : ""}\nTu carrito: ${unidades} ${unidades === 1 ? "producto" : "productos"}${total ? `, **${precioTexto(total)}**${lista.some(x => x.o.precio == null) ? " + lo que va por encargue" : ""}` : " (precio a consultar)"}.`,
+    texto: `${azar(["¡Listo! ", "¡Hecho! ", "¡Agregado! "])}Sumé **${cant} x ${presentacion(p, o)}** de **${p.nombre}** (${o.precio == null ? "precio a consultar" : precioTexto(o.precio * cant)}).${envase}${o.estado === "abierto" ? "\nEs de entrega inmediata, si todavía está: cuando mandes el pedido te confirman disponibilidad y precio." : o.estado === "encargue" ? `\nVa como encargue: cuando mandes el pedido, te confirman precio y fecha (${demora()}).` : p.llegaPronto || o.estado === "pronto" ? `\n⏳ ${azar(["Queda como reserva: llega en estos días y te lo preparan apenas ingrese.", "Te lo reservo: ingresa en estos días y sale apenas llegue."])}` : ""}\nTu carrito: ${unidades} ${unidades === 1 ? "producto" : "productos"}${total ? `, **${precioTexto(total)}**${lista.some(x => x.o.precio == null) ? " + lo que va a consultar" : ""}` : " (precio a consultar)"}.`,
     abrirCarrito: true,
     botones: ["Finalizar pedido", "Recomendame algo más", `Cómo usar el ${p.nombre}`]
   };
@@ -4213,7 +4230,7 @@ function pedirAgregar(p, t) {
   if (!op.startsWith("preguntar")) return agregarDesdeChat(p, op, cantidadDe(t), t);
   const tipo = op.split(":")[1];
   pendiente = { tipo: "presentacion", p, cant: cantidadDe(t) };
-  const pregunta = tipo === "decants" ? "¿De qué tamaño querés el decant?" : tipo === "difusores" ? "¿Qué difusor preferís?" : `¡Buenísimo! ¿Cómo querés el **${p.nombre}**? En stock tengo el **decant** (para probarlo o llevarlo encima) y el **difusor** para el auto. El frasco entero va por encargue.`;
+  const pregunta = tipo === "decants" ? "¿De qué tamaño querés el decant?" : tipo === "difusores" ? "¿Qué difusor preferís?" : `¡Buenísimo! ¿Cómo querés el **${p.nombre}**? En stock tengo el **decant** (para probarlo o llevarlo encima) y el **difusor** para el auto. ${opcionesDe(p)[0].estado === "stock" ? "También tengo el **frasco sellado**." : hayAbierto(p) ? "El frasco entero, abierto con entrega inmediata si está disponible, o nuevo por encargue." : "El frasco entero va por encargue."}`;
   return { texto: pregunta, botones: botonesPresentacion(p, tipo).slice(0, 7) };
 }
 
@@ -4239,6 +4256,7 @@ function seguirPedido() {
 function respuestaPendiente(original, t) {
   const p = pendiente;
   if (p.tipo === "encargue") {
+    if (/\b(abiert\w*|inmediat\w*|usad\w*)\b/.test(t) && !/\b(local|negocio|horario\w*|tienda)\b/.test(t) && hayAbierto(p.p)) { pendiente = null; return agregarDesdeChat(p.p, "abierto", 1, t, true); }
     if (/\b(sumar\w*|agreg\w*|pedido|encargue|si|dale)\b/.test(t) && !/\bmejor\b/.test(t)) { pendiente = null; return agregarDesdeChat(p.p, "frasco", p.cant, t, true); }
     if (/\b(decant\w*|difusor\w*)\b/.test(t)) { pendiente = null; return pedirAgregar(p.p, t); }
     return null;
@@ -4320,7 +4338,7 @@ const PASOS = {
     botones: () => ["Suave, que no invada", "Normal", "Que dure mucho y se note"] },
   formato: { listo: () => perfil.formato,
     textos: () => ["¿Cómo lo querés llevar?", "¿Te interesa para probar, para el auto o el frasco?", "Última: ¿en qué formato lo querés?"],
-    botones: () => ["Decant para probar", "Difusor para el auto", "Frasco (por encargue)", "Todavía no sé"] },
+    botones: () => ["Decant para probar", "Difusor para el auto", "Frasco entero", "Todavía no sé"] },
   presupuesto: { listo: () => perfil.maximo || perfil.sinTope,
     textos: () => ["¿Tenés un presupuesto más o menos?", "¿Hasta cuánto querés gastar?", "Para no pasarme: ¿manejás algún presupuesto?"],
     botones: () => ["Hasta $6.000", "Hasta $10.000", "Hasta $15.000", "No importa"] }
@@ -4504,7 +4522,7 @@ function respuestaAspecto(p, aspecto, t) {
   const ya = vistos.get(p) || new Set(); vistos.set(p, ya); ya.add(aspecto.split(":")[0]);
   const ops = opcionesDe(p), frasco = ops[0], d5 = ops.find(o => o.clave === "decants:1"), d3 = ops.find(o => o.clave === "decants:0");
   const fam = (p.familias || []).map(f => singular(FAMILIAS[f].nombre));
-  const lineaFrasco = frasco.estado === "encargue" ? `📦 Frasco entero${p.ml ? ` ${p.ml} ml` : ""}: ${precioTexto(frasco.lista)} de lista, **sin stock inmediato**. Por encargue sale un poco menos y llega en ${demora()}; si te interesa, lo consultás por WhatsApp.`
+  const lineaFrasco = frasco.estado === "encargue" ? `📦 Frasco entero${p.ml ? ` ${p.ml} ml` : ""}: ${precioTexto(frasco.lista)} de lista. Nuevo va **por encargue**: sale un poco menos y llega en ${demora()}.${hayAbierto(p) ? ` Y si lo querés ya, consultá por el **abierto** (${USO_ABIERTO}): entrega inmediata si está disponible, y suele salir un poco menos.` : ""}`
     : frasco.estado === "pronto" ? `⏳ ${p.seccion === "victoria" ? "Body splash" : "Frasco entero nuevo, en caja"}: ${precioTexto(frasco.precio)}, llega en unos días (lo podés reservar).` : `Frasco entero: ${precioTexto(frasco.precio)}.`;
   let texto;
   const [tipo, rasgo] = aspecto.split(":");
@@ -4549,6 +4567,7 @@ function respuestaAspecto(p, aspecto, t) {
     texto = `Sí, el **${p.nombre}** es buen regalo: ${p.descripcion.toLowerCase()} Si no sabés si le va a gustar, un **decant** es una forma barata de acertar.`;
   } else if (tipo === "stock") {
     if (p.llegaPronto) texto = `${azar([`El **${p.nombre}** todavía no llegó, pero **ingresa en estos días**.`, `La tanda del **${p.nombre}** está por llegar: **ingresa en estos días**.`])} Si lo pedís ahora, te lo reservo y te lo preparan apenas ingrese, como si estuviera en stock.${d3 ? `\nDecants desde ${precioTexto(d3.precio)}.` : ""}`;
+    else if (!d3) texto = `¡Sí! Tengo **en stock** el **${p.nombre}** ${p.seccion === "victoria" ? "en body splash" : "en frasco sellado"}${p.ml ? ` de ${p.ml} ml` : ""}: ${precioTexto(frasco.precio)}.${p.unidades === 1 ? " Me queda uno solo." : ""}`;
     else texto = `Del **${p.nombre}** tengo **en stock** los decants${ops.some(o => o.tipo === "difusores") ? " y los difusores" : ""}${d3 ? ` (desde ${precioTexto(d3.precio)})` : ""}.\n${lineaFrasco}`;
   } else if (tipo === "difusor") {
     const dif = ops.filter(o => o.tipo === "difusores");
@@ -4716,9 +4735,13 @@ function entender(original) {
   if (/\b(gracias|genial|perfecto|joya|barbaro|buenisimo|excelente|me encanta)\b/.test(t) && t.trim().split(" ").length < 6)
     return { texto: azar(["¡De nada! Para eso estoy 😊", "¡Un gusto ayudarte!", "¡Me alegro! Cualquier cosa, acá estoy."]), botones: carrito.length ? ["Finalizar pedido", "Recomendame algo más"] : ["Recomendame un perfume", "Consejos para usar perfume"] };
 
+  // Frasco abierto, en general (sin nombrar un perfume)
+  if (/\b(abiert[oa]s?|usad[oa]s?)\b/.test(t) && /\b(frasco\w*|perfume\w*|botella\w*|tenes|tienen|hay|que es|como)\b/.test(t) && !/\b(local|negocio|horario\w*|tienda)\b/.test(t) && !perfumesNombrados(t).length && !pendiente)
+    return { texto: `Sí, el **frasco abierto** es uno que ya abrimos, con **${USO_ABIERTO}**. Tiene entrega inmediata si está disponible, y suele salir un poco menos que el nuevo. El precio se consulta por WhatsApp.\n¿De qué perfume lo querés?`, botones: ["Recomendame un perfume", "¿Cómo funciona el encargue?"] };
+
   // Ofertas vigentes
   if (/\b(promo\w*|oferta\w*|descuento\w*|rebaja\w*|5 ?x ?4)\b/.test(t)) {
-    const partes = [hayOferta("cinco") && "• **5 decants de 5 ml pagando 4:** es con perfumes **árabes** (no entran los de diseñador). Elegís los aromas que quieras y el más económico va gratis.", hayOferta("frasco") && `• **Regalo con tu frasco:** por cada perfume entero te llevás un ${OFERTAS.frasco.regalo}.${destacado() ? ` El **${destacado().nombre}** ${estadoFrasco(destacado()) === "pronto" ? "llega en unos días" : "está en stock"}${destacado().unidades === 1 ? " y queda uno solo" : ""}; los demás, por encargue.` : ""}`].filter(Boolean);
+    const partes = [hayOferta("cinco") && "• **5 decants de 5 ml pagando 4:** es con perfumes **árabes** (no entran los de diseñador). Elegís los aromas que quieras y el más económico va gratis.", hayOferta("frasco") && `• **Regalo con tu frasco:** por cada perfume entero te llevás un ${OFERTAS.frasco.regalo}.${destacado() ? ` El **${destacado().nombre}** ${estadoFrasco(destacado()) === "pronto" ? "llega en unos días" : "está en stock"}${destacado().unidades === 1 ? " y queda uno solo" : ""}${(o => o.length ? `. También tengo en stock ${juntar(o.map(x => x.nombre))}` : "")(PRODUCTOS.filter(x => x !== destacado() && !x.sinStock && x.seccion !== "victoria" && estadoFrasco(x) === "stock"))}; los demás, por encargue.` : ""}`].filter(Boolean);
     return partes.length ? { texto: `¡Sí! Hasta fin de año tenemos:\n${partes.join("\n")}\nEl descuento se aplica solo en el carrito.`, ir: "ofertas", botones: ["Recomendame un perfume", "¿Qué es un decant?"] }
       : { texto: "Por ahora no hay ofertas vigentes. Los **decants** son la forma más económica de probar un perfume 😊", botones: ["¿Qué es un decant?", "Recomendame un perfume"] };
   }
@@ -4874,7 +4897,7 @@ function saludo() {
       `${hola} Soy **Demian**, el asesor de **${NEGOCIO.marca}**. Contame qué buscás o qué duda tenés: te ayudo a elegir, te explico cómo usarlo y armamos el pedido juntos.`,
       `${hola} Acá **Demian** 👋 Preguntame lo que quieras, aunque nunca hayas comprado perfume. Te recomiendo según tu gusto, sin apuro.`,
       `${hola} Soy **Demian**. Si no sabés por dónde empezar, te hago unas preguntas rápidas y te digo cuáles te van a gustar.`
-    ]) + "\n" + azar(["✅ Hoy hay **decants** y **difusores** en stock. Los frascos enteros, por encargue.", "✅ En stock: **decants** y **difusores** de todo el catálogo. Frascos enteros, por encargue (salen un poco menos)."]),
+    ]) + "\n" + azar(["✅ Hoy hay **decants** y **difusores** en stock. Los frascos enteros, consultá por el abierto (entrega inmediata) o nuevo por encargue.", "✅ En stock: **decants** y **difusores** de casi todo el catálogo. Frascos enteros: abierto con entrega inmediata si hay, o nuevo por encargue."]),
     botones: [azar(["Recomendame un perfume", "Ayudame a elegir"]), "Es para regalar", azar(["Busco un olor en especial", "Tenés algo con olor a...?"]), azar(["Consejos para usar perfume", "¿Qué es un decant?", "¿Cómo compro?"])]
   };
 }
@@ -4911,9 +4934,9 @@ function fichaPerfume(p, t) {
   if (p.llegaPronto) lineas.push("", `⏳ **Ingresa en estos días.** ${azar(["Si lo pedís ahora, te lo reservo y te lo preparan apenas llegue.", "Podés pedirlo igual: queda reservado y sale apenas ingrese."])}`);
   if (enStock.length) lineas.push("", p.llegaPronto ? "Precios (para reservar):" : "✅ En stock:", ...enStock.map(o => `• ${o.tipo === "frasco" ? o.nombre.replace("Frasco", "Frasco entero") : o.nombre}: ${precioTexto(o.precio)}`));
   if (frasco.estado === "pronto" && !p.llegaPronto) lineas.push("", `⏳ Frasco entero${p.ml ? ` ${p.ml} ml` : ""} nuevo, en caja: **llega en unos días**, ${precioTexto(frasco.precio)}. Si lo agregás, te lo reservo.${opcionesDe(p).some(o => o.tipo === "decants") ? " Los decants ya están disponibles." : ""}`);
-  if (frasco.estado === "encargue") lineas.push("", `📦 Frasco entero${p.ml ? ` ${p.ml} ml` : ""}: ${precioTexto(frasco.lista)}, **sin stock inmediato**. ${azar(["Por encargue sale un poco menos y llega en " + demora() + "; si te interesa, lo consultás por WhatsApp.", "Pidiéndolo por encargue (" + demora() + ") sale un poco menos: lo podés consultar por WhatsApp."])}`);
+  if (frasco.estado === "encargue") lineas.push("", `📦 Frasco entero${p.ml ? ` ${p.ml} ml` : ""}: ${precioTexto(frasco.lista)} de lista. Nuevo va **por encargue** (${demora()}) y sale un poco menos.${hayAbierto(p) ? ` Y si lo querés ya, consultá por el **abierto** (${USO_ABIERTO}): entrega inmediata si está disponible, y suele salir un poco menos.` : ""}`);
   lineas.push("", azar([`¿Te lo agrego al carrito? Decime cuál querés${enStock.length > 1 ? " (decant o difusor)" : ""}.`, "Si te gusta, decime \"agregalo\" y te lo sumo al carrito."]));
-  return { texto: lineas.join("\n"), perfumes: [p], botones: [...botonesPresentacion(p).filter(b => !/^(Frasco|Body)/.test(b)).slice(0, 2).map(b => `Agregar ${b}`), ...(frasco.estado === "encargue" ? ["Consultar frasco por encargue"] : frasco.estado === "pronto" ? [`Reservar el frasco (${precioTexto(frasco.precio)})`] : []), "Otro parecido"] };
+  return { texto: lineas.join("\n"), perfumes: [p], botones: [...botonesPresentacion(p).filter(b => !/^(Frasco|Body)/.test(b)).slice(0, 2).map(b => `Agregar ${b}`), ...(frasco.estado === "encargue" ? ["Consultar por el frasco"] : frasco.estado === "pronto" ? [`Reservar el frasco (${precioTexto(frasco.precio)})`] : []), "Otro parecido"] };
 }
 function parecidos(base) {
   const r = recomendar(null, false, { generos: [base.genero === "unisex" ? "unisex" : base.genero], familias: new Set(base.familias || []), evitar: new Set(), temporadas: new Set(), intensidades: new Set(), notas: new Set(), maximo: null, barato: false, marca: null, body: base.genero === "body" }, base);
@@ -5039,7 +5062,7 @@ function recomendar(original, otros = false, datos = perfil, menos = null, ampli
     : frase ? azar([`Como buscás algo ${frase}, te recomiendo estos:`, `Pensando en algo ${frase}, mirá estos:`, `Para algo ${frase}, mis elegidos son:`, `Con lo que me contaste (${frase.replace(/\*\*/g, "")}), estos son los que mejor van:`])
     : azar(["Estos son de los más elegidos:", "Te dejo algunas opciones para arrancar:"]);
   const duro = datos.intensidades.has("intenso") ? `\n⏱️ Los intensos duran aprox. ${DURACION.intenso}, según tu piel y el clima.` : "";
-  const formato = datos.formato === "difusores" ? "\n🚗 Todos vienen en difusor para el auto." : datos.formato === "frasco" ? "\n📦 El frasco entero va por encargue: sale un poco menos que el precio de lista y llega en " + demora() + "." : "";
+  const formato = datos.formato === "difusores" ? "\n🚗 Todos vienen en difusor para el auto." : datos.formato === "frasco" ? "\n📦 El frasco entero puede ser abierto (" + USO_ABIERTO + "), con entrega inmediata si está disponible, o nuevo por encargue en " + demora() + ". Los dos suelen salir menos que el precio de lista." : "";
   const cierre = azar(["Tocá **Contame más** en el que te guste.", "¿Alguno te llamó la atención? Decime cuál y te cuento cómo huele y cuánto dura.", "Si querés, preguntame lo que sea de cualquiera: cómo huele, cuánto dura, para qué ocasión.", "Decime \"el primero\", \"el segundo\"... y te cuento más."]);
   const motivos = Object.fromEntries(top.map(p => [PRODUCTOS.indexOf(p), motivoDe(p, datos)]));
 
@@ -5062,7 +5085,7 @@ function dudaFrecuente(t) {
   if (/\bno se (que le gusta|que me gusta|cual elegir|nada)\b/.test(t))
     return { texto: "¡No pasa nada! Una forma fácil: si no conocés sus gustos, un **decant** es ideal para probar sin gastar mucho. Y los aromas **frescos** o **dulces suaves** suelen gustarle a casi todos.", botones: ["Recomendame un perfume", "¿Qué es un decant?"] };
   if (/\b(encargue\w*|por encargo|encargar\w*|pedido especial)\b/.test(t) || /\bcomo funciona\b/.test(t) && /\bencarg/.test(t))
-    return { texto: `**Cómo funciona el encargue** 📦\n• Es para los **frascos enteros** (hoy no los tengo en stock) y para perfumes que no están en el catálogo.\n• Me consultás por WhatsApp, mi creador averigua y te pasa el precio. Por encargue sale **un poco menos** que el precio de lista.\n• Demora **${demora()}**.\n• Lo que sí está en stock ya: **decants** y **difusores** de todos los perfumes.`, botones: ["Recomendame un perfume", "Busco un olor en especial", "¿Qué es un decant?"] };
+    return { texto: `**Cómo funciona el encargue** 📦\n• Es para los **frascos enteros nuevos** que no tengo en stock y para perfumes que no están en el catálogo.\n• Me consultás por WhatsApp, mi creador averigua y te pasa el precio. Por encargue sale **un poco menos** que el precio de lista.\n• Demora **${demora()}**.\n• Lo que sí está en stock ya: **decants** y **difusores**. Y si querés el frasco ya, consultá por el **abierto** (${USO_ABIERTO}): entrega inmediata si está disponible.`, botones: ["Recomendame un perfume", "Busco un olor en especial", "¿Qué es un decant?"] };
   if (/\b(envase\w*|frasquito\w*|transparent|black|brown|gold|blue)\b/.test(t))
     return { texto: "Envases para decants (no cambian el precio):\n" + ENVASES.map(e => `• **${e.nombre}** (${e.tapa.toLowerCase()}): ${e.tamaños.map(i => FORMATOS.decants.opciones[i]).join(", ")}`).join("\n") + "\nLo elegís al agregar el decant, o me decís el color y te lo pongo.", botones: ["¿Qué es un decant?", "Recomendame un perfume"] };
   const preguntaPrecio = /\b(cuanto\w*|precio\w*|valor\w*|sale\w*|cuesta\w*)\b/.test(t);
@@ -5080,15 +5103,17 @@ function dudaFrecuente(t) {
   if (/\b(pag\w*|transferencia|efectivo|mercado ?pago|tarjeta\w*|cuota\w*|alias|cbu)\b/.test(t))
     return { texto: `Podés pagar con **${(NEGOCIO.pagos || []).join(", ")}**.${/\b(tarjeta|cuota)/.test(t) ? " Para tarjeta o cuotas, consultalo por WhatsApp." : ""}`, botones: ["Envíos y retiro", "¿Cómo compro?"] };
   if (/\b(como compro|como hago|como comprar|como se compra|como pido)\b/.test(t))
-    return { texto: "¡Es fácil! Podés hacerlo acá mismo conmigo:\n1. Decime qué perfume querés (o te recomiendo uno).\n2. Te pregunto si lo querés en decant o difusor (o el frasco entero por encargue) y te lo agrego.\n3. Me decís tu nombre, si retirás o es envío, y cómo pagás.\n4. Te armo el mensaje y lo mandás por WhatsApp con un toque.", botones: ["Recomendame un perfume", "Envíos y retiro"] };
+    return { texto: "¡Es fácil! Podés hacerlo acá mismo conmigo:\n1. Decime qué perfume querés (o te recomiendo uno).\n2. Te pregunto si lo querés en decant o difusor (o el frasco entero) y te lo agrego.\n3. Me decís tu nombre, si retirás o es envío, y cómo pagás.\n4. Te armo el mensaje y lo mandás por WhatsApp con un toque.", botones: ["Recomendame un perfume", "Envíos y retiro"] };
   const pronto = PRODUCTOS.filter(p => estadoFrasco(p) === "pronto");
   const llegan = PRODUCTOS.filter(p => p.llegaPronto && !p.sinStock);
+  const enMano = PRODUCTOS.filter(p => !p.sinStock && p.precio != null && estadoFrasco(p) === "stock");
+  const enManoTexto = [["Frascos sellados, en stock", enMano.filter(p => p.seccion !== "victoria")], ["Body splash, en stock", enMano.filter(p => p.seccion === "victoria")]].filter(x => x[1].length).map(([n, l]) => `\n• ✅ **${n}:** ${juntar(l.map(p => p.nombre))}.`).join("");
   const prontoTexto = (llegan.length ? `\n• ⏳ **Ingresan en estos días** (se pueden pedir igual, como reserva): ${juntar(llegan.map(p => p.nombre))}.` : "")
     + (pronto.filter(p => !p.llegaPronto).length ? `\n• 📦 Frasco nuevo, en caja, llega en unos días: **${pronto.filter(p => !p.llegaPronto).map(p => p.nombre).join(", ")}** (lo podés reservar).` : "");
   if (/\b(stock|disponib\w*|queda\w*|frasco\w* enter\w*|frasco\w* complet\w*|tenes (el )?frasco|hay frasco\w*)\b/.test(t))
-    return { texto: `Hoy tengo:\n• ✅ **Decants** (3, 5 y 10 ml) y **difusores** ${llegan.length ? "del resto del catálogo" : "de todos los perfumes del catálogo"}, en stock.\n• 📦 **Frascos enteros: por encargue** (${demora()}). Por encargue sale un poco menos; el precio se consulta.${prontoTexto}`, botones: ["¿Cómo funciona el encargue?", "Recomendame un perfume", "¿Qué es un decant?"] };
+    return { texto: `Hoy tengo:\n• ✅ **Decants** (3, 5 y 10 ml) y **difusores** ${llegan.length ? "del resto del catálogo" : enMano.length ? "de casi todos los perfumes del catálogo" : "de todos los perfumes del catálogo"}, en stock.${enManoTexto}\n• 📦 **${enMano.length ? "Los demás frascos" : "Frascos enteros"}: por encargue** (${demora()}). Por encargue sale un poco menos; el precio se consulta.\n• ⚡ **¿Lo querés ya?** Consultá por el frasco **abierto** (${USO_ABIERTO}): entrega inmediata si está disponible, y suele salir menos.${prontoTexto}`, botones: ["¿Cómo funciona el encargue?", "Recomendame un perfume", "¿Qué es un decant?"] };
   if (/\b(precio\w*|cuanto\w* (sale|cuesta|esta|salen|cuestan)|valor\w*|lista)\b/.test(t))
-    return { texto: `Los **decants** arrancan en ${desde("decants")} y los **difusores** en ${desde("difusores")}, en stock. Los **frascos enteros** van de ${precioTexto(Math.min(...PRODUCTOS.map(p => p.precio).filter(x => x != null)))} a ${precioTexto(Math.max(...PRODUCTOS.map(p => p.precio).filter(x => x != null)))} de lista, sin stock inmediato: por encargue salen un poco menos. Decime qué perfume y te paso todos sus precios.`, botones: ["Algo económico", "¿Qué es un decant?", "¿Cómo funciona el encargue?"] };
+    return { texto: `Los **decants** arrancan en ${desde("decants")} y los **difusores** en ${desde("difusores")}, en stock. Los **frascos enteros** van de ${precioTexto(Math.min(...PRODUCTOS.map(p => p.precio).filter(x => x != null)))} a ${precioTexto(Math.max(...PRODUCTOS.map(p => p.precio).filter(x => x != null)))} de lista${enMano.length ? `. En stock: ${juntar(enMano.map(p => p.nombre))}; los demás van por encargue y salen un poco menos.` : ", sin stock inmediato: por encargue salen un poco menos."} Decime qué perfume y te paso todos sus precios.`, botones: ["Algo económico", "¿Qué es un decant?", "¿Cómo funciona el encargue?"] };
   return null;
 }
 </script>
