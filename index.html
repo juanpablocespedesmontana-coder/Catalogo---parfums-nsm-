@@ -4,8 +4,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A0908">
 <title>parfums-nsm | Catálogo de perfumes</title>
-<!-- Lo que muestra WhatsApp al compartir el enlace. Para que salga una imagen, subi una de
-     1200 x 630 y agrega: <meta property="og:image" content="https://tu-sitio.com/portada.jpg"> -->
+<!-- Lo que muestra WhatsApp al compartir el enlace. La imagen es portada.jpg, en la misma carpeta -->
+<meta property="og:image" content="https://juanpablocespedesmontana-coder.github.io/Catalogo---parfums-nsm-/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://juanpablocespedesmontana-coder.github.io/Catalogo---parfums-nsm-/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0908'/%3E%3Cpath d='M13 5h6v5h-6zM9 13h14v14H9z' fill='%23D4AF5F'/%3E%3C/svg%3E">
 <meta name="description" content="Decants de 3, 5 y 10 ml y difusores para auto de perfumes árabes y de diseñador. Elegí, armá tu pedido y mandalo por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="parfums-nsm · Perfumes, decants y difusores">
@@ -107,7 +112,7 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
 .seccion > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--linea); }
 .seccion h2 { font-size: clamp(1.5rem, 2.8vw, 2.125rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
 .seccion header p { color: var(--texto-suave); max-width: 70ch; }
-.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: clamp(1.25rem, 2.2vw, 2rem); margin-top: 1.75rem; }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: clamp(1.25rem, 2.2vw, 2rem); margin-top: 1.75rem; }
 .grilla > li { perspective: 1100px; display: grid; touch-action: pan-y pinch-zoom; }
 
 .tarjeta {
@@ -283,18 +288,6 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
   .logo { font-size: 1.1875rem; line-height: 1.2; }
   .familias { flex-wrap: nowrap; margin-inline: calc(var(--margen) * -1); padding: .25rem var(--margen); overflow-x: auto; scrollbar-width: none; }
   .familias::-webkit-scrollbar { display: none; }
-  /* Frasco al costado del nombre y el precio: entran mas perfumes por pantalla */
-  .tarjeta { grid-template: auto auto auto / 8.5rem minmax(0, 1fr); }
-  .vitrina { grid-row: 1 / 3; height: auto; min-height: 11.5rem; }
-  .tarjeta .titulo { padding: 1.25rem 1rem .75rem 0; align-self: end; }
-  .precio { align-self: start; margin-bottom: 1rem; border-radius: .5rem; font-size: 1.375rem; }
-  .cuerpo-tarjeta { grid-column: 1 / -1; padding: 1rem 1.125rem 1.125rem; border-top: 1px solid #2A261F; }
-  .descripcion { margin-top: 0; }
-}
-@media (min-width: 40.01rem) {
-  .tarjeta { grid-template-rows: auto auto auto 1fr; }
-  .titulo { order: 2; position: relative; padding: 1.125rem 1.375rem 0; }
-  .vitrina { order: 0; } .precio { order: 1; } .cuerpo-tarjeta { order: 3; padding-top: .25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
@@ -528,6 +521,248 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
 .grupo.pronto { margin-top: .75rem; color: var(--oro-claro); }
 @media (hover: hover) { .dorado.encargue-wsp:hover { background: #27C466; } .dorado.secundario:hover { background: #1A160D; } }
 
+/* ---------- Tarjeta corta: dos por fila en el celular ---------- */
+.tarjeta { display: flex; flex-direction: column; }
+.vitrina { display: block; width: 100%; height: 15rem; padding: 0; border: 0; background: none; color: inherit; text-align: left; }
+.vitrina:focus-visible { outline: 2px solid var(--luz); outline-offset: -4px; }
+.titulo { position: relative; padding: .875rem 1rem .625rem; }
+.tarjeta h3 { font-size: 1.25rem; }
+.marca-ml { font-size: .9375rem; }
+.precio { align-self: flex-start; padding: .3125rem .875rem; }
+.cuerpo-tarjeta { flex: 1; padding: .75rem 1rem 1rem; }
+.precio-frasco { font-size: .9375rem; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+.precio-frasco b { display: inline-block; color: var(--texto); font-weight: 600; }
+.descripcion { display: -webkit-box; margin: .375rem 0 .75rem; font-size: .9375rem; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.cuerpo-tarjeta .consultar { margin-top: auto; width: 100%; }
+.ver-mas { min-height: 2.75rem; margin-bottom: -.5rem; color: var(--luz-clara); font-size: .9375rem; text-decoration: underline; text-underline-offset: .3em; }
+.ficha { margin-bottom: 1.125rem; line-height: 1.5; }
+.ficha summary { display: flex; align-items: center; min-height: 2.75rem; color: var(--oro-claro); font-weight: 600; cursor: pointer; }
+.ficha details p { margin: 0 0 .625rem; }
+.ficha .enlace { display: inline-flex; align-items: center; color: var(--oro-claro); }
+@media (max-width: 40rem) {
+  .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .vitrina { height: 11rem; }
+  .titulo { padding: .625rem .75rem .5rem; }
+  .tarjeta h3 { min-height: 2.5em; font-size: 1.0625rem; }
+  .marca-ml { font-size: .875rem; }
+  .precio { padding: .25rem .75rem; font-size: 1.375rem; }
+  .precio small { font-size: .8125rem; }
+  .cuerpo-tarjeta { padding: .625rem .75rem .75rem; }
+  .precio-frasco, .descripcion { font-size: .875rem; }
+  .cuerpo-tarjeta .consultar { padding: .375rem .25rem; font-size: .875rem; letter-spacing: 0; }
+  .etiqueta { top: .625rem; padding: .125rem .5rem; font-size: .75rem; }
+}
+
+/* ---------- Compra mas corta ---------- */
+.nota button { margin-left: .5rem; min-height: 2.75rem; color: var(--luz-clara); font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
+.nota { padding-block: .25rem; min-height: 3.25rem; display: flex; align-items: center; }
+.flotante.vacia span { font-size: 0; }
+.flotante.vacia span::before { content: "🛒"; font-size: 1.25rem; }
+.flotante.vacia { width: 3.5rem; padding: 0; justify-content: center; }
+.flotante.vacia b { display: none; }
+.filtros summary { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; font-weight: 600; cursor: pointer; list-style: none; }
+.filtros summary::-webkit-details-marker { display: none; }
+.filtros summary::after { content: ""; flex: none; width: .625rem; height: .625rem; margin: -.25rem .375rem 0 1rem; border: solid var(--luz); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.filtros[open] summary::after { margin-top: .25rem; transform: rotate(225deg); }
+.eleccion.envase.unico { grid-template-columns: 1fr; }
+.eleccion.envase.unico span { flex-direction: row; align-items: center; justify-content: flex-start; gap: .75rem; min-height: 0; padding: .375rem .75rem .375rem .375rem; }
+.eleccion.envase.unico .mini-envase { width: 2.25rem; height: 2.75rem; margin: 0; }
+.eleccion.envase.unico input:checked + span { background: none; color: inherit; border-color: #5E5747; }
+.alterna { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 .5rem; font-size: .9375rem; color: var(--suave); }
+.alterna[hidden] { display: none; }
+.copiar-pedido { width: auto; min-height: 2.75rem; margin: 0; border: 0; font-weight: 600; text-decoration: underline; text-underline-offset: .3em; }
+.falta { margin-top: .375rem; padding: 0; border: 0; font-size: .875rem; }
+@media (max-width: 40rem) {
+  .aroma { margin-top: 1.25rem; padding: .625rem 1rem; }
+  .aroma-arriba h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .atajos { flex-wrap: nowrap; gap: .5rem; }
+  .atajos button { flex: 1 1 0; min-width: 0; min-height: 3.25rem; gap: .5rem; padding: .25rem .5rem .25rem .25rem; font-size: .8125rem; line-height: 1.25; }
+  .atajos img { width: 2.25rem; height: 2.75rem; }
+  .cinta-ofertas { margin-bottom: 1.125rem; padding: .625rem .875rem; }
+  .cinta-ofertas b { font-size: 1.0625rem; }
+  .cinta-ofertas span { font-size: .875rem; }
+  .tipos { margin-top: .875rem; }
+  .precio-frasco { font-size: .8125rem; }
+  .precio-frasco b { display: block; font-size: .875rem; }
+  .aroma-arriba [data-categorias] { display: none; }
+  .aroma, .aroma + .resumen { margin-top: 1rem; }
+  .seccion { margin-top: 1.25rem; }
+  .seccion h2 { font-size: 1.25rem; }
+  .seccion > header { padding-bottom: .625rem; }
+  .seccion header p { font-size: .875rem; line-height: 1.4; }
+  .grilla { margin-top: 1rem; }
+  .caja > header { padding: .625rem .75rem .625rem 1rem; }
+  .caja > footer { padding: .75rem 1rem max(.75rem, env(safe-area-inset-bottom)); }
+  .grupo { margin-bottom: .875rem; }
+  .grupo legend { margin-bottom: .375rem; }
+  #elegir .eleccion span { min-height: 3.25rem; padding: .375rem .5rem; font-size: .9375rem; }
+  .ficha { margin-bottom: .5rem; }
+  #elegir .mini { width: 3.25rem; height: 4rem; }
+  .finalizar { min-height: 3.25rem; }
+  /* Datos del cliente: chicos y todos a la vista */
+  .lineas { gap: .625rem; }
+  .lineas > li { padding: .75rem; }
+  .lineas .arriba-linea { margin-bottom: .5rem; }
+  .lineas .mini { width: 3.25rem; height: 4rem; }
+  .lineas h3 { font-size: 1rem; }
+  .lineas p, .lineas small, .enlaces button { font-size: .875rem; }
+  .lineas .renglon b { font-size: 1.125rem; }
+  .datos-cliente { margin-top: .5rem; padding: .25rem .75rem .75rem; }
+  .datos-cliente label, .datos-cliente .grupo-titulo { font-size: .875rem; }
+  .datos-cliente .grupo-titulo { margin: .625rem 0 .25rem; }
+  .datos-cliente label:first-of-type, .datos-cliente .zona { gap: .25rem; }
+  .datos-cliente .zona { margin-top: .625rem; }
+  .datos-cliente input[type=text] { min-height: 2.75rem; padding: 0 .75rem; }
+  .datos-cliente .eleccion { gap: .375rem; }
+  .datos-cliente .eleccion span { min-height: 2.75rem; padding: .25rem; font-size: .8125rem; line-height: 1.25; }
+  .datos-cliente .eleccion small { font-size: .75rem; }
+  .datos-cliente [data-cliente=pago] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 22rem) { .datos-cliente [data-cliente=pago] span { padding: .25rem .125rem; font-size: .6875rem; } }
+
+/* ---------- Ayuda para elegir y compra directa ---------- */
+.guia { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem 1.25rem; margin-top: 1rem; padding: .875rem 1rem; border: 1px solid var(--luz); border-radius: 1rem; background: linear-gradient(110deg, #2A2213, #14120F 70%); }
+.guia > b { color: var(--luz-clara); font-size: 1.125rem; }
+.guia > div { display: flex; flex: 1 1 18rem; gap: .5rem; max-width: 30rem; }
+.guia button { flex: 1; min-height: 3.25rem; padding: .375rem .5rem; border-radius: .625rem; background: var(--luz); color: #0A0908; font-weight: 700; line-height: 1.25; }
+.guia button + button { background: none; border: 1px solid var(--luz); color: var(--luz-clara); }
+.guia small { display: block; font-size: .8125rem; font-weight: 500; }
+.pasos-compra { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1.125rem; padding: 0; list-style: none; counter-reset: paso; max-width: 46rem; }
+.pasos-compra li { display: flex; gap: .5rem; counter-increment: paso; color: var(--texto-suave); font-size: .9375rem; line-height: 1.3; }
+.pasos-compra li::before { content: counter(paso); flex: none; display: grid; place-items: center; width: 1.375rem; height: 1.375rem; border: 1px solid var(--luz); border-radius: 50%; color: var(--luz-clara); font-size: .8125rem; font-weight: 700; }
+.sugerencias.caminos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.caminos button:not(.simple) { grid-column: 1 / -1; padding: .625rem 1rem; border: 1px solid var(--oro); border-radius: .75rem; text-align: left; background: #1A160D; }
+.caminos button:first-child { background: var(--oro); color: #0B0B0C; }
+.caminos b { display: block; font-size: 1.0625rem; }
+.caminos small { display: block; font-size: .875rem; font-weight: 400; }
+.dos-botones { display: flex; gap: .5rem; }
+.dos-botones > * { flex: 1 1 0; min-width: 0; }
+.dos-botones > [hidden] { display: none; }
+.dos-botones:has(.comprar-ya:not([hidden])) > button { background: none; border: 1px solid var(--oro); color: var(--oro-claro); }
+.comprar-ya { display: flex; align-items: center; justify-content: center; gap: .5rem; background: #1FA855; color: #06180C; text-decoration: none; }
+.dos-botones .dorado { padding-inline: .375rem; font-size: .9375rem; }
+.comprar-ya { white-space: nowrap; }
+.comprar-ya svg { flex: none; width: 1.25rem; height: 1.25rem; }
+.flotante:not(.vacia) { background: linear-gradient(100deg, #EBCB82, #C99A3C); color: #0A0908; }
+.flotante:not(.vacia) b { color: inherit; border-color: rgba(10, 9, 8, .35); }
+.calificar { padding: .375rem .625rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .comprar-ya, .finalizar:not(.incompleto) { background-image: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .38) 50%, transparent 58%); background-size: 260% 100%; background-repeat: no-repeat; animation: destello 3.6s ease-in-out infinite; }
+}
+@keyframes destello { from { background-position: 130% 0; } 45%, to { background-position: -40% 0; } }
+@media (max-width: 40rem) {
+  .guia { margin-top: .625rem; padding: .625rem .75rem .75rem; }
+  .guia > b { font-size: 1rem; }
+  .guia button { min-height: 2.875rem; font-size: .9375rem; }
+  .guia small { font-size: .75rem; }
+  .pasos-compra { gap: .5rem; margin-top: .875rem; }
+  .pasos-compra li { gap: .375rem; font-size: .75rem; }
+  .pasos-compra li::before { width: 1.125rem; height: 1.125rem; font-size: .6875rem; }
+  .atajos { margin-top: .625rem; }
+}
+
+/* ---------- Tres caminos segun el cliente ---------- */
+.guia { display: block; margin: 0 0 1.5rem; max-width: 46rem; }
+.guia-titulo { margin: 0 0 .625rem; color: var(--luz-clara); font-size: 1.1875rem; font-weight: 700; }
+.guia .caminos { display: grid; gap: .5rem; max-width: none; }
+.guia .caminos button, .sugerencias.caminos button { grid-column: 1 / -1; display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 3.25rem; padding: .5rem .875rem; border: 1px solid #6B5A33; border-radius: .75rem; background: #1A160D; color: var(--texto, #F6F1E4); text-align: left; }
+.guia .caminos button:first-child, .sugerencias.caminos button:first-child { background: #1A160D; color: var(--texto, #F6F1E4); }
+.caminos i { font-style: normal; font-size: 1.375rem; }
+.caminos b { font-size: 1rem; color: var(--luz-clara, #EBCB82); }
+.caminos small { color: #BDB6A6; }
+.guia p { margin-top: 0; max-width: none; font-size: 1rem; }
+.guia p.guia-titulo { font-size: 1.125rem; color: var(--luz-clara); }
+.guia-linea { margin: 0; line-height: 1.45; }
+.guia .enlace { min-height: 2.75rem; margin-left: .25rem; padding: 0 .25rem; flex: none; background: none; border: 0; color: var(--luz-clara); font-weight: 600; }
+.guia .guia-boton { min-height: 2.75rem; margin: .625rem .5rem 0 0; padding: 0 1.125rem; border: 0; background: var(--luz); color: #0A0908; }
+.guia .pasos-compra { margin: 0 0 .75rem; }
+/* El que sabe ve las categorias chicas y los perfumes enseguida */
+[data-cliente=sabe] .tipo-foto, [data-cliente=sabe] .atajos, [data-cliente=sabe] .inicio h1 { display: none; }
+[data-cliente=sabe] .tipo-texto { border-top: 0; }
+@media (max-width: 40rem) {
+  .guia { margin-bottom: 1.125rem; padding: .75rem; }
+  .guia-titulo { font-size: 1.0625rem; }
+  .guia-linea { font-size: .9375rem; }
+  .caminos small { font-size: .8125rem; }
+  .atajos { display: none; } /* Decants y difusores siguen en el menu */
+  [data-cliente=sabe] .tipo-texto i { display: none; }
+}
+@media (hover: hover) { .caminos button:hover { border-color: var(--luz); } }
+
+/* ---------- Combos ---------- */
+#combos { margin-top: 2rem; }
+#combos > header { padding-bottom: 0; border: 0; }
+.combos-lista { display: flex; gap: 1rem; margin: .875rem calc(var(--margen) * -1) 0; padding: .25rem var(--margen) .75rem; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--margen); scrollbar-width: thin; scrollbar-color: #6B5A33 transparent; }
+.combos-lista li { flex: 0 0 17rem; display: grid; scroll-snap-align: start; }
+.combos-lista button { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #6B5A33; border-radius: 1rem; background: linear-gradient(180deg, #221C11, #100E0B 60%); text-align: left; }
+.combo-fotos { display: flex; justify-content: center; align-items: flex-end; height: 7.5rem; padding: .75rem .5rem 0; border-bottom: 1px solid var(--linea); }
+.combo-fotos img { flex: 0 1 4rem; min-width: 0; width: 4rem; height: 100%; margin-inline: -.25rem; object-fit: contain; object-position: bottom; }
+.combos-lista em { position: absolute; top: .625rem; left: 0; padding: .125rem .625rem; border-radius: 0 .375rem .375rem 0; background: var(--luz); color: #0A0908; font-size: .75rem; font-style: normal; font-weight: 700; }
+.combo-datos { flex: 1; display: flex; flex-direction: column; padding: .75rem .875rem .875rem; }
+.combo-datos strong { font-size: 1.125rem; color: var(--luz-clara); }
+.combo-datos small { margin: .125rem 0 .625rem; color: var(--texto-suave); font-size: .875rem; line-height: 1.35; }
+.combo-precio { margin-top: auto; font-size: .8125rem; color: var(--texto-suave); }
+.combo-precio > span { display: block; }
+.combo-precio b { font-size: 1.375rem; color: #F6F1E4; }
+.combo-precio s, #combo s { font-size: .9375rem; color: #A89F8C; }
+.combo-ver { display: grid; place-items: center; min-height: 2.75rem; margin-top: .5rem; border-radius: .5rem; background: var(--luz); color: #0A0908; font-size: .9375rem; font-weight: 700; }
+#combo .caja { inset: 0 0 0 auto; width: min(32rem, 100%); border-width: 0 0 0 1px; animation: entra-carro .34s var(--curva); }
+#combo.cierra .caja { animation: sale-carro .24s ease-in forwards; }
+.combo-items { display: grid; gap: .875rem; margin: 0; padding: 0; list-style: none; }
+.combo-items li { display: flex; gap: .75rem; padding-bottom: .875rem; border-bottom: 1px solid var(--raya); }
+.combo-items li > div:last-child { flex: 1; min-width: 0; }
+.combo-items .mini { width: 3rem; height: 4rem; }
+.combo-items .fuera .mini, .combo-items .fuera b, .combo-items .fuera small { opacity: .45; }
+.combo-nombre { display: flex; justify-content: space-between; gap: .5rem; }
+.combo-nombre b { display: block; line-height: 1.25; }
+.combo-nombre small { display: block; color: var(--suave); font-size: .8125rem; line-height: 1.35; }
+.combo-nombre button { flex: none; align-self: flex-start; min-height: 2.25rem; padding: 0 .25rem; color: var(--suave); font-size: .8125rem; text-decoration: underline; text-underline-offset: .3em; }
+.combo-tamanos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .375rem; margin-top: .5rem; }
+.combo-tamanos button { grid-column: span 2; }
+.combo-tamanos .difusor { grid-column: span 3; }
+.combo-tamanos button { min-height: 2.75rem; padding: .25rem .125rem; border: 1px solid #5E5747; border-radius: .5rem; font-size: .8125rem; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.combo-tamanos small { display: block; font-size: .75rem; font-weight: 400; }
+.combo-tamanos [aria-pressed=true] { background: var(--oro); border-color: var(--oro); color: #0B0B0C; }
+.combo-aviso { font-size: .875rem; line-height: 1.3; color: var(--oro-claro); }
+[data-combo-total] { white-space: nowrap; }
+#combo .dorado { margin-top: .75rem; }
+#combo .dorado:disabled { background: #2A2A2C; color: #A09A8C; }
+@media (max-width: 40rem) {
+  #combos { margin-top: 1.25rem; }
+  #combos header h2 { font-size: 1.25rem; }
+  #combos header p { margin-top: .25rem; font-size: .875rem; }
+  .combos-lista { gap: .75rem; scrollbar-width: none; }
+  .combos-lista li { flex-basis: 13.5rem; }
+  .combo-fotos { height: 6rem; }
+  .guia .caminos, .sugerencias.caminos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guia .caminos button, .sugerencias.caminos button { grid-column: auto; align-items: flex-start; gap: .5rem; padding: .5rem .625rem; }
+  .guia .caminos b, .sugerencias.caminos b { font-size: .9375rem; line-height: 1.2; }
+  .caminos i { font-size: 1.125rem; line-height: 1.2; }
+  /* Las cuatro categorias en una sola fila: los perfumes quedan mas cerca */
+  .tipos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .375rem; }
+  .tipo { border-radius: .75rem; }
+  .tipo-foto { height: 4.25rem; }
+  .tipo-texto { padding: .375rem .125rem .5rem; font-size: .6875rem; line-height: 1.2; }
+  .tipo-texto i { display: none; }
+  .tipo-texto small { font-size: .6875rem; }
+  .inicio h1 { font-size: 1.125rem; }
+  .cinta-ofertas { margin-bottom: .75rem; }
+  .guia { margin-bottom: .875rem; }
+}
+@media (max-width: 22rem) { .combo-tamanos { gap: .25rem; } .combo-tamanos button { font-size: .6875rem; padding-inline: 0; } .combo-tamanos small { font-size: .6875rem; } .combo-nombre button { padding: 0; } #combo .dorado { font-size: .8125rem; } }
+
+/* ---------- Pie ---------- */
+.pie details { max-width: 46rem; border-bottom: 1px solid var(--linea); }
+.pie summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; color: var(--texto); font-weight: 600; cursor: pointer; list-style: none; }
+.pie summary::-webkit-details-marker { display: none; }
+.pie summary::after { content: "+"; flex: none; color: var(--luz); font-size: 1.375rem; font-weight: 400; }
+.pie details[open] summary::after { content: "−"; }
+.pie details p { padding-bottom: .875rem; line-height: 1.5; }
+.pie .consultar { max-width: 20rem; margin: 1.125rem 0 2rem; color: var(--texto); }
+.pie ul { font-size: .875rem; }
+.ficha button.enlace { margin-left: .75rem; }
+
 /* Preguntas del asistente, como un formulario corto */
 .progreso-chat { height: .3125rem; margin-bottom: .375rem; border-radius: 1rem; background: #2A2620; overflow: hidden; }
 .progreso-chat span { display: block; height: 100%; border-radius: inherit; background: var(--oro); transition: width .3s var(--curva); }
@@ -653,28 +888,34 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
   <nav class="temporadas" aria-label="Menú"></nav>
   <label class="buscador"><span class="oculto">Buscar por nombre, marca o nota</span>
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"></circle><path d="m13 13 5 5"></path></svg>
-    <input id="buscar" type="search" placeholder="Nombre, marca o nota" autocomplete="off" enterkeyhint="search">
+    <input id="buscar" type="search" placeholder="Buscar" autocomplete="off" enterkeyhint="search">
   </label>
 </header>
 
 <main>
   <section class="inicio portada" aria-labelledby="titulo-inicio">
+    <div class="guia"></div>
     <h1 id="titulo-inicio">¿QUÉ TIPO DE PERFUME ESTÁS BUSCANDO?</h1>
     <div class="tipos"></div>
     <div class="atajos"></div>
+
     <button class="mover" type="button" data-movimiento="" hidden="">Activar movimiento</button>
   </section>
-  <section class="adicional" id="ofertas" aria-labelledby="titulo-ofertas" hidden="">
-    <header><h2 id="titulo-ofertas">OFERTAS HASTA FIN DE AÑO</h2><p></p></header>
-    <div class="ofertas-lista"></div>
+  <section class="adicional" id="combos" aria-labelledby="titulo-combos" hidden="">
+    <header><h2 id="titulo-combos">COMBOS YA ARMADOS</h2><p>Elegidos para que no tengas que pensar. Después cambiás lo que quieras.</p></header>
+    <ul class="combos-lista"></ul>
   </section>
   <section class="aroma" aria-labelledby="titulo-aroma" hidden="">
     <div class="aroma-arriba"><h2 id="titulo-aroma">¿QUÉ TIPO DE AROMA ESTÁS BUSCANDO?</h2><button class="enlace" type="button" data-categorias="">Cambiar categoría</button></div>
-    <div class="grupos-aroma"></div>
+    <details class="filtros"><summary>Filtrar por aroma o temporada</summary><div class="grupos-aroma"></div></details>
   </section>
   <div class="resumen"><span class="cuenta" role="status"></span><button class="enlace" type="button" data-limpiar="" hidden="">Quitar filtros</button><button class="enlace" type="button" data-todos="" hidden="">Ver todos</button><button class="enlace" type="button" data-todo-catalogo="" hidden=""></button></div>
   <div class="catalogo"></div>
   <p class="vacio" role="status" hidden=""></p>
+  <section class="adicional" id="ofertas" aria-labelledby="titulo-ofertas" hidden="">
+    <header><h2 id="titulo-ofertas">OFERTAS HASTA FIN DE AÑO</h2><p></p></header>
+    <div class="ofertas-lista"></div>
+  </section>
 
   <section class="adicional" id="decants" aria-labelledby="titulo-decants">
     <header><h2 id="titulo-decants">DECANTS – TU PERFUME FAVORITO EN TAMAÑO DE VIAJE</h2>
@@ -697,7 +938,7 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
 <div class="invitacion" role="status"><p></p><button type="button" data-cerrar-invitacion="" aria-label="Cerrar este mensaje">×</button></div>
 
 <dialog class="tienda" id="asistente" aria-labelledby="titulo-asistente"><div class="caja">
-  <header><div><h2 id="titulo-asistente" tabindex="-1">Demian</h2><p>Tu asesor de perfumes</p></div><button class="calificar" type="button" data-calificar="" aria-label="Calificar la atención de Demian">⭐<span>Calificar</span></button><button class="cerrar-caja" type="button" data-cerrar="" aria-label="Cerrar el chat"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 14 14M16 2 2 16"></path></svg></button></header>
+  <header><div><h2 id="titulo-asistente" tabindex="-1">Demian</h2><p>Tu asesor de perfumes</p></div><button class="calificar" type="button" data-calificar="" aria-label="Calificar la atención de Demian">⭐</button><button class="cerrar-caja" type="button" data-cerrar="" aria-label="Cerrar el chat"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 14 14M16 2 2 16"></path></svg></button></header>
   <ul class="charla rollo ph-no-capture" aria-live="polite"></ul>
   <footer><form class="enviar-pregunta"><input id="pregunta" type="text" autocomplete="off" maxlength="300" placeholder="Escribí tu consulta…" aria-label="Tu consulta" enterkeyhint="send"><button type="submit" aria-label="Enviar">➤</button></form></footer>
 </div></dialog>
@@ -706,13 +947,13 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
 <dialog class="tienda" id="elegir" aria-labelledby="titulo-elegir"><div class="caja">
   <header></header>
   <div class="rollo">
+    <div class="ficha"></div>
     <div class="presentaciones"></div>
     <div class="renglon"><span>Precio unitario</span><b data-unitario=""></b></div>
-    <div class="renglon"><span>Cantidad</span><div class="paso"><button type="button" data-menos="" aria-label="Uno menos">−</button><output aria-live="polite"></output><button type="button" data-mas="" aria-label="Uno más">+</button></div></div>
     <p class="ya" role="status" hidden=""></p>
     <div class="encargue-info" role="status" hidden=""></div>
   </div>
-  <footer><div class="renglon grande"><span>Subtotal</span><b data-subtotal="" aria-live="polite"></b></div><a class="dorado encargue-wsp" target="_blank" rel="noopener" hidden=""></a><button class="dorado" type="button" data-confirmar=""></button></footer>
+  <footer><div class="renglon grande"><div class="paso"><button type="button" data-menos="" aria-label="Uno menos">−</button><output aria-live="polite" aria-label="Cantidad"></output><button type="button" data-mas="" aria-label="Uno más">+</button></div><b data-subtotal="" aria-live="polite"></b></div><a class="dorado encargue-wsp" target="_blank" rel="noopener" hidden=""></a><div class="dos-botones"><button class="dorado" type="button" data-confirmar=""></button><a class="dorado comprar-ya ph-no-capture" target="_blank" rel="noopener" hidden=""></a></div></footer>
 </div></dialog>
 
 <dialog class="tienda" id="perfumes" aria-labelledby="titulo-perfumes"><div class="caja">
@@ -730,6 +971,12 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
   <button class="luego" type="button" data-cerrar="">Ahora no</button>
 </div></dialog>
 
+<dialog class="tienda" id="combo" aria-labelledby="titulo-combo"><div class="caja">
+  <header><div><h2 id="titulo-combo" tabindex="-1" autofocus=""></h2><p>Cambiá el tamaño o pasá alguno a difusor 🚗</p></div><button class="cerrar-caja" type="button" data-cerrar="" aria-label="Cerrar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 14 14M16 2 2 16"></path></svg></button></header>
+  <div class="rollo"><ul class="combo-items"></ul></div>
+  <footer><div class="renglon grande"><span class="combo-aviso" role="status"></span><span data-combo-total="" aria-live="polite"></span></div><div class="dos-botones"><button class="dorado" type="button" data-combo-sumar=""></button><a class="dorado comprar-ya comprar-combo ph-no-capture" target="_blank" rel="noopener" hidden=""></a></div></footer>
+</div></dialog>
+
 <dialog class="tienda" id="armar5" aria-labelledby="titulo-armar5"><div class="caja">
   <header><div><h2 id="titulo-armar5" tabindex="-1" autofocus="">Elegí tus 5 decants árabes</h2><p>De 5 ml. El más económico va gratis.</p></div><button class="cerrar-caja" type="button" data-cerrar="" aria-label="Cerrar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 14 14M16 2 2 16"></path></svg></button></header>
   <div class="lugares" aria-label="Decants elegidos"></div>
@@ -741,10 +988,11 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
 <dialog class="tienda" id="carrito" aria-labelledby="titulo-carrito"><div class="caja">
   <header><div><h2 id="titulo-carrito" tabindex="-1" autofocus="">🛒 Mi carrito</h2></div><button class="cerrar-caja" type="button" data-cerrar="" aria-label="Cerrar carrito"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 14 14M16 2 2 16"></path></svg></button></header>
   <div class="rollo"><ul class="lineas"></ul><p class="carro-vacio">Todavía no agregaste productos.</p>
-    <fieldset class="datos-cliente" hidden=""><legend>Tus datos para el pedido (obligatorios)</legend>
-      <label>Nombre<input id="cliente-nombre" type="text" autocomplete="name" maxlength="80" placeholder="Tu nombre"></label>
+    <div class="enlaces"><button type="button" data-cerrar="">Seguir comprando</button><button class="quitar" type="button" data-vaciar="">Vaciar carrito</button></div>
+    <fieldset class="datos-cliente" hidden=""><legend>Tus datos</legend>
+      <label>Nombre<input id="cliente-nombre" type="text" autocomplete="name" maxlength="80" placeholder="Tu nombre" enterkeyhint="done"></label>
       <p class="grupo-titulo">Retiro o envío</p><div class="eleccion entrega" data-cliente="entrega"></div>
-      <label class="zona" hidden=""><span data-zona-titulo=""></span><input id="cliente-zona" type="text" autocomplete="address-level2" maxlength="60" placeholder="Ej.: Caballito, Morón, La Plata"></label>
+      <label class="zona" hidden=""><span data-zona-titulo=""></span><input id="cliente-zona" type="text" autocomplete="address-level2" maxlength="60" placeholder="Ej.: Caballito, Morón, La Plata" enterkeyhint="done"></label>
       <p class="grupo-titulo">Medio de pago</p><div class="eleccion" data-cliente="pago"></div>
     </fieldset></div>
   <footer>
@@ -752,10 +1000,8 @@ main { max-width: 90rem; margin: 0 auto; padding: clamp(2.25rem, 5vw, 4.5rem) va
     <div class="renglon grande"><span>TOTAL</span><b data-total="" aria-live="polite"></b></div>
     <p class="consulta-extra" hidden="">Falta sumar los productos a consultar.</p>
     <p class="falta" role="status" hidden=""></p>
-    <a class="finalizar ph-no-capture" target="_blank" rel="noopener" role="link">🟢 FINALIZAR PEDIDO POR WHATSAPP</a>
-    <p class="plan-b">¿No se abre WhatsApp? Copiá el pedido y pegalo en el chat<span data-numero=""></span>.</p>
-    <button class="copiar-pedido" type="button" data-copiar="">📋 COPIAR PEDIDO</button>
-    <div class="enlaces"><button type="button" data-cerrar="">Seguir comprando</button><button class="quitar" type="button" data-vaciar="">Vaciar carrito</button></div>
+    <a class="finalizar ph-no-capture" target="_blank" rel="noopener" role="link">FINALIZAR POR WHATSAPP</a>
+    <div class="alterna" hidden=""><span>¿No se abre WhatsApp?</span><button class="copiar-pedido" type="button" data-copiar="">Copiar pedido</button></div>
   </footer>
 </div></dialog>
 
@@ -2616,9 +2862,10 @@ const llano = t => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, 
 const precioTexto = n => n == null ? "Consultar precio" : "$" + Number(n).toLocaleString("es-AR");
 const claveDe = p => llano(p.nombre + "|" + p.marca).replace(/[^a-z0-9|]+/g, " ").trim();
 let relojNota;
-function avisar(texto) {
+function avisar(texto, carrito = false) {
   const n = $(".nota");
   n.textContent = texto;
+  if (carrito) n.insertAdjacentHTML("beforeend", ` <button type="button" data-abrir-carrito>Ver carrito</button>`);
   n.classList.add("visible");
   clearTimeout(relojNota);
   relojNota = setTimeout(() => n.classList.remove("visible"), 4000);
@@ -2694,52 +2941,24 @@ const inicialDe = opciones => Math.max(0, opciones.findIndex(o => o.precio != nu
 // Frasco por encargue: se muestra el precio de lista, aclarando que no hay stock inmediato
 const precioCorto = o => o.estado === "encargue" ? (o.lista != null ? precioTexto(o.lista) : "Por encargue") : precioTexto(o.precio);
 const etiquetaPrecio = o => o.estado === "encargue" ? `${o.nombre.replace(/ por encargue$/, "")} · por encargue` : o.nombre;
-const NOTA_ENCARGUE = "Por encargue sale un poco menos. Consultalo por WhatsApp.";
-const notaFrasco = p => hayAbierto(p) ? `¿Lo querés ya? Consultá por el frasco abierto, suele salir menos.` : NOTA_ENCARGUE;
-function formatosHTML(p, n, opciones) {
-  const grupos = Object.keys(FORMATOS).filter(id => opciones.some(o => o.grupo === id));
-  if (!grupos.length) return "";
-  const minimo = id => precioTexto(Math.min(...opciones.filter(o => o.grupo === id).map(o => o.precio)));
-  // Ninguna marcada de entrada: el precio grande muestra el frasco, y "Agregar" abre en lo que hay en stock
-  const boton = (o, i) => `<label><input type="radio" name="f${n}" value="${i}"><span>${esc(o.corto || o.nombre.replace(/ por encargue$/, ""))} <b>${precioCorto(o)}</b>${o.estado === "encargue" ? "<small>por encargue</small>" : ""}</span></label>`;
-  return `<details class="formatos"><summary>${grupos.map(id => `<span>${FORMATOS[id].titulo} desde <b>${minimo(id)}</b></span>`).join("")}</summary>
-    <div class="opciones entera">${boton(opciones[0], 0)}</div>
-    ${grupos.map(id => `<fieldset><legend>${FORMATOS[id].titulo}</legend><div class="opciones">${opciones.map((o, i) => o.grupo === id ? boton(o, i) : "").join("")}</div></fieldset>`).join("")}
-  </details>`;
-}
+// Tarjeta corta: foto, nombre, desde cuanto y un boton. Lo demas (notas, para quien es) se lee al abrirla.
 function tarjetaHTML(p, n) {
-  const opciones = opcionesDe(p), ini = opciones[0];
+  const frasco = opcionesDe(p)[0], abre = `data-agregar="${n}"`, etiqueta = p.sinStock ? "Sin stock" : p.etiqueta;
+  const foto = `<span class="frasco"><span>${frascoHTML(p)}</span></span>${etiqueta ? `<span class="etiqueta${p.sinStock ? " sin-stock" : ""}">${esc(etiqueta)}</span>` : ""}`;
   return `<li data-n="${n}"><article class="tarjeta">
-    <div class="vitrina"><div class="frasco"><span>${frascoHTML(p)}</span></div>${p.sinStock ? `<span class="etiqueta sin-stock">Sin stock</span>` : p.llegaPronto ? `<span class="etiqueta llega">Llega pronto</span>` : p.etiqueta ? `<span class="etiqueta">${esc(p.etiqueta)}</span>` : ""}</div>
-    <div class="titulo"><h3>${esc(p.nombre)}</h3><p class="marca-ml">${esc(p.marca)}</p></div>
-    <p class="precio" aria-live="polite"><small>${esc(etiquetaPrecio(ini))}</small><span>${precioCorto(ini)}</span><em class="nota-encargue"${ini.estado === "encargue" ? "" : " hidden"}>${notaFrasco(p)}</em></p>
+    ${p.sinStock ? `<div class="vitrina">${foto}</div>` : `<button class="vitrina" type="button" ${abre} aria-label="Ver ${esc(p.nombre)}">${foto}</button>`}
+    <div class="titulo"><p class="marca-ml">${esc(p.marca)}</p><h3>${esc(p.nombre)}</h3></div>
+    <p class="precio"><small>${p.decants ? "Decants desde" : esc(etiquetaPrecio(frasco))}</small><span>${p.decants ? precioTexto(Math.min(...p.decants)) : precioCorto(frasco)}</span></p>
     <div class="cuerpo-tarjeta">
+      ${p.decants ? `<p class="precio-frasco">Frasco${p.sinStock ? "" : frasco.estado === "stock" ? " sellado" : " por encargue"}: <b>${precioCorto(frasco)}${p.ml ? ` · ${p.ml} ml` : ""}</b></p>` : ""}
       ${p.descripcion ? `<p class="descripcion">${esc(p.descripcion)}</p>` : ""}
-      <p class="rasgos">${[...(p.familias || []).map(f => FAMILIAS[f] && `${FAMILIAS[f].emoji} ${FAMILIAS[f].nombre}`), INTENSIDADES[p.intensidad]].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("")}</p>
-      <dl class="detalles">
-        ${p.notas ? `<div><dt>Notas</dt><dd>${esc(p.notas)}</dd></div>` : ""}
-        ${p.ideal ? `<div class="ideal"><dt>Ideal si te gustan...</dt><dd>${esc(p.ideal)}</dd></div>` : ""}
-      </dl>
-      ${formatosHTML(p, n, opciones)}
-      <div class="empuje"></div>
-      ${p.llegaPronto && !p.sinStock ? `<p class="aviso-llega"><b>⏳ Ingresa en estos días</b>Podés pedirlo ya: te lo reservamos y lo preparamos apenas llegue.</p>` : ""}
-      ${p.sinStock ? `<p class="aviso-sin-stock">Por ahora está sin stock. Consultá por WhatsApp cuándo vuelve.</p>`
-        : `<button class="consultar agregar" type="button" data-agregar="${n}" aria-label="Agregar al carrito: ${esc(p.nombre)}">🛒 AGREGAR AL CARRITO</button>`}
-      <a class="consultar secundaria" href="${esc(p.sinStock ? enlaceSinStock(p) : enlaceFrasco(p))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: ${esc(p.nombre)}">${WSP}Consultar por WhatsApp</a>
+      ${p.sinStock ? `<a class="consultar secundaria" href="${esc(enlaceSinStock(p))}" target="_blank" rel="noopener" aria-label="Preguntar cuándo vuelve ${esc(p.nombre)}">¿Cuándo vuelve?</a>`
+        : `<button class="consultar agregar" type="button" ${abre} aria-label="Comprar ${esc(p.nombre)}">COMPRAR</button>
+      <button class="ver-mas" type="button" ${abre} data-detalle aria-label="Ver notas de ${esc(p.nombre)}">Ver notas</button>`}
     </div>
     <span class="brillo"></span>
   </article></li>`;
 }
-// Elegir un formato cambia el precio grande y el mensaje de WhatsApp
-document.addEventListener("change", e => {
-  const li = e.target.type === "radio" && e.target.closest(".grilla > li");
-  if (!li) return;
-  const p = PRODUCTOS[li.dataset.n], o = opcionesDe(p)[e.target.value];
-  $(".precio small", li).textContent = etiquetaPrecio(o);
-  $(".precio span", li).textContent = precioCorto(o);
-  $(".precio .nota-encargue", li).hidden = o.estado !== "encargue";
-  if (!p.sinStock) $("a.consultar", li).href = o.clave === "frasco" ? enlaceFrasco(p) : enlaceWhatsApp(p, o);
-});
 // Si una foto no carga, queda el frasco dibujado
 document.addEventListener("error", e => {
   const li = e.target.tagName === "IMG" && e.target.closest("[data-n]");
@@ -2760,7 +2979,7 @@ function dibujarCatalogo() {
   const vistos = new Set(), unico = new Set();
   PRODUCTOS.forEach((p, n) => { const c = claveDe(p); if (vistos.has(c)) console.warn("Perfume repetido, no se muestra:", p.nombre); else { vistos.add(c); unico.add(n); } });
   $(".catalogo").innerHTML = SECCIONES.map(s => {
-    const suyos = PRODUCTOS.map((p, n) => [p, n]).filter(([p, n]) => p.seccion === s.id && unico.has(n));
+    const suyos = PRODUCTOS.map((p, n) => [p, n]).filter(([p, n]) => p.seccion === s.id && unico.has(n)).sort(([a], [b]) => !!a.sinStock - !!b.sinStock); // lo agotado, al final
     return `<section class="seccion" data-seccion="${s.id}"><header><h2>${esc(s.titulo)}</h2><p>${esc(s.texto)}</p></header><ul class="grilla">${suyos.map(([p, n]) => tarjetaHTML(p, n)).join("")}</ul></section>`;
   }).join("");
   indice = [...document.querySelectorAll(".grilla > li")].map(li => {
@@ -2784,12 +3003,45 @@ const conAroma = () => ["hombre", "dama", "unisex"].includes(filtro.genero);
 
 function pasa(x, salvo) {
   if (filtro.genero !== "todos" && x.p.genero !== filtro.genero) return false;
-  if (!filtro.palabras.every(t => x.texto.includes(t))) return false;
+  if (!coincide(x)) return false;
   return GRUPOS.every(g => g.id === salvo || !filtro[g.id].size || g.cumple(x.p, filtro[g.id]));
 }
 
+// Si lo escrito no coincide con nada: primero busca un original parecido (DUPES) y despues un error de tipeo ("kamrah", "jawas")
+function errores(a, b) {
+  let fila = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) {
+    const nueva = [i];
+    for (let j = 1; j <= b.length; j++) nueva[j] = Math.min(fila[j] + 1, nueva[j - 1] + 1, fila[j - 1] + (a[i - 1] !== b[j - 1]));
+    fila = nueva;
+  }
+  return fila[b.length];
+}
+function ayudarBusqueda() {
+  filtro.parecidos = null;
+  const ps = filtro.palabras, escrito = `“${filtro.texto.trim()}”`;
+  if (!ps.length || indice.some(coincide)) return "";
+  if (ps.join("").length >= 4) {
+    const d = DUPES.filter(d => ps.every(t => llano(`${d.o} ${d.m}`).includes(t)));
+    const son = new Set(d.flatMap(d => [d.tengo, d.otro]).filter(n => PRODUCTOS.some(p => p.nombre === n)));
+    if (son.size) { filtro.parecidos = son; return `No tengo ${escrito}, pero ${son.size === 1 ? "este se le parece" : "estos se le parecen"}`; }
+  }
+  const vocabulario = [...new Set(indice.flatMap(x => llano(`${x.p.nombre} ${x.p.marca}`).split(/[^a-z0-9]+/)))].filter(v => v.length > 3);
+  const arregladas = ps.map(t => {
+    if (t.length < 4 || indice.some(x => x.texto.includes(t))) return t;
+    const [v, n] = vocabulario.map(v => [v, Math.min(errores(t, v), errores(t, v.slice(0, t.length + 1)))]).sort((a, b) => a[1] - b[1])[0];
+    return n <= (t.length > 5 ? 2 : 1) ? v : t;
+  });
+  if (!indice.some(x => arregladas.every(t => x.texto.includes(t)))) return "";
+  filtro.palabras = arregladas;
+  return `Te muestro “${arregladas.join(" ")}”`;
+}
+const coincide = x => filtro.parecidos ? filtro.parecidos.has(x.p.nombre) : filtro.palabras.every(t => x.texto.includes(t));
+
 function filtrar() {
   filtro.palabras = llano(filtro.texto).split(/\s+/).filter(Boolean);
+  filtro.palabras = filtro.palabras.filter(t => !/^(perfumes?|decants?|de|del|el|la|los|para|un|una)$/.test(t)); // "perfume khamrah" busca khamrah
+  const ayuda = ayudarBusqueda();
   const quedan = new Set(indice.filter(x => pasa(x)));
   indice.forEach(x => { x.li.hidden = !quedan.has(x); });
   document.querySelectorAll(".seccion").forEach(s => { s.hidden = !s.querySelector("li:not([hidden])"); });
@@ -2797,7 +3049,7 @@ function filtrar() {
   // Tipo de perfume: cuantos hay de cada uno con lo que esta escrito en el buscador
   document.querySelectorAll("[data-genero]").forEach(b => b.setAttribute("aria-pressed", b.dataset.genero === filtro.genero));
   document.querySelectorAll(".tipo small").forEach(s => {
-    const n = indice.filter(x => x.p.genero === s.dataset.cuenta && filtro.palabras.every(t => x.texto.includes(t))).length;
+    const n = indice.filter(x => x.p.genero === s.dataset.cuenta && coincide(x)).length;
     s.textContent = `${n} ${n === 1 ? "producto" : "productos"}`;
   });
 
@@ -2819,11 +3071,11 @@ function filtrar() {
 
   const hay = filtro.texto || filtro.genero !== "todos" || GRUPOS.some(g => filtro[g.id].size);
   const titulo = filtro.genero === "todos" ? "" : ` en ${GENEROS[filtro.genero].nombre.toLowerCase()}`;
-  $(".cuenta").textContent = `${quedan.size} ${quedan.size === 1 ? "producto encontrado" : "productos encontrados"}${titulo}`;
-  $("[data-limpiar]").hidden = !GRUPOS.some(g => filtro[g.id].size) && !filtro.texto;
+  $(".cuenta").textContent = ayuda && quedan.size ? `${ayuda}:` : `${quedan.size} ${quedan.size === 1 ? "producto encontrado" : "productos encontrados"}${titulo}`;
+  $("[data-limpiar]").hidden = !GRUPOS.some(g => filtro[g.id].size) && !(filtro.texto && filtro.genero !== "todos");
   $("[data-todos]").hidden = !hay;
   // Si busca algo y en esta categoria (o con estos filtros) hay menos de lo que existe en todo el catalogo, se le ofrece verlo
-  const enTodo = filtro.palabras.length ? indice.filter(x => filtro.palabras.every(t => x.texto.includes(t))).length : 0;
+  const enTodo = filtro.palabras.length ? indice.filter(coincide).length : 0;
   const otroLado = enTodo > quedan.size;
   $("[data-todo-catalogo]").hidden = !otroLado;
   $("[data-todo-catalogo]").textContent = `Buscar en todo el catálogo (${enTodo})`;
@@ -2844,10 +3096,10 @@ function elegirGenero(g) {
   filtrar();
   irA(conAroma() ? $(".aroma") : $(".resumen"));
 }
-// Al escribir desde abajo, vuelve al comienzo de los resultados
+// Al escribir, lleva a los resultados: si no, en el celular quedan mas abajo y parece que no busco nada
 function irAResultados() {
   const y = $(".resumen").getBoundingClientRect().top + scrollY - $(".cabecera").offsetHeight - 12;
-  if (scrollY > y) scrollTo(0, y);
+  if (filtro.texto.trim() || scrollY > y) scrollTo(0, Math.max(0, y));
 }
 
 /* ---------- Decants y difusores ---------- */
@@ -3252,6 +3504,12 @@ function abrirEleccion(p, op = null, cant = 1, editar = null, env) {
   compra = { p, op, cant, editar, env, envElegido: !!env };
   $(".caja > header", elegir).innerHTML = `${mini(p)}<div><h2 id="titulo-elegir" tabindex="-1" autofocus>${esc(p.nombre)}</h2><p>${esc(p.marca)}</p></div>
     <button class="cerrar-caja" type="button" data-cerrar aria-label="Cerrar sin agregar">${CRUZ}</button>`;
+  $(".ficha", elegir).innerHTML = `<details><summary>Notas y para quién es</summary>
+      ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ""}
+      <p class="rasgos">${[...(p.familias || []).map(f => FAMILIAS[f] && `${FAMILIAS[f].emoji} ${FAMILIAS[f].nombre}`), INTENSIDADES[p.intensidad]].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("")}</p>
+      ${p.notas ? `<p><b>Notas:</b> ${esc(p.notas)}</p>` : ""}${p.ideal ? `<p><b>Ideal si te gustan:</b> ${esc(p.ideal)}</p>` : ""}
+      <a class="enlace" href="${esc(enlaceFrasco(p))}" target="_blank" rel="noopener">Consultar por WhatsApp</a> <button class="enlace" type="button" data-compartir>Compartir</button></details>`;
+  $(".ficha", elegir).hidden = !!editar;
   dibujarEleccion();
   abrirVentana(elegir);
   $(".rollo", elegir).scrollTop = 0;
@@ -3266,7 +3524,7 @@ function dibujarEleccion() {
   $(".presentaciones", elegir).innerHTML =
     (tipos.length > 1 ? `<fieldset class="grupo"><legend>Presentación</legend><div class="eleccion">${tipos.map(t => {
       const suyas = opciones.filter(o => o.tipo === t);
-      return radio("tipo", t, t === tipo, t === "frasco" ? `${TIPOS[t]}${p.ml ? ` ${p.ml} ml` : ""}` : TIPOS[t], t !== "frasco" && suyas.length > 1 ? "desde " + precioTexto(Math.min(...suyas.map(o => o.precio))) : precioCorto(suyas[0]) + (suyas[0].estado === "encargue" ? `</b><small>${hayAbierto(p) ? "de lista" : "por encargue"}</small><b>` : ""));
+      return radio("tipo", t, t === tipo, t === "frasco" ? `Frasco${p.ml ? ` ${p.ml} ml` : ""}` : TIPOS[t], t !== "frasco" && suyas.length > 1 ? "desde " + precioTexto(Math.min(...suyas.map(o => o.precio))) : precioCorto(suyas[0]) + (suyas[0].estado === "encargue" ? `</b><small>${hayAbierto(p) ? "de lista" : "por encargue"}</small><b>` : ""));
     }).join("")}</div></fieldset>` : `<p class="grupo">${esc(opciones[0].nombre)}</p>`) +
     (p.llegaPronto ? `<p class="grupo pronto">⏳ Llega en estos días. Si lo pedís ahora, te lo reservamos y lo preparamos apenas ingrese.</p>`
       : tipo === "frasco" && opciones[0].estado === "pronto" ? `<p class="grupo pronto">⏳ El frasco nuevo, en caja, llega en unos días. Si lo agregás, te lo reservamos.</p>` : "") +
@@ -3286,6 +3544,7 @@ function sumarEleccion() {
   // Los envases dependen del tamaño: si el elegido no existe en este, pasa al primero que si
   compra.env = envaseValido(o, compra.envElegido ? compra.env : undefined); // sin eleccion del cliente, el primero del tamaño
   const caja = $(".envase", elegir);
+  if (caja) caja.classList.toggle("unico", envasesDe(o).length === 1);
   if (caja) caja.innerHTML = envasesDe(o).map(e => `<label><input type="radio" name="env" value="${e.id}"${e.id === compra.env ? " checked" : ""}><span>${fotoSuelta(fotoEnvase(e, Number(o.clave.split(":")[1])), "", "mini-envase")}${esc(e.nombre)}<small>${esc(e.tapa)}</small></span></label>`).join("");
   const abierto = o.estado === "abierto", encargue = o.estado === "encargue" || abierto;
   $("[data-unitario]", elegir).textContent = abierto ? "a consultar" : encargue ? `${precioTexto(o.lista)} de lista` : precioTexto(o.precio);
@@ -3303,14 +3562,20 @@ function sumarEleccion() {
     wsp.textContent = `📲 CONSULTAR PRECIO POR WHATSAPP`;
   }
   $("output", elegir).textContent = cant;
+  $("[data-unitario]", elegir).parentElement.hidden = cant < 2 || encargue; // con uno solo, el precio ya esta abajo
   $("[data-menos]", elegir).disabled = cant <= 1;
   $("[data-mas]", elegir).disabled = cant >= topeDe(p, op);
   // Si ya esta en el carrito se avisa antes, para no duplicar sin querer
   const otra = carrito.find(l => l !== editar && l.id === claveDe(p) && l.op === op && l.env === compra.env), aviso = $(".ya", elegir);
   aviso.hidden = !otra;
   if (otra) aviso.textContent = `Ya tenés ${otra.cant} de esta presentación en el carrito. Si confirmás, van a ser ${Math.min(topeDe(p, op), otra.cant + cant)}.${topeDe(p, op) === 1 ? " Queda una sola unidad." : ""}`;
-  $("[data-confirmar]", elegir).textContent = editar ? "GUARDAR CAMBIO" : abierto ? "O sumarlo al pedido, a consultar" : encargue ? "O sumarlo al pedido como encargue" : otra ? "SUMAR AL CARRITO" : "🛒 AGREGAR AL CARRITO";
+  $("[data-confirmar]", elegir).textContent = editar ? "GUARDAR CAMBIO" : abierto ? "O sumarlo al pedido, a consultar" : encargue ? "O sumarlo al pedido como encargue" : otra ? "SUMAR AL CARRITO" : carrito.length ? "🛒 AGREGAR AL CARRITO" : "🛒 AL CARRITO";
+  // Un solo producto: se pide directo por WhatsApp, sin carrito ni formulario. Con algo en el carrito va todo junto
+  const ya = $(".comprar-ya", elegir);
+  ya.hidden = encargue || !!editar || carrito.length > 0 || o.precio == null;
+  if (!ya.hidden) { ya.href = enlacePedido([lineaSuelta()]); ya.innerHTML = `${WSP}COMPRAR YA`; }
 }
+const lineaSuelta = () => { const { p, op, cant, env } = compra, o = opcionesDe(p).find(x => x.clave === op); return { l: { id: claveDe(p), op, cant, env }, p, o, subtotal: o.precio * cant }; };
 elegir.addEventListener("change", e => {
   if (e.target.name === "tipo") {
     compra.op = e.target.value === "frasco" ? frascoInicial(compra.p) : opcionesDe(compra.p).find(o => o.tipo === e.target.value).clave;
@@ -3322,6 +3587,7 @@ elegir.addEventListener("change", e => {
 elegir.addEventListener("click", e => {
   const pasar = e.target.closest("[data-pasar]");
   if (pasar) { compra.op = opcionesDe(compra.p).find(o => o.tipo === pasar.dataset.pasar).clave; dibujarEleccion(); return $("input[name=tipo]:checked", elegir)?.focus({ preventScroll: true }); }
+  if (e.target.closest(".comprar-ya")) return setTimeout(() => { cerrarVentana(elegir); avisar("Se abre WhatsApp con tu pedido: tocá Enviar"); }, 300);
   if (e.target.closest(".encargue-wsp")) return setTimeout(() => cerrarVentana(elegir), 300);
   if (e.target.closest("[data-menos]")) compra.cant = Math.max(1, compra.cant - 1);
   else if (e.target.closest("[data-mas]")) compra.cant = Math.min(topeDe(compra.p, compra.op), compra.cant + 1);
@@ -3341,7 +3607,7 @@ function confirmarEleccion() {
   guardarCarrito();
   if (!editar) volar($(".mini", elegir));
   cerrarVentana(elegir);
-  if (!editar) avisar(`✓ Agregaste ${cant} x ${p.nombre}, ${presentacion(p, o, env).toLowerCase()}`);
+  if (!editar) avisar(`✓ ${p.nombre} agregado`, true);
 }
 // La foto viaja hasta el boton del carrito
 function volar(foto) {
@@ -3361,23 +3627,25 @@ function volar(foto) {
 }
 
 /* ---------- Ventana del carrito y boton flotante ---------- */
+let pidioFinalizar = false;
 function guardarCarrito() {
   try { localStorage.setItem(GUARDADO, JSON.stringify(carrito)); } catch { /* navegacion privada: vive hasta cerrar */ }
   pintarCarrito();
 }
 function pintarCarrito() {
   const lista = lineas(), unidades = lista.reduce((n, x) => n + x.l.cant, 0), total = totalDe(lista), sinPrecio = lista.some(x => x.o.precio == null);
-  $("span", flotante).textContent = `🛒 ${unidades} ${unidades === 1 ? "producto" : "productos"}`;
+  $("span", flotante).textContent = `🛒 Pedido (${unidades})`;
   $("b", flotante).textContent = precioTexto(total);
+  flotante.classList.toggle("vacia", !unidades); // vacio ocupa poco y no tapa los perfumes
   flotante.setAttribute("aria-label", `Abrir el carrito: ${unidades} ${unidades === 1 ? "producto" : "productos"}, ${precioTexto(total)}`);
   $(".lineas", ventanaCarrito).innerHTML = lista.map(({ l, p, o, subtotal }, n) => `<li>
     <div class="arriba-linea">${mini(p)}<div>
-      <h3>${n + 1}. ${esc(p.nombre)}</h3><p class="marca-linea">${esc(p.marca)}</p><p>${esc(presentacion(p, o, l.env))}</p></div></div>
+      <h3>${esc(p.nombre)}</h3><p class="marca-linea">${esc(p.marca)}</p><p>${esc(presentacion(p, o, l.env))}</p></div></div>
     <div class="renglon"><div class="paso">
         <button type="button" data-linea="${carrito.indexOf(l)}" data-suma="-1" aria-label="Uno menos de ${esc(p.nombre)}"${l.cant <= 1 ? " disabled" : ""}>−</button><output>${l.cant}</output>
         <button type="button" data-linea="${carrito.indexOf(l)}" data-suma="1" aria-label="Uno más de ${esc(p.nombre)}"${l.cant >= topeDe(p, l.op) ? " disabled" : ""}>+</button></div>
       <div><small>${o.estado === "abierto" ? "Entrega inmediata, si está disponible" : o.estado === "encargue" ? `Lista ${precioTexto(o.lista)}` : o.precio == null ? "" : `${precioTexto(o.precio)} c/u`}${p.llegaPronto || o.estado === "pronto" ? " · reserva, llega en unos días" : ""}</small><b>${o.precio == null ? "A consultar" : precioTexto(subtotal)}</b></div></div>
-    <div class="enlaces">${opcionesDe(p).length > 1 ? `<button type="button" data-cambiar="${carrito.indexOf(l)}" aria-label="Cambiar presentación de ${esc(p.nombre)}">Cambiar presentación</button>` : "<span></span>"}
+    <div class="enlaces">${opcionesDe(p).length > 1 ? `<button type="button" data-cambiar="${carrito.indexOf(l)}" aria-label="Cambiar presentación de ${esc(p.nombre)}">Cambiar tamaño</button>` : "<span></span>"}
       <button class="quitar" type="button" data-quitar="${carrito.indexOf(l)}" aria-label="Eliminar ${esc(p.nombre)}, ${esc(presentacion(p, o, l.env))}">Eliminar</button></div></li>`).join("");
   $(".carro-vacio", ventanaCarrito).hidden = lista.length > 0;
   $(".datos-cliente", ventanaCarrito).hidden = !lista.length;
@@ -3390,19 +3658,17 @@ function pintarCarrito() {
     (deCinco >= 2 ? `<p>Con ${OFERTAS.cinco.lleva - deCinco} decant${OFERTAS.cinco.lleva - deCinco === 1 ? "" : "s"} más de 5 ml de perfume árabe, el más económico te sale gratis. <button class="enlace" type="button" data-solo-arabes data-perfume-para="${OFERTAS.cinco.op}">Sumar otro</button></p>` : "");
   $(".promo-carro", ventanaCarrito).hidden = !$(".promo-carro", ventanaCarrito).innerHTML;
   $(".consulta-extra", ventanaCarrito).hidden = !sinPrecio;
-  $("[data-numero]", ventanaCarrito).textContent = WHATSAPP_NUMBER ? ` con el +${WHATSAPP_NUMBER.replace(/\D/g, "")}` : "";
   // Sin todos los datos del cliente no se puede finalizar ni copiar el pedido
   const falta = faltantes(), listo = lista.length && !falta.length;
   const fin = $(".finalizar", ventanaCarrito);
   fin.setAttribute("aria-disabled", !listo);
-  fin.textContent = lista.length && falta.length ? "✍️ COMPLETÁ TUS DATOS PARA FINALIZAR" : "🟢 FINALIZAR PEDIDO POR WHATSAPP";
+  fin.textContent = lista.length && falta.length ? "COMPLETAR MIS DATOS" : "FINALIZAR POR WHATSAPP";
   fin.classList.toggle("incompleto", !!(lista.length && falta.length));
   if (listo) fin.href = enlacePedido(lista); else fin.removeAttribute("href");
   $("[data-copiar]", ventanaCarrito).disabled = !listo;
-  $("[data-copiar]", ventanaCarrito).hidden = !listo; // mientras faltan datos no suma: se muestra cuando se puede usar
-  $(".falta", ventanaCarrito).hidden = !(lista.length && falta.length);
-  $(".falta", ventanaCarrito).textContent = `Falta completar: ${falta.map(f => f.texto).join(", ")}.`;
-  $(".plan-b", ventanaCarrito).hidden = !listo;
+  $(".alterna", ventanaCarrito).hidden = !listo; // mientras faltan datos no suma: se muestra cuando se puede usar
+  $(".falta", ventanaCarrito).hidden = !(pidioFinalizar && lista.length && falta.length); // recien cuando intenta finalizar
+  $(".falta", ventanaCarrito).textContent = `Falta: ${falta.map(f => f.texto).join(", ")}.`;
 }
 
 /* ---------- Datos del cliente ----------
@@ -3440,6 +3706,7 @@ $(".datos-cliente").addEventListener("change", e => {
   }
 });
 pintarCliente();
+$(".datos-cliente").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.type === "text") e.target.blur(); }); // cierra el teclado
 
 // Datos obligatorios que faltan, en el orden del formulario
 function faltantes() {
@@ -3452,6 +3719,8 @@ function faltantes() {
 }
 // Lleva al cliente al primer dato que falta y marca todos los que faltan
 function marcarFaltantes() {
+  pidioFinalizar = true;
+  pintarCarrito();
   const falta = faltantes();
   document.querySelectorAll(".datos-cliente .marcado").forEach(x => x.classList.remove("marcado"));
   falta.forEach(f => $(f.campo).classList.add("marcado"));
@@ -3476,7 +3745,7 @@ function mensajePedido(lista, corto) {
   return ["¡Hola! Quiero realizar el siguiente pedido:", "", "🧴 MI PEDIDO", "", items.join(corto ? "\n" : "\n\n"), "", "━━━━━━━━━━━━━━",
     ...(descuentoDe(lista) ? [`🎁 Promo 5 decants árabes, pago 4: -${precioTexto(descuentoDe(lista))}`] : []), ...(regalosDe(lista) ? [`🎁 De regalo: ${regaloTexto(regalosDe(lista))}`] : []),
     `💰 TOTAL DEL PEDIDO: ${!totalDe(lista) && lista.some(x => x.o.precio == null) ? "a consultar" : precioTexto(totalDe(lista)) + (lista.some(x => x.o.precio == null) ? " + productos a consultar" : "")}`, "",
-    `• Nombre: ${cliente.nombre}`, `• Retiro o envío: ${textoEntrega()}`, `• Medio de pago: ${cliente.pago}`, "",
+    ...(d => d.length ? [...d, ""] : [])([cliente.nombre && `• Nombre: ${cliente.nombre}`, cliente.entrega && `• Retiro o envío: ${textoEntrega()}`, cliente.pago && `• Medio de pago: ${cliente.pago}`].filter(Boolean)), // la compra directa lleva solo los que ya se conocen
     ...(opinion.estrellas || opinion.comentario || opinion.busqueda ? [opinion.estrellas ? `⭐ Atención de Demian: ${opinion.estrellas}/5` : "", opinion.comentario ? `💬 Comentario: ${opinion.comentario}` : "", opinion.busqueda ? `🔎 Buscaba y no encontré: ${opinion.busqueda}` : "", ""].filter((x, i, a) => x || i === a.length - 1) : []),
     "¡Quedo atento/a para confirmar disponibilidad y coordinar la compra!"].join("\n");
 }
@@ -3504,10 +3773,10 @@ async function copiarPedido(b) {
     try { bien = document.execCommand("copy"); } catch { /* sin portapapeles */ }
     t.remove();
   }
-  b.textContent = bien ? "✓ PEDIDO COPIADO: PEGALO EN EL CHAT" : "No se pudo copiar: mantené apretado el texto";
+  b.textContent = bien ? `✓ Copiado: pegalo en el chat${WHATSAPP_NUMBER ? ` con el +${WHATSAPP_NUMBER.replace(/\D/g, "")}` : ""}` : "No se pudo copiar: mantené apretado el texto";
   if (!bien) mostrarTexto(texto);
   clearTimeout(b.reloj);
-  b.reloj = setTimeout(() => { b.textContent = "📋 COPIAR PEDIDO"; }, 4000);
+  b.reloj = setTimeout(() => { b.textContent = "Copiar pedido"; }, 8000);
 }
 // Ultimo recurso: el pedido a la vista para seleccionarlo a mano
 function mostrarTexto(texto) {
@@ -3548,10 +3817,10 @@ ventanaCarrito.addEventListener("click", e => {
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-agregar]");
   if (!b) return;
-  // Si en la tarjeta ya habia elegido un formato, la ventana abre con ese
-  // Si en la tarjeta eligio una presentacion, abre con esa; si no, con la primera que hay en stock
-  const p = PRODUCTOS[b.dataset.agregar], marcado = $("input[type=radio]:checked", b.closest("li"));
-  abrirEleccion(p, marcado ? opcionesDe(p)[marcado.value].clave : null);
+  // Abre en el decant mas chico, que es el precio que muestra la tarjeta. "Ver notas" trae la ficha desplegada
+  const p = PRODUCTOS[b.dataset.agregar];
+  abrirEleccion(p, p.decants ? "decants:0" : null);
+  $(".ficha details", elegir).open = "detalle" in b.dataset;
 });
 /* ---------- Elegir perfume desde Decants o Difusores ---------- */
 const ventanaPerfumes = $("#perfumes");
@@ -3582,7 +3851,7 @@ ventanaPerfumes.addEventListener("click", e => {
   abrirEleccion(PRODUCTOS[b.dataset.para], pedidoExtra);
 });
 document.addEventListener("click", e => { const b = e.target.closest("[data-perfume-para]"); if (!b) return; const v = b.closest("dialog"); if (v) cerrarVentana(v); setTimeout(() => abrirPerfumes(b.dataset.perfumePara, "soloArabes" in b.dataset), v ? 260 : 0); });
-document.addEventListener("click", e => { if (e.target.closest("[data-abrir-carrito]")) flotante.click(); });
+document.addEventListener("click", e => { if (e.target.closest("[data-abrir-carrito]")) { $(".nota").classList.remove("visible"); flotante.click(); } });
 
 flotante.addEventListener("click", () => { pintarCarrito(); abrirVentana(ventanaCarrito); $(".rollo", ventanaCarrito).scrollTop = 0; });
 // Si el catalogo esta abierto en dos pestañas, comparten el carrito
@@ -3617,6 +3886,108 @@ function dibujarOfertas() {
       <button class="consultar secundaria" type="button" data-oferta-encargue>${p ? "Prefiero otro frasco" : "Elegir un frasco"}</button></article>` : "");
 }
 const irAOfertas = () => irA($("#ofertas"));
+
+/* ---------- Combos ya armados ----------
+   perfumes: nombres tal cual estan en el catalogo. op: con que tamaño arrancan (decants:0 = 3 ml, decants:1 = 5 ml).
+   otro: entra si alguno se queda sin stock. El precio se calcula solo y la promo 5x4 se aplica si corresponde. */
+const COMBOS = [
+  { id: "famosos", icono: "⭐", nombre: "Los más famosos", texto: "Los clásicos árabes más conocidos", perfumes: ["9PM", "Khamrah Qahwa", "Asad", "Club de Nuit Intense Man", "Hawas for Him"], op: "decants:1", otro: "9PM Rebel" },
+  { id: "estilo", icono: "💎", nombre: "Estilo diseñador", texto: "Se parecen a Sauvage, Invictus, Aventus, Ultra Male y Bleu de Chanel", perfumes: ["Salvo Eau de Parfum", "Hawas for Him", "Club de Nuit Intense Man", "9PM", "Club de Nuit Iconic"], op: "decants:1", otro: "Fakhar Black" },
+  { id: "dia-noche", icono: "🌗", nombre: "Día y noche", texto: "Uno fresco para la mañana y uno dulce para salir", perfumes: ["9AM Dive", "9PM"], op: "decants:1", otro: "Asad Bourbon" },
+  { id: "verano", icono: "☀️", nombre: "Verano", texto: "Frescos y frutales para el calor", perfumes: ["Hawas Ice", "9AM Dive", "Hawas Malibu", "Fakhar Black", "Azul"], op: "decants:1", otro: "Jean Lowe Immortel" },
+  { id: "ella", icono: "🌸", nombre: "Para ella", texto: "Dulces, frutales y florales", perfumes: ["Yara Elixir", "Club de Nuit Maleka", "Mayar Cherry Intense", "Rome Extradose Pour Femme", "Self"], op: "decants:1", otro: "Sublime Bade'e" },
+  { id: "todo-el-ano", icono: "📅", nombre: "Todo el año", texto: "Tres que van con todo, sin pensar", perfumes: ["Salvo Eau de Parfum", "Hayaati", "Fakhar Black"], op: "decants:1", otro: "Honor & Glory" },
+  { id: "invierno", icono: "❄️", nombre: "Invierno", texto: "Dulces y especiados para el frío y la noche", perfumes: ["Khamrah Qahwa", "Asad Bourbon", "9PM Elixir", "Angham", "Liquid Brun Unlimited Limited Edition"], op: "decants:1", otro: "Lion" },
+  { id: "pareja", icono: "💛", nombre: "Para los dos", texto: "Uno para ella y uno para él", perfumes: ["Yara Elixir", "Asad Bourbon"], op: "decants:1", otro: "9PM" },
+  { id: "probar", icono: "👋", nombre: "Para probar", texto: "Tres en 3 ml, para arrancar gastando poco", perfumes: ["Kismet Magic", "Salvo Eau de Parfum", "Hawas Ice"], op: "decants:0", otro: "Fakhar Black" }
+];
+const ventanaCombo = $("#combo"), TAMAÑOS_COMBO = [["decants:0", "3 ml"], ["decants:1", "5 ml"], ["decants:2", "10 ml"], ["difusores:0", "🚗 Difusor 8 ml"], ["difusores:2", "🚗 Difusor 12 ml"]];
+let combo = null; // { c, items: [{ p, op, va }] } mientras la ventana esta abierta
+function perfumesDe(c) {
+  const sirve = p => p && !p.sinStock && opcionesDe(p).some(o => o.clave === c.op), lista = c.perfumes.map(productoPorNombre), otro = productoPorNombre(c.otro);
+  let usado = false;
+  return lista.map(p => sirve(p) ? p : !usado && sirve(otro) && !lista.includes(otro) ? (usado = true, otro) : null).filter(Boolean);
+}
+const lineaCombo = (p, op) => { const o = opcionesDe(p).find(x => x.clave === op); return { l: { id: claveDe(p), op, cant: 1, env: envaseValido(o) }, p, o, subtotal: o.precio }; };
+function precioCombo(lista) {
+  const rebaja = descuentoDe(lista), total = totalDe(lista);
+  return (rebaja ? `<s>${precioTexto(total + rebaja)}</s> ` : "") + `<b>${precioTexto(total)}</b>`;
+}
+function dibujarCombos() {
+  const listos = COMBOS.map(c => [c, perfumesDe(c)]).filter(([, ps]) => ps.length > 1);
+  $("#combos").hidden = !listos.length;
+  $(".combos-lista").innerHTML = listos.map(([c, ps]) => {
+    const lista = ps.map(p => lineaCombo(p, c.op));
+    return `<li><button type="button" data-combo="${c.id}">
+      <span class="combo-fotos">${ps.map(p => fotoSuelta(p.imagen, "")).join("")}</span>${descuentoDe(lista) ? `<em>1 GRATIS</em>` : ""}
+      <span class="combo-datos"><strong>${c.icono} ${esc(c.nombre)}</strong><small>${esc(c.texto)}</small>
+      <span class="combo-precio">${ps.length} decants de ${c.op === "decants:0" ? 3 : 5} ml<span>${precioCombo(lista)}</span></span><span class="combo-ver">VER COMBO</span></span></button></li>`;
+  }).join("");
+}
+function abrirCombo(id) {
+  const c = COMBOS.find(x => x.id === id);
+  combo = { c, items: perfumesDe(c).map(p => ({ p, op: c.op, va: true })) };
+  $("#titulo-combo").textContent = `${c.icono} ${c.nombre}`;
+  pintarCombo();
+  abrirVentana(ventanaCombo);
+  $(".rollo", ventanaCombo).scrollTop = 0;
+}
+const lineasCombo = () => combo.items.filter(x => x.va).map(x => lineaCombo(x.p, x.op));
+function pintarCombo() {
+  const lista = lineasCombo(), rebaja = descuentoDe(lista);
+  $(".combo-items").innerHTML = combo.items.map((x, i) => `<li${x.va ? "" : ' class="fuera"'}>${mini(x.p)}<div><div class="combo-nombre"><span><b>${esc(x.p.nombre)}</b><small>${esc(x.p.descripcion || x.p.marca)}</small></span><button type="button" data-combo-va="${i}" aria-label="${x.va ? "Sacar" : "Volver a sumar"} ${esc(x.p.nombre)}">${x.va ? "Sacar" : "Sumar"}</button></div>
+    ${x.va ? `<div class="combo-tamanos" role="group" aria-label="Tamaño de ${esc(x.p.nombre)}">${TAMAÑOS_COMBO.filter(([op]) => opcionesDe(x.p).some(o => o.clave === op)).map(([op, t]) => `<button type="button" data-combo-op="${i}|${op}" aria-pressed="${op === x.op}"${op.startsWith("dif") ? ` class="difusor" aria-label="${t.replace("🚗 ", "")} para el auto, ${precioTexto(opcionesDe(x.p).find(o => o.clave === op).precio)}"` : ""}>${t}<small>${precioTexto(opcionesDe(x.p).find(o => o.clave === op).precio)}</small></button>`).join("")}</div>` : ""}</div></li>`).join("");
+  $("[data-combo-total]").innerHTML = lista.length ? precioCombo(lista) : precioTexto(0);
+  const podria = !rebaja && hayOferta("cinco") && combo.c.op === OFERTAS.cinco.op && combo.items.filter(x => esArabe(x.p)).length >= OFERTAS.cinco.lleva;
+  $(".combo-aviso").textContent = rebaja ? `Uno va gratis: ahorrás ${precioTexto(rebaja)}` : podria ? "Con los 5 en decant de 5 ml, uno va gratis" : "";
+  $("[data-combo-sumar]").disabled = !lista.length;
+  $("[data-combo-sumar]").textContent = carrito.length ? "🛒 AGREGAR AL CARRITO" : "🛒 AL CARRITO";
+  const ya = $(".comprar-combo");
+  ya.hidden = !lista.length || carrito.length > 0; // con algo en el carrito va todo junto
+  if (!ya.hidden) { ya.href = enlacePedido(lista); ya.innerHTML = `${WSP}COMPRAR YA`; }
+}
+ventanaCombo.addEventListener("cancel", e => { e.preventDefault(); cerrarVentana(ventanaCombo); });
+ventanaCombo.addEventListener("click", e => {
+  if (e.target === ventanaCombo || e.target.closest("[data-cerrar]")) return cerrarVentana(ventanaCombo);
+  const b = e.target.closest("button, a");
+  if (!b || ventanaCombo.classList.contains("cierra")) return;
+  if (b.matches(".comprar-combo")) return setTimeout(() => { cerrarVentana(ventanaCombo); avisar("Se abre WhatsApp con tu pedido: tocá Enviar"); }, 300);
+  if (b.dataset.comboOp) { const [i, op] = b.dataset.comboOp.split("|"); combo.items[i].op = op; pintarCombo(); $(`[data-combo-op="${i}|${op}"]`).focus({ preventScroll: true }); }
+  else if (b.dataset.comboVa) { const x = combo.items[b.dataset.comboVa]; x.va = !x.va; pintarCombo(); $(`[data-combo-va="${b.dataset.comboVa}"]`).focus({ preventScroll: true }); }
+  else if ("comboSumar" in b.dataset) {
+    lineasCombo().forEach(({ l, p }) => {
+      const otra = carrito.find(x => x.id === l.id && x.op === l.op && x.env === l.env);
+      if (otra) otra.cant = Math.min(topeDe(p, l.op), otra.cant + 1); else carrito.push(l);
+    });
+    guardarCarrito();
+    cerrarVentana(ventanaCombo);
+    setTimeout(() => flotante.click(), 260);
+  }
+});
+document.addEventListener("click", e => { const b = e.target.closest("[data-combo]"); if (b) abrirCombo(b.dataset.combo); });
+
+/* ---------- Enlaces directos ----------
+   .../#khamrah-qahwa abre ese perfume y .../#combo-verano abre ese combo: sirven para las publicaciones. */
+const enlaceDe = p => llano(p.nombre).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function abrirDesdeEnlace() {
+  const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  if (!h) return;
+  if (h === "combos") return irA($("#combos"));
+  if (h.startsWith("combo-")) { const c = COMBOS.find(x => x.id === h.slice(6)); return c && perfumesDe(c).length > 1 && abrirCombo(c.id); }
+  const p = PRODUCTOS.find(x => enlaceDe(x) === h);
+  if (p) abrirEleccion(p, p.decants && !p.sinStock ? "decants:0" : null);
+}
+addEventListener("hashchange", abrirDesdeEnlace);
+setTimeout(abrirDesdeEnlace, 300);
+elegir.addEventListener("click", async e => {
+  if (!e.target.closest("[data-compartir]")) return;
+  const b = e.target.closest("[data-compartir]"), url = `${location.origin}${location.pathname}#${enlaceDe(compra.p)}`;
+  try {
+    if (navigator.share) return await navigator.share({ title: `${compra.p.nombre} – ${NEGOCIO.marca}`, url });
+    await navigator.clipboard.writeText(url);
+    b.textContent = "✓ Enlace copiado";
+  } catch { /* cerro el menu de compartir */ }
+});
 
 /* Armar los 5 decants */
 let elegidos = [];
@@ -3677,32 +4048,45 @@ document.addEventListener("click", e => {
   else if ("ofertaFrasco" in b.dataset) abrirEleccion(destacado(), "frasco");
   else if ("ofertaEncargue" in b.dataset) abrirPerfumes("frasco");
 });
-// Aviso de entrada: una vez por visita, y no si ya hay una ventana abierta
+// Aviso de entrada: una vez por dia, despues de unos segundos, y no si ya hay una ventana abierta
 function avisarOfertas() {
   if (!hayOferta("cinco") && !hayOferta("frasco")) return;
-  try { if (sessionStorage.getItem("ofertas-vistas")) return; } catch { /* sin almacenamiento */ }
-  $(".fotos", avisoOfertas).innerHTML = ["Hawas Ice", "Pride Nebras", "Eclaire"].map(n => PRODUCTOS.find(p => p.nombre === n && p.imagen)).filter(Boolean).map(p => fotoSuelta(p.imagen, "")).join("");
+  const hoy = new Date().toDateString();
+  try { if (localStorage.getItem("ofertas-vistas") === hoy) return; } catch { /* sin almacenamiento */ }
+  $(".fotos", avisoOfertas).innerHTML = ["Hawas Ice", "Pride Nebras", "Eclaire", "Asad Elixir", "Yara", "9PM"].map(n => PRODUCTOS.find(p => p.nombre === n && p.imagen && !p.sinStock)).filter(Boolean).slice(0, 3).map(p => fotoSuelta(p.imagen, "")).join("");
   setTimeout(() => {
-    if ($("dialog[open]")) return;
-    try { sessionStorage.setItem("ofertas-vistas", "1"); } catch { /* sin almacenamiento */ }
+    if ($("dialog[open]") || document.activeElement === $("#buscar") || filtro.texto) return;
+    try { localStorage.setItem("ofertas-vistas", hoy); } catch { /* sin almacenamiento */ }
     abrirVentana(avisoOfertas);
-  }, 1100);
+  }, 5000);
 }
 
 /* ---------- Inicio ---------- */
 document.title = `${NEGOCIO.marca} | Catálogo de perfumes`;
 $(".logo").textContent = NEGOCIO.marca;
-$(".pie").innerHTML = `<h2>Información general</h2><ul>${NEGOCIO.info.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+const FRECUENTES = [
+  ["¿Qué es un decant?", `Es el mismo perfume pasado a un atomizador chico, de 3, 5 o 10 ml. Sirve para probarlo o llevarlo encima sin comprar el frasco entero.`],
+  ["¿Cómo compro?", `Elegís el perfume, tocás Comprar ya y se abre WhatsApp con el pedido escrito. Solo tenés que apretar Enviar. Si llevás varios, sumalos al carrito.`],
+  ["¿Cómo pago?", `${juntarTexto(NEGOCIO.pagos)}.`],
+  ["¿Dónde retiro? ¿Hacen envíos?", `Retirás en ${NEGOCIO.retiro}. Si preferís envío, decinos tu barrio o ciudad y lo coordinamos por WhatsApp.`],
+  ["¿Cuánto tarda un frasco por encargue?", `${NEGOCIO.demoraEncargue[0].toUpperCase()}${NEGOCIO.demoraEncargue.slice(1)}. Los decants y difusores están en stock.`]
+];
+function juntarTexto(l) { return l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} o ${l.at(-1)}`; }
+$(".pie").innerHTML = `<h2>Preguntas frecuentes</h2>${FRECUENTES.map(([p, q]) => `<details><summary>${esc(p)}</summary><p>${esc(q)}</p></details>`).join("")}
+  <a class="consultar secundaria" href="https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent("¡Hola! Tengo una consulta sobre el catálogo:")}" target="_blank" rel="noopener">${WSP}Tengo otra pregunta</a>
+  <h2>Información general</h2><ul>${NEGOCIO.info.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
 // Menu, tipos de perfume y filtros de aroma
-$(".temporadas").innerHTML = `<button type="button" data-arriba>Inicio</button><button type="button" data-ancla="ofertas">Ofertas</button>` +
+$(".temporadas").innerHTML = `<button type="button" data-arriba>Inicio</button><button type="button" data-ancla="ofertas">Ofertas</button><button type="button" data-ancla="combos">Combos</button>` +
   Object.entries(GENEROS).map(([id, g]) => `<button type="button" data-genero="${id}">${esc(g.nombre)}</button>`).join("") +
   `<button type="button" data-ancla="decants">Decants</button><button type="button" data-ancla="difusores">Difusores</button><button type="button" data-abrir-carrito>🛒 Mi carrito</button>`;
 $(".tipos").innerHTML = Object.entries(GENEROS).map(([id, g]) => `<button class="tipo" type="button" data-genero="${id}">
   <span class="tipo-foto">${fotoSuelta(g.foto, "")}</span><span class="tipo-texto">${g.emoji} ${esc(g.nombre.toUpperCase())}${g.aclara ? `<i>(${esc(g.aclara)})</i>` : ""}<small data-cuenta="${id}"></small></span></button>`).join("");
 $(".grupos-aroma").innerHTML = GRUPOS.map(g => `<fieldset class="grupo-aroma"><legend>${g.titulo}</legend><div class="chips" data-grupo="${g.id}">${g.opciones().map(([v, t]) =>
   `<button type="button" data-valor="${esc(v)}">${esc(t)}<small></small></button>`).join("")}</div></fieldset>`).join("");
+$(".filtros").open = !matchMedia("(max-width: 40rem)").matches; // en el celular arrancan plegados, asi se ven los perfumes
 dibujarCatalogo();
 dibujarOfertas();
+dibujarCombos();
 avisarOfertas();
 /* ---------- Notas que el cliente puede pedir ----------
    familias: a que se parece cada nota, para ofrecer algo del catalogo cuando no hay uno con esa nota */
@@ -3876,11 +4260,7 @@ const singular = texto => texto.toLowerCase().replace(/les\b/g, "l").replace(/s\
 const juntar = lista => lista.length < 2 ? lista.join("") : lista.some(x => x.includes(" y ")) ? lista.join(", ") : `${lista.slice(0, -1).join(", ")} y ${lista.at(-1)}`;
 
 /* ---------- Ventana ---------- */
-// Antes de cerrar por primera vez (si hubo charla), Demian pregunta si encontro lo que buscaba
-function intentarCerrar() {
-  if (!encuestaFinalHecha && mensajesCliente() >= 3) { responder(preguntaFinal(true)); return; }
-  cerrarVentana(ventanaAsistente);
-}
+const intentarCerrar = () => cerrarVentana(ventanaAsistente);
 ventanaAsistente.addEventListener("cancel", e => { e.preventDefault(); intentarCerrar(); });
 ventanaAsistente.addEventListener("click", e => {
   if (e.target === ventanaAsistente || e.target.closest("[data-cerrar]")) intentarCerrar();
@@ -3905,21 +4285,48 @@ function abrirAsistente() {
   if (matchMedia("(pointer: fine)").matches) $("#pregunta").focus();
 }
 $(".abrir-asistente").addEventListener("click", abrirAsistente);
-// Desde el buscador sin resultados: abre el chat y le pregunta a Demian por lo que se busco
+/* ---------- Que cliente es ----------
+   Tres caminos: el que sabe va directo al buscador, el que compra por primera vez recibe una guia corta
+   y el que conoce pero duda encuentra parecidos a uno que ya le gusto. Se recuerda y se puede cambiar. */
+const CAMINOS = {
+  sabe: { icono: "🔎", titulo: "Ya sé cuál quiero", texto: "Directo al buscador" },
+  primera: { icono: "👋", titulo: "Es mi primera vez", texto: "Te guío en 2 toques" },
+  duda: { icono: "🤔", titulo: "Conozco, pero no me decido", texto: "Te muestro parecidos" },
+  combo: { icono: "🎁", titulo: "Dame un combo armado", texto: "Sin elegir nada" }
+};
+let tipoCliente = null;
+try { tipoCliente = localStorage.getItem("tipo-cliente"); } catch { /* sin almacenamiento */ }
+if (!CAMINOS[tipoCliente] || tipoCliente === "combo") tipoCliente = null;
+const botonesCamino = attr => Object.entries(CAMINOS).map(([id, c]) => `<button type="button" ${attr}="${attr === "data-guia" ? id : c.titulo}"><i aria-hidden="true">${c.icono}</i><span><b>${c.titulo}</b><small>${c.texto}</small></span></button>`).join("");
+function dibujarGuia() {
+  document.body.dataset.cliente = tipoCliente || "";
+  if (tipoCliente === "sabe") $("#ofertas").before($("#combos")); else $(".inicio").after($("#combos"));
+  const cambiar = `<button class="enlace" type="button" data-guia-cambiar>Cambiar</button>`;
+  $(".guia").innerHTML = !tipoCliente ? `<p class="guia-titulo">¿Cómo te ayudo a elegir?</p><div class="caminos">${botonesCamino("data-guia")}</div>`
+    : tipoCliente === "sabe" ? `<p class="guia-linea">Escribí el nombre arriba o elegí una categoría. ${cambiar}</p>`
+    : tipoCliente === "primera" ? `<p class="guia-titulo">Comprar es fácil</p><ol class="pasos-compra"><li>Elegís tu perfume</li><li>Lo pedís por WhatsApp</li><li>Retirás en Flores o te lo enviamos</li></ol>
+      <p class="guia-linea">Consejo: empezá con un <b>decant</b>. Es el mismo perfume en un frasquito, desde ${precioTexto(minimoDe("decants", 0))}.</p><button class="guia-boton" type="button" data-guia="primera">Ayudame a elegir</button>${cambiar}`
+    : `<p class="guia-linea">Decime uno que te haya gustado y te muestro los parecidos.</p><button class="guia-boton" type="button" data-guia="duda">Buscar parecidos</button>${cambiar}`;
+}
 document.addEventListener("click", e => {
-  if (!e.target.closest("[data-preguntar-demian]")) return;
-  const buscado = $("#buscar").value.trim();
-  abrirAsistente();
-  if (buscado) setTimeout(() => preguntar(`¿Tenés ${buscado}?`), 450);
+  if (e.target.closest("[data-guia-cambiar]")) { tipoCliente = null; try { localStorage.removeItem("tipo-cliente"); } catch { /* sin almacenamiento */ } return dibujarGuia(); }
+  const b = e.target.closest("[data-guia]");
+  if (!b) return;
+  if (b.dataset.guia === "combo") return irA($("#combos"));
+  tipoCliente = b.dataset.guia;
+  try { localStorage.setItem("tipo-cliente", tipoCliente); } catch { /* sin almacenamiento */ }
+  cerrarInvitacion();
+  dibujarGuia();
+  if (tipoCliente === "sabe") return $("#buscar").focus();
+  abrirVentana(ventanaAsistente);
+  mostrarCabecera();
+  preguntar(CAMINOS[tipoCliente].titulo);
 });
+dibujarGuia();
 
 /* Invitacion al entrar: una burbuja amable junto al boton del chat, una vez por visita */
 const INVITACIONES = [
-  "¡Hola! Soy Demian 👋 Si tenés alguna duda, preguntame sin vueltas.",
-  "Soy Demian, tu asesor de perfumes. ¿Te ayudo a elegir? 😊",
-  "¿No sabés cuál llevar? Soy Demian: contame qué te gusta y lo encontramos juntos ✨",
-  "¿Buscás un regalo? Soy Demian y te ayudo a acertar 🎁",
-  "¿Primera vez comprando perfume? Soy Demian y te explico todo, paso a paso ✨"
+  "¿No sabés cuál elegir? En 2 toques te muestro 3 perfumes ✨"
 ];
 function cerrarInvitacion() {
   $(".invitacion")?.classList.remove("visible");
@@ -3935,12 +4342,12 @@ function cerrarInvitacion() {
     if ($("dialog[open]")) return;
     $(".invitacion").classList.add("visible");
     $(".abrir-asistente").classList.add("late");
-  }, 2200);
+  }, 25000);
 })();
 $(".invitacion").addEventListener("click", e => { if (e.target.closest("[data-cerrar-invitacion]")) cerrarInvitacion(); else abrirAsistente(); });
 
 /* ---------- Mensajes ---------- */
-function burbuja(quien, { texto = "", perfumes = [], botones = [], enlace = null, ir = null, abrirCarrito = false, progreso = null, pie = "", motivos = {}, estrellas = false }) {
+function burbuja(quien, { texto = "", perfumes = [], botones = [], enlace = null, ir = null, abrirCarrito = false, progreso = null, pie = "", motivos = {}, estrellas = false, caminos = false }) {
   const li = document.createElement("li");
   li.className = quien;
   const html = esc(texto).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
@@ -3948,13 +4355,14 @@ function burbuja(quien, { texto = "", perfumes = [], botones = [], enlace = null
   li.innerHTML = `<div class="globo">${progreso ? `<div class="progreso-chat" role="img" aria-label="Pregunta ${progreso[0]} de ${progreso[1]}"><span style="width:${progreso[0] / progreso[1] * 100}%"></span></div><small class="paso-chat">Pregunta ${progreso[0]} de ${progreso[1]}</small>` : ""}${html}
     ${perfumes.map(p => `<div class="ficha-chat">${mini(p)}<div><b>${esc(p.nombre)}</b><small>${esc(p.marca)}, ${esc(GENEROS[p.genero]?.aclara || GENEROS[p.genero]?.nombre || "")}${p.sinStock ? " · <span class=\"sin-stock-chat\">Sin stock</span>" : p.llegaPronto ? " · <span class=\"sin-stock-chat\">Llega en unos días</span>" : ""}</small>
       <p>${esc(p.descripcion)}</p>${motivos[PRODUCTOS.indexOf(p)] ? `<p class="motivo">${esc(motivos[PRODUCTOS.indexOf(p)])}</p>` : ""}
-      <p class="precios-chat">${opcionesDe(p).filter(o => (o.precio != null || o.estado === "encargue") && (o.tipo === "frasco" || o.clave.endsWith(":0"))).sort((a, b) => (a.tipo === "frasco") - (b.tipo === "frasco")).map(o => `${esc(o.tipo === "frasco" ? o.nombre.replace(/ por encargue$/, "") : o.tipo === "decants" ? "Decant desde" : "Difusor desde")} <b>${o.estado === "encargue" ? `${precioTexto(o.lista)}</b> <small>(sin stock inmediato)</small><b>` : precioTexto(o.precio)}</b>`).join("<br>")}</p>
-      <div class="acciones-chat"><button type="button" data-chat-sobre="${PRODUCTOS.indexOf(p)}">Contame más</button><button type="button" data-chat-ver="${PRODUCTOS.indexOf(p)}">Ver en el catálogo</button></div></div></div>`).join("")}
+      <p class="precios-chat">${p.decants ? `Decant desde <b>${precioTexto(Math.min(...p.decants))}</b>` : `<b>${precioCorto(opcionesDe(p)[0])}</b>`}</p>
+      <div class="acciones-chat">${p.sinStock ? "" : `<button type="button" data-chat-comprar="${PRODUCTOS.indexOf(p)}">Comprar</button>`}<button type="button" data-chat-sobre="${PRODUCTOS.indexOf(p)}">Ver más</button></div></div></div>`).join("")}
     ${pie ? `<p class="pie-chat">${conFormato(pie)}</p>` : ""}
     ${estrellas ? `<div class="estrellas" role="group" aria-label="Puntuación del 1 al 5">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-estrella="${n}" aria-label="${n} ${n === 1 ? "estrella" : "estrellas"}">★</button>`).join("")}</div>` : ""}
     ${ir ? `<button class="chat-ir" type="button" data-chat-ir="${ir}">Ver ${ir} en la página</button>` : ""}
     ${abrirCarrito ? `<button class="chat-ir" type="button" data-chat-carrito>🛒 Ver mi carrito</button>` : ""}
     ${enlace ? `<a class="chat-wsp" href="${esc(enlace.href)}" target="_blank" rel="noopener">${esc(enlace.texto)}</a>` : ""}</div>
+    ${caminos ? `<div class="sugerencias caminos">${botonesCamino("data-sugerencia")}</div>` : ""}
     ${botones.length ? `<div class="sugerencias">${botones.map(b => `<button type="button" data-sugerencia="${esc(b)}">${esc(b)}</button>`).join("")}</div>` : ""}`;
   charla.querySelectorAll(".sugerencias").forEach(s => s.remove()); // solo quedan las ultimas sugerencias
   charla.append(li);
@@ -3996,6 +4404,7 @@ charla.addEventListener("click", e => {
   if (d.sugerencia) preguntar(d.sugerencia);
   else if (d.estrella) { b.closest(".estrellas").querySelectorAll("button").forEach(x => { x.disabled = true; x.classList.toggle("puesta", Number(x.dataset.estrella) <= Number(d.estrella)); }); preguntar(`${d.estrella} ${d.estrella === "1" ? "estrella" : "estrellas"}`); }
   else if (d.chatSobre) { const p = PRODUCTOS[d.chatSobre]; burbuja("yo", { texto: `Contame más del ${p.nombre}` }); responder(fichaPerfume(p, "")); }
+  else if (d.chatComprar) { const p = PRODUCTOS[d.chatComprar]; cerrarVentana(ventanaAsistente); setTimeout(() => abrirEleccion(p, p.decants ? "decants:0" : null), 250); }
   else if (d.chatVer) verEnCatalogo(PRODUCTOS[d.chatVer]);
   else if (d.chatIr) { cerrarVentana(ventanaAsistente); setTimeout(() => irA($("#" + d.chatIr)), 250); }
   else if ("chatCarrito" in d) { cerrarVentana(ventanaAsistente); setTimeout(() => flotante.click(), 250); }
@@ -4249,11 +4658,20 @@ function seguirPedido() {
     texto: `¡Tu pedido está listo! 🙌\n${resumen}\n**Total: ${precioTexto(totalDe(lista))}**\n\nA nombre de **${cliente.nombre}**, ${textoEntrega().replace(/^./, c => c.toLowerCase())}, pago con **${cliente.pago.toLowerCase()}**.\nTocá el botón, se abre WhatsApp con todo escrito y solo tenés que apretar **Enviar**.`,
     enlace: { href: enlacePedido(lista), texto: "📲 Enviar pedido por WhatsApp" },
     abrirCarrito: true,
-    ...(opinion.estrellas ? {} : { pie: azar(["Antes de irte: ¿cómo te atendí? Si me ponés estrellas, van incluidas en el pedido ⭐", "¿Me dejás una puntuación? Va junto con tu pedido ⭐"]), estrellas: true }),
     botones: ["Cambiar mis datos", "Agregar algo más"]
   };
 }
 function respuestaPendiente(original, t) {
+  if (pendiente.tipo === "gusto") {
+    pendiente = null;
+    if (/\b(no me acuerdo|no se|ninguno|nose|no recuerdo)\b/.test(t)) return seguirEncuesta("No pasa nada, lo vemos así.\n\n");
+    const exacto = PRODUCTOS.find(p => t.trim() === llano(p.nombre));
+    if (exacto) return parecidos(exacto);
+    if (dupeNombrado(t) || encargueNombrado(t)) return null; // esos ya tienen su respuesta con parecidos
+    const suyo = perfumesNombrados(t).filter(p => llano(p.nombre).split(/[^a-z0-9]+/).some(w => w.length > 2 && !GENERICAS.has(w) && t.includes(` ${w} `)));
+    if (suyo.length) return parecidos(suyo[0]);
+    return seguirEncuesta("Ese no lo tengo registrado, pero con 2 toques te encuentro algo.\n\n");
+  }
   const p = pendiente;
   if (p.tipo === "encargue") {
     if (/\b(abiert\w*|inmediat\w*|usad\w*)\b/.test(t) && !/\b(local|negocio|horario\w*|tienda)\b/.test(t) && hayAbierto(p.p)) { pendiente = null; return agregarDesdeChat(p.p, "abierto", 1, t, true); }
@@ -4316,14 +4734,14 @@ const le = () => perfil.regalo ? "le" : "te";
 const PASOS = {
   quien: { listo: () => perfil.generos.length || perfil.body,
     textos: () => perfil.regalo ? ["¿Para quién es el regalo?", "¿A quién se lo vas a regalar?", "¡Qué lindo detalle! ¿Es para un hombre o para una mujer?"]
-      : ["¿Para quién es el perfume?", "Primero lo primero: ¿para quién lo buscás?", "¿Es para vos o para regalar?"],
-    botones: () => perfil.regalo ? ["Para un hombre", "Para una mujer", "Unisex, a gusto personal", "Body splash"] : ["Para mí, soy hombre", "Para mí, soy mujer", "Es un regalo", "Unisex, a gusto personal"] },
+      : ["¿Para quién es el perfume?"],
+    botones: () => ["Hombre", "Mujer", "Unisex"] },
   antes: { listo: () => perfil.base,
     textos: () => [`¿Hay algún perfume que ${le()} haya gustado antes? Decime el nombre y busco algo en esa línea.`, `¿${perfil.regalo ? "Sabés si usa" : "Usás"} algún perfume que ${le()} encante? Me sirve de pista.`, `Si ${perfil.regalo ? "sabés de un perfume que le guste" : "te acordás de un perfume que te haya encantado"}, decímelo: es la mejor pista.`],
     botones: () => ["No me acuerdo", "Ninguno en especial"] },
   aroma: { listo: () => perfil.familias.size || perfil.notas.size,
-    textos: () => [`¿Qué aromas ${le()} gustan? Elegí uno o escribime un olor (vainilla, café, coco, sandía...).`, `¿Para qué lado vamos: algo dulce, fresco, amaderado...? También me podés decir un olor puntual.`, `Contame qué olores ${le()} gustan. Si hay uno en especial (café, coco, lavanda...), escribilo.`],
-    botones: () => ["🍬 Dulce", "🌊 Fresco", "🌲 Amaderado", "🍓 Frutal", "🌸 Floral", "🌶️ Especiado", "🍋 Cítrico", "Una nota en especial", "No sé, sorprendeme"] },
+    textos: () => [`¿Qué aroma ${le()} gusta?`],
+    botones: () => ["🍬 Dulce", "🌊 Fresco", "🌲 Amaderado", "🍓 Frutal", "🌸 Floral", "Sorprendeme"] },
   estilo: { listo: () => perfil.estilo,
     textos: () => [`¿Cómo ${perfil.regalo ? "es su" : "es tu"} estilo?`, `Si ${perfil.regalo ? "tuvieras que describir a esa persona" : "te tuvieras que describir"} en una palabra, ¿cuál sería?`, `¿Qué onda ${perfil.regalo ? "tiene" : "tenés"}? Así le pego al perfil.`],
     botones: () => ["Elegante, clásico", "Juvenil, moderno", "Deportivo, natural", "Seductor, de noche"] },
@@ -4331,11 +4749,11 @@ const PASOS = {
     textos: () => [`¿Hay algo que ${perfil.regalo ? "no le guste" : "no te guste"} para nada?`, `¿Algún olor que ${le()} empalague o ${le()} caiga mal?`, "Para no errarle: ¿qué preferís evitar?"],
     botones: () => [!perfil.familias.has("dulce") && "Nada muy dulce", !perfil.familias.has("floral") && "Nada floral", !perfil.intensidades.has("intenso") && "Nada muy fuerte", !perfil.familias.has("frutal") && "Nada frutal", "Me gusta todo"].filter(Boolean) },
   momento: { listo: () => perfil.temporadas.size,
-    textos: () => [`¿Cuándo lo ${perfil.regalo ? "va" : "vas"} a usar más?`, `¿Para qué momento es? No es lo mismo la oficina que una salida.`, `¿Lo ${perfil.regalo ? "usaría" : "usarías"} más de día o para salir?`],
-    botones: () => ["Todos los días", "Para salir de noche", "En verano, con calor", "En invierno, con frío"] },
+    textos: () => ["¿Para cuándo lo querés?"],
+    botones: () => ["Todos los días", "Para salir de noche", "Para el calor"] },
   intensidad: { listo: () => perfil.intensidades.size,
-    textos: () => [`¿Cómo ${le()} gusta que se sienta?`, "¿Lo querés suave o que se note a la distancia?", `¿Cuánto querés que se sienta: apenas cerca o que deje estela?`],
-    botones: () => ["Suave, que no invada", "Normal", "Que dure mucho y se note"] },
+    textos: () => [`¿Cómo ${le()} gusta que se sienta?`],
+    botones: () => ["Suave", "Normal", "Que se note"] },
   formato: { listo: () => perfil.formato,
     textos: () => ["¿Cómo lo querés llevar?", "¿Te interesa para probar, para el auto o el frasco?", "Última: ¿en qué formato lo querés?"],
     botones: () => ["Decant para probar", "Difusor para el auto", "Frasco entero", "Todavía no sé"] },
@@ -4343,12 +4761,13 @@ const PASOS = {
     textos: () => ["¿Tenés un presupuesto más o menos?", "¿Hasta cuánto querés gastar?", "Para no pasarme: ¿manejás algún presupuesto?"],
     botones: () => ["Hasta $6.000", "Hasta $10.000", "Hasta $15.000", "No importa"] }
 };
-let plan = [];
-function armarPlan() {
-  const extras = perfil.regalo ? ["estilo", azar(["antes", "evitar", "presupuesto"])] : [azar(["antes", "estilo", "evitar", "formato", "presupuesto"])];
-  if (!perfil.regalo && Math.random() < .5) extras.push(azar(["formato", "evitar", "presupuesto"].filter(x => !extras.includes(x))));
-  // Orden natural: quien, una pista (perfume que le gusto o estilo), aroma, lo que evita, momento, intensidad, formato o presupuesto
-  plan = ["quien", "antes", "estilo", "aroma", "evitar", "momento", "intensidad", "formato", "presupuesto"].filter(id => ["quien", "aroma", "momento", "intensidad"].includes(id) || extras.includes(id));
+let plan = [], modo = "rapido"; // rapido: 2 preguntas y 3 perfumes. ideal: 4 preguntas y un solo perfume, el que mejor le va
+function armarPlan() { plan = modo === "ideal" ? ["quien", "aroma", "momento", "intensidad"] : ["quien", "aroma"]; }
+function reiniciar() {
+  Object.assign(perfil, { generos: [], maximo: null, barato: false, marca: null, body: false, regalo: false, estilo: null, base: null, formato: null, sinFuerte: false, sinTope: false, dulceSuave: false });
+  ["familias", "evitar", "temporadas", "intensidades", "notas"].forEach(k => perfil[k].clear());
+  plan = []; modo = "rapido"; pendiente = null; ultimo = null; ultimaLista = [];
+  preguntado.clear(); mostrados.clear(); rechazados.clear(); encargueVistos.clear();
 }
 const encuestaHecha = () => plan.length && plan.every(id => PASOS[id].listo() || preguntado.has(id));
 // Notas pedidas que no tiene ningun perfume del catalogo (para quien es)
@@ -4358,27 +4777,15 @@ const paraQuien = (p, d) => d.body ? p.genero === "body" : p.genero !== "body" &
 
 function seguirEncuesta(intro = "") {
   if (!plan.length) armarPlan();
-  const BASICAS = ["quien", "aroma", "momento", "intensidad"];
-  const yaSabe = BASICAS.every(x => PASOS[x].listo()) && !BASICAS.some(x => preguntado.has(x));
-  const id = yaSabe ? null : plan.find(x => !PASOS[x].listo() && !preguntado.has(x));
+  const id = plan.find(x => !PASOS[x].listo() && !preguntado.has(x));
   if (!id) { pendiente = null; plan.forEach(x => preguntado.add(x)); return resultadoEncuesta(intro); }
   preguntado.add(id);
   pendiente = { tipo: "encuesta", paso: id };
   const hechas = plan.filter(x => preguntado.has(x)).length, quedan = plan.filter(x => !preguntado.has(x) && !PASOS[x].listo()).length;
-  return { texto: intro + azar(PASOS[id].textos()), botones: [...PASOS[id].botones(), ...(hechas > 1 ? ["Mostrame ya"] : [])], progreso: [hechas, hechas + quedan] };
+  return { texto: intro + azar(PASOS[id].textos()), botones: [...PASOS[id].botones(), ...(hechas > 1 && quedan ? ["Mostrame ya"] : [])], progreso: [hechas, hechas + quedan] };
 }
 // Lo que cambio en el perfil, dicho con palabras del cliente
-function acuse(antes) {
-  const dichos = [];
-  if (perfil.generos.join() !== antes.generos) dichos.push(azar([`Para ${perfil.generos.map(g => g === "dama" ? "mujer" : g === "unisex" ? "a gusto personal" : g).join(" o ")}, perfecto.`, "¡Dale!", "Anotado."]));
-  const nuevas = [...perfil.familias].filter(f => !antes.familias.includes(f));
-  if (nuevas.length) dichos.push(azar([`${juntar(nuevas.map(f => singular(FAMILIAS[f].nombre)))}, ${azar(["me encanta", "buena elección", "gran gusto"])}.`, `¡Uh, ${juntar(nuevas.map(f => singular(FAMILIAS[f].nombre)))}! Tengo lindas opciones.`]).replace(/^./, c => c.toUpperCase()));
-  const temporada = [...perfil.temporadas][0];
-  if (temporada && temporada !== antes.temporada) dichos.push(azar({ verano: ["Para el calor, anotado ☀️.", "Verano, entonces algo que no empalague."], invierno: ["Para la noche y el frío, ideal 🌙.", "De noche se lucen los más intensos."], versatil: ["Para todos los días, buenísimo.", "Uno para el día a día, perfecto."] }[temporada]));
-  if (perfil.estilo && perfil.estilo !== antes.estilo) dichos.push(`Estilo ${ESTILOS[perfil.estilo].nombre}, ${azar(["entendido", "me sirve mucho", "genial"])}.`);
-  if (perfil.base && perfil.base !== antes.base) dichos.push(`¡El ${perfil.base.nombre}! Buena pista.`);
-  return dichos.length ? dichos.join(" ") + " " : azar(["¡Anotado! ", "Perfecto. ", "¡Buenísimo! ", "Dale. "]);
-}
+const acuse = () => ""; // va directo a la pregunta que sigue
 function fotoPerfil() {
   return { generos: perfil.generos.join(), familias: [...perfil.familias], temporada: [...perfil.temporadas][0], estilo: perfil.estilo, base: perfil.base };
 }
@@ -4426,6 +4833,12 @@ function resultadoEncuesta(intro = "") {
   const faltan = notasFaltantes();
   if (faltan.length) return encargueNota(faltan, intro);
   const r = recomendar(null);
+  if (modo === "ideal" && r.perfumes?.length) {
+    const [p, ...resto] = r.perfumes;
+    resto.forEach(x => mostrados.delete(x)); // quedan para "Mostrame otros"
+    ultimaLista = [p];
+    return { ...r, texto: `🎯 Tu perfume es el **${p.nombre}**`, perfumes: [p] };
+  }
   return { ...r, texto: `${intro}${r.texto}` };
 }
 
@@ -4621,7 +5034,7 @@ function comparar(a, b, t) {
 }
 
 /* ---------- Dupes: "quiero un Le Male Elixir" -> te muestro The Kingdom ---------- */
-const productoPorNombre = n => PRODUCTOS.find(p => p.nombre === n);
+function productoPorNombre(n) { return PRODUCTOS.find(p => p.nombre === n); }
 const dupeDe = p => DUPES.find(d => d.tengo === p.nombre || d.otro === p.nombre);
 function dupeNombrado(t) {
   return DUPES.filter(d => d.r.test(t) && productoPorNombre(d.tengo)).sort((a, b) => b.o.length - a.o.length)[0] || null;
@@ -4635,13 +5048,11 @@ function respuestaDupe(d) {
       `¡Buena elección! El **${d.o}** no está en el catálogo, pero el **${p.nombre}**${otro ? ` y el **${otro.nombre}**` : ""} van muy en esa línea 👀`,
       `Del **${d.o}** no tengo, pero te muestro su "primo" del catálogo: **${p.nombre}**${otro ? `, y también el **${otro.nombre}**` : ""}. Se parecen un montón 👀`]),
     `🔍 **En qué se diferencian:** ${d.dif}`,
-    `💡 ${azar([`Mi consejo: probalo primero en un decant de 3 ml${d3 ? ` (${precioTexto(d3.precio)})` : ""}. Si te gusta, después vas por más.`, `Para no arriesgar, arrancá con un decant${d3 ? ` de 3 ml (${precioTexto(d3.precio)})` : ""} y fijate cómo te queda en la piel.`])}`,
-    azar([`Y si querés el **${d.o}** original sí o sí, te lo consulto por encargue 👇`, `Si preferís el original, mi creador te lo puede conseguir por encargue (${demora()}) 👇`])
   ].join("\n");
   return {
     texto, perfumes: otro ? [p, otro] : [p],
     enlace: { href: enlaceWsp(`¡Hola! ¿Me podés conseguir por encargue el *${d.o}* de ${d.m}? ¿Cuánto saldría? (En el catálogo vi el ${p.nombre}, que se le parece.) ¡Gracias!`), texto: `💬 Consultar el ${d.o} por encargue` },
-    botones: [`Agregar decant de 3 ml del ${p.nombre}`, `¿Cuánto dura el ${p.nombre}?`, `¿Cómo huele el ${p.nombre}?`, "Otro parecido"]
+    botones: ["Otro parecido", "Empezar de nuevo"]
   };
 }
 
@@ -4710,6 +5121,20 @@ function entender(original) {
   // Siempre " palabra palabra ", con un solo espacio en cada punta (aunque el mensaje empiece con ¿ o ¡)
   const t = " " + llano(original.replace(/\([^)]*\)/g, " ")).replace(/[¿?¡!.,;:()$]/g, " ").replace(/\s+/g, " ").trim() + " ";
 
+  // Los dos caminos para elegir, y el que ya sabe cual quiere
+  if (/^ (es mi primera vez|preguntas rapidas) $/.test(t)) {
+    reiniciar();
+    return seguirEncuesta(/primera/.test(t) ? `¡Qué bueno! Te conviene arrancar con un **decant**: el mismo perfume en un frasquito, desde ${precioTexto(minimoDe("decants", 0))}.\n\n` : "");
+  }
+  if (/^ conozco pero no me decido $/.test(t)) {
+    reiniciar();
+    pendiente = { tipo: "gusto" };
+    return { texto: "Decime uno que te haya gustado y te muestro parecidos 👇", botones: ["Sauvage", "Invictus", "Ultra Male", "Goddess", "No me acuerdo"] };
+  }
+  if (/^ afinar mas $/.test(t)) { modo = "ideal"; armarPlan(); mostrados.clear(); pendiente = null; return seguirEncuesta(); }
+  if (/\bcombos?\b/.test(t)) { pendiente = null; return { texto: `Tengo ${document.querySelectorAll("[data-combo]").length} combos ya armados. Elegís uno y, si querés, le cambiás el tamaño o pasás alguno a difusor 👇`, ir: "combos" }; }
+  if (/^ ya se cual quiero $/.test(t)) { pendiente = null; return { texto: "¡Genial! Escribime el nombre 👇" }; }
+
   // 1. Si el asistente estaba esperando una respuesta concreta
   if (pendiente) { const r = respuestaPendiente(original, t); if (r) return r; pendiente = null; }
 
@@ -4771,11 +5196,8 @@ ${r.texto.split("\n").slice(1).join("\n")}` };
   }
   if (/\bprefiero otro aroma\b/.test(t)) { perfil.familias.clear(); perfil.notas.clear(); preguntado.delete("aroma"); return seguirEncuesta("¡Dale, cambiemos! "); }
   if (/\bempezar de nuevo\b/.test(t) || /\b(recomend\w*|suger\w*|aconsej\w*)\b/.test(t) && /\b(otro|otra|de nuevo|desde cero)\b/.test(t) && !/\b(otros|parecido|mas)\b/.test(t)) {
-    Object.assign(perfil, { generos: [], maximo: null, barato: false, marca: null, body: false, regalo: false, estilo: null, base: null, formato: null, sinFuerte: false, sinTope: false, dulceSuave: false });
-    plan = [];
-    ["familias", "evitar", "temporadas", "intensidades", "notas"].forEach(k => perfil[k].clear());
-    preguntado.clear(); mostrados.clear(); rechazados.clear(); encargueVistos.clear();
-    return seguirEncuesta("¡Empecemos de nuevo! ");
+    reiniciar();
+    return { texto: "¡Dale, de cero! ¿Cómo querés elegir?", caminos: true };
   }
 
   const nombrados = perfumesNombrados(t);
@@ -4881,10 +5303,9 @@ ${r.texto.split("\n").slice(1).join("\n")}` };
   if (cambio || pide) {
     const dicho = cambio ? acuse(fotoAntes) : "";
     if (!plan.length) armarPlan();
-    const BASICAS = ["quien", "aroma", "momento", "intensidad"];
-    const vaAPreguntar = !(BASICAS.every(x => PASOS[x].listo()) && !BASICAS.some(x => preguntado.has(x))) && plan.some(x => !PASOS[x].listo() && !preguntado.has(x));
+    const vaAPreguntar = plan.some(x => !PASOS[x].listo() && !preguntado.has(x));
     const primera = !preguntado.size && vaAPreguntar;
-    return seguirEncuesta(`${dicho}${primera ? azar(["Para recomendarte bien y no mandarte cualquiera, te hago unas preguntas rápidas 😊\n\n", "Así te recomiendo algo que de verdad te guste, te hago un par de preguntas cortitas 😊\n\n", "Antes de mostrarte opciones, unas preguntitas rápidas para acertar 🎯\n\n"]) : ""}`);
+    return seguirEncuesta(`${dicho}${primera ? "Dos toques y te muestro 😊\n\n" : ""}`);
   }
   return noSe(original);
 }
@@ -4892,14 +5313,7 @@ ${r.texto.split("\n").slice(1).join("\n")}` };
 /* ---------- Respuestas ---------- */
 function saludo() {
   const h = new Date().getHours(), hola = h < 6 ? "¡Buenas! 🌙" : h < 13 ? "¡Buen día! ☀️" : h < 20 ? "¡Buenas tardes!" : "¡Buenas noches! 🌙";
-  return {
-    texto: azar([
-      `${hola} Soy **Demian**, el asesor de **${NEGOCIO.marca}**. Contame qué buscás o qué duda tenés: te ayudo a elegir, te explico cómo usarlo y armamos el pedido juntos.`,
-      `${hola} Acá **Demian** 👋 Preguntame lo que quieras, aunque nunca hayas comprado perfume. Te recomiendo según tu gusto, sin apuro.`,
-      `${hola} Soy **Demian**. Si no sabés por dónde empezar, te hago unas preguntas rápidas y te digo cuáles te van a gustar.`
-    ]) + "\n" + azar(["✅ Hoy hay **decants** y **difusores** en stock. Los frascos enteros, consultá por el abierto (entrega inmediata) o nuevo por encargue.", "✅ En stock: **decants** y **difusores** de casi todo el catálogo. Frascos enteros: abierto con entrega inmediata si hay, o nuevo por encargue."]),
-    botones: [azar(["Recomendame un perfume", "Ayudame a elegir"]), "Es para regalar", azar(["Busco un olor en especial", "Tenés algo con olor a...?"]), azar(["Consejos para usar perfume", "¿Qué es un decant?", "¿Cómo compro?"])]
-  };
+  return { texto: `${hola} Soy **Demian**. ¿Cómo querés elegir tu perfume?`, caminos: true };
 }
 function noSe(original) {
   return {
@@ -5063,13 +5477,12 @@ function recomendar(original, otros = false, datos = perfil, menos = null, ampli
     : azar(["Estos son de los más elegidos:", "Te dejo algunas opciones para arrancar:"]);
   const duro = datos.intensidades.has("intenso") ? `\n⏱️ Los intensos duran aprox. ${DURACION.intenso}, según tu piel y el clima.` : "";
   const formato = datos.formato === "difusores" ? "\n🚗 Todos vienen en difusor para el auto." : datos.formato === "frasco" ? "\n📦 El frasco entero puede ser abierto (" + USO_ABIERTO + "), con entrega inmediata si está disponible, o nuevo por encargue en " + demora() + ". Los dos suelen salir menos que el precio de lista." : "";
-  const cierre = azar(["Tocá **Contame más** en el que te guste.", "¿Alguno te llamó la atención? Decime cuál y te cuento cómo huele y cuánto dura.", "Si querés, preguntame lo que sea de cualquiera: cómo huele, cuánto dura, para qué ocasión.", "Decime \"el primero\", \"el segundo\"... y te cuento más."]);
   const motivos = Object.fromEntries(top.map(p => [PRODUCTOS.indexOf(p), motivoDe(p, datos)]));
 
   const botones = ["Mostrame otros"];
   if (!g.length && !quiereBody && !preguntoQuien && !preguntado.has("quien")) { preguntoQuien = true; botones.unshift("Es para hombre", "Es para mujer"); }
-  if (datos === perfil) botones.push(azar(["Algo más suave", "Algo más intenso", "Prefiero otro aroma"]), datos.formato === "difusores" ? "Agregar el primero en difusor" : "Agregar el primero en decant", "Empezar de nuevo");
-  return { texto: `${intro}${nota.length ? "\n" + nota.join(" ") : ""}${duro}${formato}\n${cierre}`, perfumes: top, motivos, botones: botones.slice(0, 5) };
+  if (datos === perfil) botones.push(modo === "rapido" ? "Afinar más" : datos.intensidades.has("suave") || datos.intensidades.size === 0 && Math.random() < .5 ? "Algo más intenso" : "Algo más suave", "Empezar de nuevo");
+  return { texto: `${intro}${nota.length ? "\n" + nota.join(" ") : ""}${duro}${formato}`, perfumes: top, motivos, botones: botones.slice(0, 5) };
 }
 
 function dudaFrecuente(t) {
@@ -5122,6 +5535,10 @@ function dudaFrecuente(t) {
 /* Aviso de estadisticas: va arriba de todo y no tapa nada */
 .aviso-datos { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem .875rem; padding: .625rem 1rem; background: #121113; border-bottom: 1px solid #3A3428; color: #E9E2D0; font-size: .875rem; line-height: 1.4; text-align: center; }
 .aviso-datos[hidden] { display: none; }
+@media (max-width: 40rem) {
+  .aviso-datos { gap: .25rem .625rem; padding: .375rem .75rem; font-size: .75rem; line-height: 1.3; }
+  .aviso-datos button { min-height: 2.25rem; padding: 0 .875rem; font-size: .8125rem; }
+}
 .aviso-datos p { margin: 0; }
 .aviso-datos button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid #D4AF5F; border-radius: 1.5rem; background: none; color: #EBCB82; font: inherit; font-weight: 600; cursor: pointer; }
 .aviso-datos button[data-datos="si"] { background: #D4AF5F; color: #0B0B0C; }
@@ -5178,7 +5595,7 @@ function dudaFrecuente(t) {
     a.className = "aviso-datos";
     a.setAttribute("role", "region");
     a.setAttribute("aria-label", "Aviso de estadísticas");
-    a.innerHTML = `<p>Usamos estadísticas y grabamos la navegación para mejorar el catálogo. No guardamos lo que escribís.</p><button type="button" data-datos="si">Entendido</button><button type="button" data-datos="no">No, gracias</button>`;
+    a.innerHTML = `<p>Usamos estadísticas y grabamos la navegación para mejorar. No guardamos lo que escribís.</p><button type="button" data-datos="si">Entendido</button><button type="button" data-datos="no">No, gracias</button>`;
     a.addEventListener("click", e => {
       const d = e.target.closest("[data-datos]")?.dataset.datos;
       if (!d) return;
@@ -5220,6 +5637,7 @@ function dudaFrecuente(t) {
   alAbrir("#elegir", () => { if (compra && !compra.editar) contar("abrio_perfume", datosDe(compra.p)); });
   alAbrir("#carrito", () => contar("abrio_carrito", resumen()));
   alAbrir("#asistente", () => contar("abrio_demian"));
+  alAbrir("#combo", () => { if (combo) contar("abrio_combo", { combo: combo.c.id }); });
   alAbrir("#aviso-ofertas", () => contar("vio_aviso_ofertas"));
   alAbrir("#armar5", () => contar("abrio_promo_5_decants"));
 
@@ -5250,6 +5668,17 @@ function dudaFrecuente(t) {
     if (a.matches("[data-ver-ofertas], .cinta-ofertas")) return contar("entro_a_ofertas", { desde: a.matches(".cinta-ofertas") ? "cinta" : "aviso" });
     if (a.matches("[data-sumar5]")) return contar("armo_promo_5_decants", { perfumes: elegidos.map(p => p.nombre) });
     if (a.matches("[data-oferta-frasco], [data-oferta-encargue]")) return contar("toco_oferta_frasco", { cual: "ofertaFrasco" in a.dataset ? OFERTAS.frasco.destacado : "encargue" });
+    if (a.matches("[data-guia]")) return contar("eligio_camino", { cual: a.dataset.guia });
+    if (a.matches(".comprar-combo")) {
+      const l = lineasCombo();
+      pedido = true;
+      return contar("abrio_whatsapp_con_pedido", { directo: true, combo: combo.c.id, productos: l.length, total: totalDe(l), descuento: descuentoDe(l), perfumes: l.map(x => x.p.nombre) }, { send_instantly: true });
+    }
+    if (a.matches(".comprar-ya")) {
+      const x = lineaSuelta();
+      pedido = true;
+      return contar("abrio_whatsapp_con_pedido", { directo: true, productos: x.l.cant, total: totalDe([x]), descuento: descuentoDe([x]), perfumes: [x.p.nombre], presentacion: x.o.nombre }, { send_instantly: true });
+    }
     if (a.matches(".finalizar")) {
       if (a.getAttribute("aria-disabled") === "true") return contar("finalizar_con_datos_faltantes", { faltan: faltantes().map(f => f.texto), ...resumen() });
       pedido = true;
